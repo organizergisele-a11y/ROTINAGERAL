@@ -1,8 +1,9 @@
 # Vigia do site: consulta leve a cada 30 minutos e conferência completa uma vez por dia. Abre um aviso quando falha e encerra quando volta.
+# Também avisa quando a capacidade chega ao nível laranja ou vermelho (só a cor: o repositório é público).
 name: Vigia do site
 on:
   schedule:
-    - cron: "7,37 * * * *"
+    - cron: "11,41 * * * *"
     - cron: "22 9 * * *"
   workflow_dispatch:
     inputs:
@@ -26,7 +27,7 @@ jobs:
         with: {node-version: 24}
       - name: Conferir
         run: |
-          url="${ENDERECO:-https://rotinageral.netlify.app}"; modo=--leve; [ "$AGENDA" = "7,37 * * * *" ] || modo=
+          url="${ENDERECO:-https://rotinageral.netlify.app}"; modo=--leve; [ "$AGENDA" = "11,41 * * * *" ] || modo=
           # só avisa se falhar duas vezes, com um minuto de intervalo, para não alarmar por uma oscilação
           node ferramentas/conferir.mjs "$url" $modo || { sleep 60; node ferramentas/conferir.mjs "$url" $modo; }
         env:
@@ -37,9 +38,23 @@ jobs:
         run: node ferramentas/alerta.mjs abrir "$TITULO" conferencia.md
       - if: success()
         run: node ferramentas/alerta.mjs resolver "$TITULO"
+  capacidade:
+    name: Nível de capacidade
+    if: github.event_name == 'schedule' || inputs.endereco == ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions: {contents: read, issues: write}
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: {persist-credentials: false}
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with: {node-version: 24}
+      - run: node ferramentas/capacidade.mjs https://rotinageral.netlify.app
   dependencias:
     name: Dependências seguras
-    if: github.event.schedule != '7,37 * * * *'
+    if: github.event.schedule != '11,41 * * * *'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions: {contents: read, issues: write}

@@ -2,6 +2,9 @@
 /dist/
 /testes/relatorio/
 /testes/api/api.mjs
+/testes/api/gestor.mjs
+/testes/api/rotina-plataforma.mjs
+/testes/api/lib/
 .netlify/
 .env
 .env.*

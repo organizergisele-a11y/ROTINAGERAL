@@ -28,4 +28,6 @@ Siga o agente `.claude/agents/devops-deployment.md` do começo ao fim: desenvolv
 - Texto na tela sempre por `esc()`. Sem estilos ou scripts de fora: a política de conteúdo bloqueia.
 - `npm run teste` roda tudo em paralelo, em cerca de 1 minuto. Um só grupo: `node testes/telas/rodar.mjs dia`; um só teste: `SO="parte do nome"`.
 
-Documentos: `docs/arquitetura.md`, `docs/publicacao.md`, `docs/recuperacao.md`, `CHANGELOG.md`.
+Custos, capacidade e crescimento: agente `.claude/agents/netlify-finops.md`. O painel da gestão (`src/gestor/`) tem testes em `testes/contas.mjs` e `testes/telas/painel.teste.mjs`.
+
+Documentos: `docs/arquitetura.md`, `docs/capacidade.md`, `docs/publicacao.md`, `docs/recuperacao.md`, `CHANGELOG.md`.

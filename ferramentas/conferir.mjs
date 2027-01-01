@@ -36,6 +36,7 @@ if (!tem("leve")) {
   for (const [h, re] of [["content-security-policy", /frame-ancestors 'none'/], ["x-content-type-options", /nosniff/], ["strict-transport-security", /max-age=\d{7,}/], ["referrer-policy", /no-referrer/], ["permissions-policy", /microphone=\(\)/]]) ver(re.test(p.h.get(h) || ""), `Proteção ${h}`, p.h.get(h) ? "" : "ausente");
   ver(/http-equiv="Content-Security-Policy"[^>]*sha256-/.test(p.txt), "Só os scripts do próprio app podem rodar");
   const e = await busca("api/estado?data=2026-01-01"); ver(e.st === 401, "Dados da casa exigem entrada", `resposta ${e.st}`);
+  const g = await busca("gestor/"); if (Number(String(versao).split(".").slice(0, 2).join(".")) >= 4.2) { ver(g.st === 200 && /http-equiv="Content-Security-Policy"[^>]*sha256-/.test(g.txt) && /noindex/.test(g.txt), "Painel da gestão abre", g.st === 200 ? "" : `resposta ${g.st}`); const gp = await busca("gestor-api/painel"); ver(gp.st === 401, "Dados da gestão exigem a chave de quem administra", `resposta ${gp.st}`); }
   const n = await busca("api/nao-existe"); ver(n.st >= 400 && n.st < 500, "Endereço inexistente é recusado", `resposta ${n.st}`);
   if (!local) {
     const u = new URL(base), r = await fetch(`http://${u.host}/`, {redirect:"manual", signal:AbortSignal.timeout(20000)}).catch(() => null); ver(!!r && r.status >= 300 && r.status < 400 && /^https:/.test(r.headers.get("location") || ""), "Acesso sempre por conexão segura");

@@ -1,12 +1,15 @@
 // Base dos testes de tela: casa de teste no servidor local, aparelhos separados e registro de cada botão tocado.
 import fs from "node:fs"; import path from "node:path"; import {fileURLToPath} from "node:url";
-import {abrirChrome, espera} from "../../ferramentas/chrome.mjs"; import {servir} from "../../ferramentas/servidor.mjs";
+import {abrirChrome, espera} from "../../ferramentas/chrome.mjs"; import {servir} from "../../ferramentas/servidor.mjs"; import {copiarFuncoes} from "../api/copiar.mjs"; import {createHash} from "node:crypto";
 export {espera};
 const aqui = path.dirname(fileURLToPath(import.meta.url)); export const RAIZ = path.join(aqui, "../.."), REL = path.join(RAIZ, "testes/relatorio");
 export const suite = path.basename(process.argv[1], ".teste.mjs"), PIN = {adm:"482913", bia:"739164", clara:"618402"};
 export const igual = (a, b, msg) => { if (JSON.stringify(a) !== JSON.stringify(b)) throw new Error(`${msg}: esperava ${JSON.stringify(b)}, veio ${JSON.stringify(a)}`); };
 export const certo = (v, msg) => { if (!v) throw new Error(msg); };
-export const s = await servir(path.join(RAIZ, process.env.PASTA || "dist")), chrome = await abrirChrome();
+// painel da gestão com um código de ativação só dos testes (o de verdade é outro e não está no repositório)
+copiarFuncoes(); const {criarGestor} = await import("../api/gestor.mjs"), {abrirCasas, abrirCopias, abrirGestao} = await import("../api/lib/armazem.mjs"); export const CODIGO_TESTE = "TESTETESTETESTETESTETESTETESTE22";
+const gestor = criarGestor({casas:abrirCasas, gestao:abrirGestao, copias:abrirCopias, ativacao:{producao:createHash("sha256").update(CODIGO_TESTE).digest("hex")}});
+export const s = await servir(path.join(RAIZ, process.env.PASTA || "dist"), 0, {gestor}), chrome = await abrirChrome();
 export const hoje = new Intl.DateTimeFormat("en-CA", {timeZone:"America/Sao_Paulo"}).format(new Date()), dia = ["dom","seg","ter","qua","qui","sex","sab"][new Date(hoje + "T12:00:00Z").getUTCDay()];
 export const mais = (iso, n) => { const d = new Date(iso + "T12:00:00Z"); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
 export const api = async (m, rota, corpo, token) => { const r = await fetch(s.url + "api" + rota, {method:m, headers:{"Content-Type":"application/json", ...(token ? {Authorization:"Bearer " + token} : {})}, body:corpo ? JSON.stringify(corpo) : undefined}); const j = await r.json().catch(() => ({})); return {st:r.status, ...j}; };

@@ -46,7 +46,7 @@ function pref(k, v){ PREF[k] = v; try { localStorage.setItem(PKEY, JSON.stringif
 function desenhar(pai, html){ const t = document.createElement("template"); t.innerHTML = html; juntar(pai, t.content); }
 const chaveNo = n => n.nodeType === 1 ? (n.getAttribute("data-k") || n.id || "") : "";
 function juntar(a, b){
-  if (!a.firstChild) { a.appendChild(b); return; }
+  if (!a.firstChild) { a.append(...b.childNodes); return; } // só os filhos: "b" pode ser um elemento, e não a página inteira
   const chaves = new Map(); for (const n of a.children) { const k = chaveNo(n); if (k) chaves.set(k, n); }
   let cur = a.firstChild;
   for (const nb of [...b.childNodes]) {
