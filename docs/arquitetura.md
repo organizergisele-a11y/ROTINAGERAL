@@ -34,5 +34,6 @@ Consultadas em dezembro de 2026, pela licença, manutenção e peso. Serviram de
 
 - Avisos com o aplicativo fechado (push) não existem: exigem chaves e um serviço de envio. No iPhone, só funcionariam com o app instalado (iOS 16.4 ou mais novo).
 - Sem a variável `ROTINA_CHAVE` no Netlify, qualquer pessoa com o link pode criar uma residência nova. Ela não vê as existentes.
+- **Marca:** a arte enviada está em `docs/marca/original.png`. As imagens de `publico/` saem dela sem recolorir: logo completa na entrada e no ícone; só a flor com o monograma no menu e na aba, onde o texto ficaria ilegível. O fundo das telas que recebem a logo é o da própria arte (`#33332B`). Ao trocar a marca, use nomes de arquivo novos: é o endereço do ícone que avisa o Android de que ele mudou.
 - O Netlify injeta na página o selo do plano gratuito. A política de conteúdo o bloqueia, e aparece um aviso inofensivo no console do navegador.
 - `ROTINA_SEGREDO` é opcional. Sem ela, o servidor gera e guarda um segredo próprio. Trocar o segredo encerra todas as sessões.

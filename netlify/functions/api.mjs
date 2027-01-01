@@ -19,7 +19,7 @@
 import { getStore } from "@netlify/blobs";
 import crypto from "node:crypto";
 
-const VERSAO = "4.0.0";
+const VERSAO = "4.1.0";
 const STORE = "rotina-geral";
 const ALPHA = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
 const DIA = 86400000;

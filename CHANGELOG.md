@@ -2,6 +2,18 @@
 
 Cada versão publicada também fica registrada na aba Releases, com data, hora, código, testes e situação da publicação.
 
+## 4.1.0 · janeiro de 2027
+
+### Marca
+- Logo nova, dourada, "Gestora de Organização Alto Padrão", na entrada, no menu, na aba do navegador e no ícone do aplicativo.
+- A tela de entrada usa o mesmo fundo da logo, e ela ficou maior no celular.
+
+### Correções
+- No celular, o título "Execução" do Início não fica mais espremido ao lado dos períodos.
+
+### Manutenção
+- Biblioteca de armazenamento do Netlify atualizada para a versão 11.
+
 ## 4.0.0 · janeiro de 2027
 
 Modernização completa do aplicativo. Todas as funções de quem entra com PIN foram mantidas e os dados existentes continuam valendo.

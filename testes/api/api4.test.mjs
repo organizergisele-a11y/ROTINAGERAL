@@ -8,7 +8,7 @@ const ALFA = /^[A-HJ-NP-Z2-9]{16}$/, meta = () => lerBlob(`h/${A.casa}/meta`);
 const entrar = (pin, u = A.admId) => call("POST", "entrar", {casa: A.casa, usuario: u, pin});
 
 titulo("N1 · Disponibilidade");
-r = await call("GET", "saude"); check(r.status === 200 && r.data.ok && r.data.versao === "4.0.0" && r.data.armazenamento === "ok" && r.data.agora > 1e12, "GET /saude responde sem login");
+r = await call("GET", "saude"); check(r.status === 200 && r.data.ok && r.data.versao === JSON.parse(readFileSync(new URL("../../package.json", import.meta.url), "utf8")).version && r.data.armazenamento === "ok" && r.data.agora > 1e12, "GET /saude responde sem login");
 globalThis.__BLOBS_FALHA__ = true; l = await comLogs(async () => { r = await call("GET", "saude"); }); globalThis.__BLOBS_FALHA__ = false;
 check(r.status === 503 && r.data.ok === false && r.data.erro && JSON.parse(l[0]).nivel === "erro", "com o armazenamento fora do ar: 503 e registro do erro");
 

@@ -6,7 +6,7 @@ function fraseHTML(){
 }
 function instalarHTML(){
   if (isStandalone() || PREF.semInstalar) return "";
-  return `<section class="cartao convite" data-k="inst"><img src="icon-192.png" alt="" width="46" height="46"><div class="tx"><b>Instale o aplicativo</b><small>Abre em tela cheia, mesmo sem internet.</small></div>${btn("Instalar", `data-act="install"`, {cls:"pri pq"})}${icb("fechar", "Agora não", `data-act="sem-instalar"`)}</section>`;
+  return `<section class="cartao convite" data-k="inst"><img src="${SIMBOLO}" alt="" width="46" height="46"><div class="tx"><b>Instale o aplicativo</b><small>Abre em tela cheia, mesmo sem internet.</small></div>${btn("Instalar", `data-act="install"`, {cls:"pri pq"})}${icb("fechar", "Agora não", `data-act="sem-instalar"`)}</section>`;
 }
 // pendências reais, em ordem de urgência; cada linha leva ao lugar onde se resolve
 function atencao(){
