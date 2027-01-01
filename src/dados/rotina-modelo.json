@@ -1,0 +1,2764 @@
+{
+ "name": "Minha casa",
+ "subtitle": "Rotina de Organização e Manutenção Residencial",
+ "closingResult": "Casa entregue em condições de uso e pendências registradas.",
+ "days": [
+  {
+   "id": "seg",
+   "abbr": "SEG",
+   "name": "Segunda-feira",
+   "active": true,
+   "focus": "Organização geral e abertura da semana",
+   "goal": "Recolocar a casa em ordem após o fim de semana, deixar as salas prontas para receber e trabalhar, higienizar a geladeira e definir as compras da semana.",
+   "priorities": [
+    "Geladeira higienizada",
+    "Lista de compras da semana",
+    "Salas prontas para receber",
+    "Toalhas · 1ª troca"
+   ],
+   "blocks": [
+    {
+     "id": "b1",
+     "name": "Chegada e café da manhã",
+     "when": "Ao chegar · antes de a família tomar café",
+     "time": "",
+     "icon": "cup",
+     "result": "Café servido conforme o cardápio, com cozinha e mesa em ordem.",
+     "tasks": [
+      {
+       "id": "seg-1-0",
+       "t": "Organizar cozinha, pias, bancadas e mesa",
+       "amb": "Cozinha"
+      },
+      {
+       "id": "seg-1-1",
+       "t": "Preparar e servir o café da manhã conforme a rotina e o cardápio da família",
+       "amb": "Cozinha"
+      },
+      {
+       "id": "seg-1-2",
+       "t": "Conferir o aparador da cafeteira: limpo, abastecido e organizado",
+       "tag": "fixo",
+       "amb": "Cozinha"
+      }
+     ]
+    },
+    {
+     "id": "b2",
+     "name": "Ambientes sociais e entradas",
+     "when": "Enquanto a família toma café",
+     "time": "",
+     "icon": "door",
+     "result": "Entradas limpas e salas prontas para receber pessoas e para o trabalho.",
+     "tasks": [
+      {
+       "id": "seg-2-0",
+       "t": "Limpar garagens e entradas — lavar com água somente quando adequado",
+       "amb": "Áreas externas"
+      },
+      {
+       "id": "seg-2-1",
+       "t": "Organizar as salas de entrada, recolocando cada objeto no seu lugar",
+       "amb": "Áreas externas"
+      },
+      {
+       "id": "seg-2-2",
+       "t": "Retirar o pó e passar pano nas salas",
+       "amb": "Lavanderia"
+      },
+      {
+       "id": "seg-2-3",
+       "t": "Deixar as salas prontas para receber pessoas e, se houver escritório, deixá-lo pronto para uso",
+       "note": "Papéis e documentos de trabalho: alinhar sem ler, descartar ou mudar de lugar.",
+       "amb": "Salas"
+      },
+      {
+       "id": "seg-2-4",
+       "t": "Pausa para o café da colaboradora",
+       "tag": "pausa",
+       "amb": "Cozinha"
+      }
+     ]
+    },
+    {
+     "id": "b3",
+     "name": "Organização geral e lavanderia",
+     "when": "Após a pausa do café · antes de limpar",
+     "time": "",
+     "icon": "basket",
+     "result": "Casa sem objetos fora do lugar e primeira lavagem em andamento.",
+     "tasks": [
+      {
+       "id": "seg-3-0",
+       "t": "Retirar os itens do café, reorganizar a cozinha e guardar tudo o que foi utilizado",
+       "amb": "Cozinha"
+      },
+      {
+       "id": "seg-3-1",
+       "t": "Deixar a cozinha livre e organizada para as atividades do almoço",
+       "amb": "Cozinha"
+      },
+      {
+       "id": "seg-3-2",
+       "t": "Arrumar camas e organizar quartos e demais ambientes internos",
+       "amb": "Quartos"
+      },
+      {
+       "id": "seg-3-3",
+       "t": "Trocar as toalhas de banho — 1ª troca da semana",
+       "tag": "fixo",
+       "amb": "Lavanderia"
+      },
+      {
+       "id": "seg-3-4",
+       "t": "Recolher resíduos e esvaziar as lixeiras",
+       "amb": "Geral"
+      },
+      {
+       "id": "seg-3-5",
+       "t": "Recolher as roupas e as toalhas usadas e levar à lavanderia em uma única viagem",
+       "amb": "Lavanderia"
+      },
+      {
+       "id": "seg-3-6",
+       "t": "Separar as peças por tecido, cor e etiqueta e iniciar a lavagem",
+       "amb": "Lavanderia"
+      }
+     ]
+    },
+    {
+     "id": "b4",
+     "name": "Limpeza principal do dia",
+     "when": "Meio da manhã · máquina em ciclo",
+     "time": "",
+     "icon": "spark",
+     "result": "Banheiros, quartos e ambientes internos limpos antes do almoço.",
+     "tasks": [
+      {
+       "id": "seg-4-0",
+       "t": "Separar produtos, panos e equipamentos por ambiente — banheiro, cozinha e demais áreas, sem misturar",
+       "amb": "Banheiros"
+      },
+      {
+       "id": "seg-4-1",
+       "t": "Limpar os banheiros",
+       "amb": "Banheiros",
+       "nivel": 4,
+       "proc": "p7",
+       "checklist": [
+        "Vaso sanitário higienizado",
+        "Pia e bancada limpas",
+        "Espelho sem marcas aparentes",
+        "Box limpo",
+        "Piso limpo e seco",
+        "Lixeira organizada",
+        "Papel higiênico abastecido",
+        "Sabonete disponível",
+        "Toalhas organizadas",
+        "Materiais guardados corretamente"
+       ],
+       "procObrig": false
+      },
+      {
+       "id": "seg-4-2",
+       "t": "Limpar os quartos: retirar o pó de móveis e superfícies",
+       "amb": "Quartos"
+      },
+      {
+       "id": "seg-4-3",
+       "t": "Retirar o pó dos móveis dos demais ambientes internos",
+       "amb": "Geral"
+      },
+      {
+       "id": "seg-4-4",
+       "t": "Ao fim de cada ciclo, estender ou levar as peças para secar e iniciar a próxima lavagem programada",
+       "tag": "ciclo",
+       "amb": "Lavanderia"
+      },
+      {
+       "id": "seg-4-5",
+       "t": "Limpar os pisos por último, dos quartos em direção às áreas de circulação",
+       "amb": "Quartos",
+       "proc": "p1",
+       "nivel": 2,
+       "checklist": [
+        "Pó removido, inclusive dos cantos",
+        "Solução preparada conforme o rótulo",
+        "Limpeza feita do fundo para a saída",
+        "Piso sem poças ou marcas de pano",
+        "Rodapés conferidos",
+        "Móveis e tapetes recolocados com o piso seco"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "b5",
+     "name": "Preparação e pausa do almoço",
+     "when": "Antes do almoço da família",
+     "time": "",
+     "icon": "plate",
+     "result": "Mesa pronta e prioridades da manhã concluídas.",
+     "tasks": [
+      {
+       "id": "seg-5-0",
+       "t": "Conferir a cozinha e deixar a mesa preparada para o almoço",
+       "amb": "Cozinha"
+      },
+      {
+       "id": "seg-5-1",
+       "t": "Confirmar que as tarefas prioritárias da manhã estão concluídas e anotar o que ficou pendente",
+       "amb": "Geral"
+      },
+      {
+       "id": "seg-5-2",
+       "t": "Pausa para o almoço da colaboradora",
+       "tag": "pausa",
+       "amb": "Cozinha"
+      }
+     ]
+    },
+    {
+     "id": "b6",
+     "name": "Atividades complementares",
+     "when": "Após a pausa do almoço",
+     "time": "",
+     "icon": "list",
+     "result": "Geladeira higienizada, lista de compras pronta e áreas de lazer conservadas.",
+     "tasks": [
+      {
+       "id": "seg-6-0",
+       "t": "Organizar e higienizar a geladeira",
+       "tag": "fixo",
+       "note": "Retirar os itens uma prateleira por vez, devolvendo-os logo à refrigeração.",
+       "amb": "Cozinha",
+       "nivel": 3,
+       "fotoAntes": true
+      },
+      {
+       "id": "seg-6-1",
+       "t": "Verificar alimentos, validade e condições de armazenamento",
+       "tag": "fixo",
+       "amb": "Cozinha"
+      },
+      {
+       "id": "seg-6-2",
+       "t": "Elaborar a lista de compras da semana",
+       "tag": "fixo",
+       "amb": "Cozinha"
+      },
+      {
+       "id": "seg-6-3",
+       "t": "Limpar a cozinha — piso por último",
+       "amb": "Cozinha",
+       "proc": "p1"
+      },
+      {
+       "id": "seg-6-4",
+       "t": "Limpar a área gourmet e o lavabo (se houver)",
+       "amb": "Banheiros"
+      },
+      {
+       "id": "seg-6-5",
+       "t": "Remover a poeira da área ao redor da piscina (se houver) — água somente quando apropriado",
+       "amb": "Áreas externas"
+      }
+     ]
+    },
+    {
+     "id": "b7",
+     "name": "Encerramento e conferência",
+     "when": "Final do expediente",
+     "time": "",
+     "icon": "check",
+     "result": "Lavanderia entregue limpa e roupas secas recolhidas.",
+     "tasks": [
+      {
+       "id": "seg-7-0",
+       "t": "Recolher as roupas secas — peças úmidas continuam secando",
+       "amb": "Lavanderia"
+      },
+      {
+       "id": "seg-7-1",
+       "t": "Finalizar a lavanderia: limpar bancadas e piso",
+       "amb": "Lavanderia",
+       "proc": "p1"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ter",
+   "abbr": "TER",
+   "name": "Terça-feira",
+   "active": true,
+   "focus": "Faxina do quarto do casal e banheiros detalhados",
+   "goal": "Executar a faxina completa do quarto do casal, com vidros e troca da roupa de cama, e a limpeza detalhada de todos os banheiros.",
+   "priorities": [
+    "Faxina do quarto do casal + vidros",
+    "Banheiros em limpeza detalhada",
+    "Roupa de cama · quarto do casal"
+   ],
+   "blocks": [
+    {
+     "id": "b1",
+     "name": "Chegada e café da manhã",
+     "when": "Ao chegar · antes de a família tomar café",
+     "time": "",
+     "icon": "cup",
+     "result": "Café servido conforme o cardápio, com cozinha e mesa em ordem.",
+     "tasks": [
+      {
+       "id": "ter-1-0",
+       "t": "Organizar pias, mesas e bancadas",
+       "amb": "Cozinha"
+      },
+      {
+       "id": "ter-1-1",
+       "t": "Preparar e servir o café da manhã conforme o cardápio da família",
+       "amb": "Cozinha"
+      },
+      {
+       "id": "ter-1-2",
+       "t": "Conferir o aparador da cafeteira: limpo, abastecido e organizado",
+       "tag": "fixo",
+       "amb": "Cozinha"
+      }
+     ]
+    },
+    {
+     "id": "b2",
+     "name": "Ambientes sociais e entradas",
+     "when": "Enquanto a família toma café",
+     "time": "",
+     "icon": "door",
+     "result": "Salas e entradas em ordem; lavanderia preparada para o dia.",
+     "tasks": [
+      {
+       "id": "ter-2-0",
+       "t": "Organizar salas e entradas",
+       "amb": "Áreas externas"
+      },
+      {
+       "id": "ter-2-1",
+       "t": "Verificar se as entradas precisam de limpeza e, se necessário, limpar",
+       "amb": "Áreas externas"
+      },
+      {
+       "id": "ter-2-2",
+       "t": "Organizar a lavanderia",
+       "amb": "Lavanderia"
+      },
+      {
+       "id": "ter-2-3",
+       "t": "Limpar os calçados programados e deixá-los secando em local ventilado",
+       "amb": "Lavanderia",
+       "proc": "p9"
+      },
+      {
+       "id": "ter-2-4",
+       "t": "Pausa para o café da colaboradora",
+       "tag": "pausa",
+       "amb": "Cozinha"
+      }
+     ]
+    },
+    {
+     "id": "b3",
+     "name": "Organização geral e lavanderia",
+     "when": "Após a pausa do café · antes de limpar",
+     "time": "",
+     "icon": "basket",
+     "result": "Residência organizada e roupas — inclusive a roupa de cama — em lavagem.",
+     "tasks": [
+      {
+       "id": "ter-3-0",
+       "t": "Organizar novamente a cozinha e deixá-la pronta para o almoço",
+       "amb": "Cozinha"
+      },
+      {
+       "id": "ter-3-1",
+       "t": "Organizar toda a residência, recolocando os objetos nos lugares corretos",
+       "amb": "Geral"
+      },
+      {
+       "id": "ter-3-2",
+       "t": "Arrumar os quartos",
+       "amb": "Quartos"
+      },
+      {
+       "id": "ter-3-3",
+       "t": "Trocar a roupa de cama do quarto do casal",
+       "tag": "fixo",
+       "note": "Dia sugerido, sujeito à validação da responsável.",
+       "amb": "Quartos"
+      },
+      {
+       "id": "ter-3-4",
+       "t": "Organizar os banheiros e retirar os resíduos",
+       "amb": "Banheiros"
+      },
+      {
+       "id": "ter-3-5",
+       "t": "Recolher as roupas e a roupa de cama, separar e levar à lavanderia em uma única viagem",
+       "amb": "Quartos"
+      },
+      {
+       "id": "ter-3-6",
+       "t": "Iniciar a lavagem conforme tecido, cor e etiqueta",
+       "amb": "Lavanderia"
+      }
+     ]
+    },
+    {
+     "id": "b4",
+     "name": "Limpeza principal do dia",
+     "when": "Meio da manhã · máquina em ciclo",
+     "time": "",
+     "icon": "spark",
+     "result": "Quarto do casal e banheiros entregues em padrão de faxina.",
+     "tasks": [
+      {
+       "id": "ter-4-0",
+       "t": "Separar produtos, panos e equipamentos por ambiente — banheiro, cozinha e demais áreas, sem misturar",
+       "amb": "Banheiros"
+      },
+      {
+       "id": "ter-4-1",
+       "t": "Faxina do quarto do casal: pó de móveis e superfícies, organização e piso",
+       "tag": "prior",
+       "amb": "Quartos",
+       "nivel": 3
+      },
+      {
+       "id": "ter-4-2",
+       "t": "Limpar os vidros do quarto do casal",
+       "tag": "fixo",
+       "amb": "Quartos"
+      },
+      {
+       "id": "ter-4-3",
+       "t": "Limpeza detalhada dos banheiros: box, pias, vasos sanitários e pisos",
+       "tag": "prior",
+       "amb": "Banheiros",
+       "nivel": 4,
+       "proc": "p7",
+       "checklist": [
+        "Vaso sanitário higienizado",
+        "Pia e bancada limpas",
+        "Espelho sem marcas aparentes",
+        "Box limpo",
+        "Piso limpo e seco",
+        "Lixeira organizada",
+        "Papel higiênico abastecido",
+        "Sabonete disponível",
+        "Toalhas organizadas",
+        "Materiais guardados corretamente"
+       ],
+       "procObrig": false
+      },
+      {
+       "id": "ter-4-4",
+       "t": "Limpar os demais ambientes conforme a prioridade do dia",
+       "amb": "Geral"
+      },
+      {
+       "id": "ter-4-5",
+       "t": "Ao fim de cada ciclo, estender ou levar as peças para secar e iniciar a próxima lavagem programada",
+       "tag": "ciclo",
+       "amb": "Lavanderia"
+      }
+     ]
+    },
+    {
+     "id": "b5",
+     "name": "Preparação e pausa do almoço",
+     "when": "Antes do almoço da família",
+     "time": "",
+     "icon": "plate",
+     "result": "Mesa pronta e faxina concluída antes do almoço.",
+     "tasks": [
+      {
+       "id": "ter-5-0",
+       "t": "Conferir a cozinha e deixar a mesa preparada para o almoço",
+       "amb": "Cozinha"
+      },
+      {
+       "id": "ter-5-1",
+       "t": "Pausa para o almoço da colaboradora",
+       "tag": "pausa",
+       "amb": "Cozinha"
+      }
+     ]
+    },
+    {
+     "id": "b6",
+     "name": "Atividades complementares",
+     "when": "Após a pausa do almoço",
+     "time": "",
+     "icon": "list",
+     "result": "Cozinha limpa, pisos finalizados e roupas separadas para passar.",
+     "tasks": [
+      {
+       "id": "ter-6-0",
+       "t": "Limpar a cozinha",
+       "amb": "Cozinha"
+      },
+      {
+       "id": "ter-6-1",
+       "t": "Finalizar a limpeza dos pisos",
+       "amb": "Geral",
+       "proc": "p1"
+      },
+      {
+       "id": "ter-6-2",
+       "t": "Recolher as roupas secas e separá-las para passar",
+       "amb": "Lavanderia"
+      },
+      {
+       "id": "ter-6-3",
+       "t": "Guardar os calçados que já estiverem secos",
+       "amb": "Lavanderia",
+       "proc": "p9"
+      }
+     ]
+    },
+    {
+     "id": "b7",
+     "name": "Encerramento e conferência",
+     "when": "Final do expediente",
+     "time": "",
+     "icon": "check",
+     "result": "Materiais de limpeza higienizados e lavanderia entregue.",
+     "tasks": [
+      {
+       "id": "ter-7-0",
+       "t": "Limpar as lixeiras conforme a programação",
+       "amb": "Geral"
+      },
+      {
+       "id": "ter-7-1",
+       "t": "Higienizar e guardar os utensílios de limpeza",
+       "amb": "Geral"
+      },
+      {
+       "id": "ter-7-2",
+       "t": "Lavar e estender os panos de chão",
+       "amb": "Lavanderia"
+      },
+      {
+       "id": "ter-7-3",
+       "t": "Finalizar a lavanderia com a limpeza do piso",
+       "amb": "Lavanderia",
+       "proc": "p1"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "qua",
+   "abbr": "QUA",
+   "name": "Quarta-feira",
+   "active": true,
+   "focus": "Faxina dos quartos das crianças e de visita · manutenção dos armários",
+   "goal": "Executar a faxina dos quartos das crianças e do quarto de visita, com vidros e troca da roupa de cama, higienizar os banheiros e manter a organização interna de armários, sala e despensa.",
+   "priorities": [
+    "Faxina · quartos das crianças e de visita + vidros",
+    "Roupa de cama · crianças e visita",
+    "Toalhas · 2ª troca",
+    "Armários, sala e despensa"
+   ],
+   "blocks": [
+    {
+     "id": "b1",
+     "name": "Chegada e café da manhã",
+     "when": "Ao chegar · antes de a família tomar café",
+     "time": "",
+     "icon": "cup",
+     "result": "Café servido conforme o cardápio e cozinha mantida em ordem.",
+     "tasks": [
+      {
+       "id": "qua-1-0",
+       "t": "Organizar mesa e cozinha para o café",
+       "amb": "Cozinha"
+      },
+      {
+       "id": "qua-1-1",
+       "t": "Preparar o café conforme o cardápio da família",
+       "amb": "Cozinha"
+      },
+      {
+       "id": "qua-1-2",
+       "t": "Manter a cozinha organizada durante o serviço",
+       "amb": "Cozinha"
+      },
+      {
+       "id": "qua-1-3",
+       "t": "Conferir o aparador da cafeteira: limpo, abastecido e organizado",
+       "tag": "fixo",
+       "amb": "Cozinha"
+      }
+     ]
+    },
+    {
+     "id": "b2",
+     "name": "Ambientes sociais e entradas",
+     "when": "Enquanto a família toma café",
+     "time": "",
+     "icon": "door",
+     "result": "Entradas limpas e salas sem poeira.",
+     "tasks": [
+      {
+       "id": "qua-2-0",
+       "t": "Limpar as entradas",
+       "amb": "Áreas externas"
+      },
+      {
+       "id": "qua-2-1",
+       "t": "Organizar as salas e retirar o pó",
+       "amb": "Salas"
+      },
+      {
+       "id": "qua-2-2",
+       "t": "Pausa para o café da colaboradora",
+       "tag": "pausa",
+       "amb": "Cozinha"
+      }
+     ]
+    },
+    {
+     "id": "b3",
+     "name": "Organização geral e lavanderia",
+     "when": "Após a pausa do café · antes de limpar",
+     "time": "",
+     "icon": "basket",
+     "result": "Casa organizada, roupa de cama e toalhas em lavagem.",
+     "tasks": [
+      {
+       "id": "qua-3-0",
+       "t": "Organizar novamente a cozinha e deixá-la pronta para o almoço",
+       "amb": "Cozinha"
+      },
+      {
+       "id": "qua-3-1",
+       "t": "Recolocar os objetos nos lugares corretos e organizar a parte interna da residência",
+       "amb": "Geral"
+      },
+      {
+       "id": "qua-3-2",
+       "t": "Trocar a roupa de cama dos quartos das crianças (se houver)",
+       "tag": "fixo",
+       "note": "Dia sugerido, sujeito à validação da responsável.",
+       "amb": "Quartos"
+      },
+      {
+       "id": "qua-3-v",
+       "t": "Quarto de visita (se houver): trocar a roupa de cama se o quarto foi usado desde a última troca",
+       "tag": "fixo",
+       "amb": "Quartos"
+      },
+      {
+       "id": "qua-3-3",
+       "t": "Trocar as toalhas de banho — 2ª troca da semana",
+       "tag": "fixo",
+       "amb": "Lavanderia"
+      },
+      {
+       "id": "qua-3-4",
+       "t": "Recolher os resíduos",
+       "amb": "Geral"
+      },
+      {
+       "id": "qua-3-5",
+       "t": "Levar as roupas, a roupa de cama e as toalhas à lavanderia em uma única viagem",
+       "amb": "Quartos"
+      },
+      {
+       "id": "qua-3-6",
+       "t": "Iniciar as lavagens programadas",
+       "amb": "Lavanderia"
+      },
+      {
+       "id": "qua-3-7",
+       "t": "Limpar os calçados previstos",
+       "amb": "Lavanderia",
+       "proc": "p9"
+      }
+     ]
+    },
+    {
+     "id": "b4",
+     "name": "Limpeza principal do dia",
+     "when": "Meio da manhã · máquina em ciclo",
+     "time": "",
+     "icon": "spark",
+     "result": "Quartos das crianças, quarto de visita e banheiros entregues em padrão de faxina.",
+     "tasks": [
+      {
+       "id": "qua-4-0",
+       "t": "Separar os materiais necessários para a limpeza — sem misturar banheiro, cozinha e demais áreas",
+       "amb": "Banheiros"
+      },
+      {
+       "id": "qua-4-1",
+       "t": "Faxina dos quartos das crianças (se houver): retirar o pó de móveis e superfícies e organizar brinquedos e objetos",
+       "tag": "prior",
+       "amb": "Quartos",
+       "nivel": 3
+      },
+      {
+       "id": "qua-4-v",
+       "t": "Faxina do quarto de visita (se houver): retirar o pó de móveis e superfícies, organizar e deixar a cama pronta para receber",
+       "tag": "prior",
+       "amb": "Quartos",
+       "nivel": 3
+      },
+      {
+       "id": "qua-4-2",
+       "t": "Limpar os vidros dos quartos das crianças e do quarto de visita",
+       "tag": "fixo",
+       "amb": "Quartos"
+      },
+      {
+       "id": "qua-4-3",
+       "t": "Guardar as roupas que já estiverem passadas",
+       "note": "Guardar antes de limpar o piso, aproveitando que o quarto está aberto.",
+       "amb": "Lavanderia"
+      },
+      {
+       "id": "qua-4-4",
+       "t": "Higienizar adequadamente os banheiros",
+       "amb": "Banheiros",
+       "nivel": 4,
+       "proc": "p7",
+       "checklist": [
+        "Vaso sanitário higienizado",
+        "Pia e bancada limpas",
+        "Espelho sem marcas aparentes",
+        "Box limpo",
+        "Piso limpo e seco",
+        "Lixeira organizada",
+        "Papel higiênico abastecido",
+        "Sabonete disponível",
+        "Toalhas organizadas",
+        "Materiais guardados corretamente"
+       ],
+       "procObrig": false
+      },
+      {
+       "id": "qua-4-5",
+       "t": "Ao fim de cada ciclo, estender ou levar as peças para secar e iniciar a próxima lavagem programada",
+       "tag": "ciclo",
+       "amb": "Lavanderia"
+      },
+      {
+       "id": "qua-4-6",
+       "t": "Limpar os pisos dos ambientes por último",
+       "amb": "Geral",
+       "proc": "p1",
+       "nivel": 2,
+       "checklist": [
+        "Pó removido, inclusive dos cantos",
+        "Solução preparada conforme o rótulo",
+        "Limpeza feita do fundo para a saída",
+        "Piso sem poças ou marcas de pano",
+        "Rodapés conferidos",
+        "Móveis e tapetes recolocados com o piso seco"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "b5",
+     "name": "Preparação e pausa do almoço",
+     "when": "Antes do almoço da família",
+     "time": "",
+     "icon": "plate",
+     "result": "Mesa pronta e faxina concluída antes do almoço.",
+     "tasks": [
+      {
+       "id": "qua-5-0",
+       "t": "Conferir a cozinha e deixar a mesa preparada para o almoço",
+       "amb": "Cozinha"
+      },
+      {
+       "id": "qua-5-1",
+       "t": "Pausa para o almoço da colaboradora",
+       "tag": "pausa",
+       "amb": "Cozinha"
+      }
+     ]
+    },
+    {
+     "id": "b6",
+     "name": "Atividades complementares",
+     "when": "Após a pausa do almoço",
+     "time": "",
+     "icon": "list",
+     "result": "Cozinha finalizada e armários, sala e despensa em ordem.",
+     "tasks": [
+      {
+       "id": "qua-6-0",
+       "t": "Finalizar a limpeza e a organização da cozinha",
+       "amb": "Cozinha"
+      },
+      {
+       "id": "qua-6-1",
+       "t": "Manutenção da organização interna de armários, sala e despensa",
+       "tag": "fixo",
+       "note": "Somente armários autorizados pela família. Manutenção, não faxina profunda.",
+       "amb": "Salas"
+      }
+     ]
+    },
+    {
+     "id": "b7",
+     "name": "Encerramento e conferência",
+     "when": "Final do expediente",
+     "time": "",
+     "icon": "check",
+     "result": "Lavanderia organizada e todos os ambientes conferidos.",
+     "tasks": [
+      {
+       "id": "qua-7-0",
+       "t": "Organizar a lavanderia",
+       "amb": "Lavanderia"
+      },
+      {
+       "id": "qua-7-1",
+       "t": "Conferir todos os ambientes antes do encerramento",
+       "amb": "Geral"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "qui",
+   "abbr": "QUI",
+   "name": "Quinta-feira",
+   "active": true,
+   "focus": "Manutenção, conservação e preparação para a sexta",
+   "goal": "Manter a casa em ordem com uma rotina mais leve, dar atenção ao lavabo e à área gourmet e deixar registrado o que a sexta-feira vai exigir.",
+   "priorities": [
+    "Lavabo impecável",
+    "Área gourmet conforme necessidade",
+    "Sexta-feira preparada"
+   ],
+   "blocks": [
+    {
+     "id": "b1",
+     "name": "Chegada e café da manhã",
+     "when": "Ao chegar · antes de a família tomar café",
+     "time": "",
+     "icon": "cup",
+     "result": "Café servido conforme o cardápio, com cozinha e mesa em ordem.",
+     "tasks": [
+      {
+       "id": "qui-1-0",
+       "t": "Preparar e organizar a cozinha para o café da manhã",
+       "amb": "Cozinha"
+      },
+      {
+       "id": "qui-1-1",
+       "t": "Servir o café conforme a rotina e o cardápio da família",
+       "amb": "Cozinha"
+      },
+      {
+       "id": "qui-1-2",
+       "t": "Conferir o aparador da cafeteira: limpo, abastecido e organizado",
+       "tag": "fixo",
+       "amb": "Cozinha"
+      }
+     ]
+    },
+    {
+     "id": "b2",
+     "name": "Ambientes sociais e entradas",
+     "when": "Enquanto a família toma café",
+     "time": "",
+     "icon": "door",
+     "result": "Salas organizadas e lavabo pronto para visitas.",
+     "tasks": [
+      {
+       "id": "qui-2-0",
+       "t": "Organizar as salas",
+       "amb": "Salas"
+      },
+      {
+       "id": "qui-2-1",
+       "t": "Organizar o lavabo (se houver) e deixá-lo livre de poeira",
+       "amb": "Banheiros"
+      },
+      {
+       "id": "qui-2-2",
+       "t": "Conferir a limpeza da lixeira do lavabo",
+       "amb": "Banheiros"
+      },
+      {
+       "id": "qui-2-3",
+       "t": "Substituir as toalhas do lavabo sempre que necessário",
+       "amb": "Banheiros"
+      },
+      {
+       "id": "qui-2-4",
+       "t": "Pausa para o café da colaboradora",
+       "tag": "pausa",
+       "amb": "Cozinha"
+      }
+     ]
+    },
+    {
+     "id": "b3",
+     "name": "Organização geral e lavanderia",
+     "when": "Após a pausa do café · antes de limpar",
+     "time": "",
+     "icon": "basket",
+     "result": "Ambientes internos organizados e lavagens em andamento.",
+     "tasks": [
+      {
+       "id": "qui-3-0",
+       "t": "Guardar os itens do café e reorganizar a cozinha, deixando-a pronta para o almoço",
+       "amb": "Cozinha"
+      },
+      {
+       "id": "qui-3-1",
+       "t": "Organizar os ambientes internos da casa",
+       "amb": "Geral"
+      },
+      {
+       "id": "qui-3-2",
+       "t": "Arrumar as camas",
+       "amb": "Quartos"
+      },
+      {
+       "id": "qui-3-3",
+       "t": "Recolher os resíduos",
+       "amb": "Geral"
+      },
+      {
+       "id": "qui-3-4",
+       "t": "Encaminhar as roupas à lavanderia em uma única viagem",
+       "amb": "Lavanderia"
+      },
+      {
+       "id": "qui-3-5",
+       "t": "Iniciar as lavagens",
+       "amb": "Lavanderia"
+      },
+      {
+       "id": "qui-3-6",
+       "t": "Lavar os calçados previstos",
+       "amb": "Lavanderia",
+       "proc": "p9"
+      }
+     ]
+    },
+    {
+     "id": "b4",
+     "name": "Limpeza principal do dia",
+     "when": "Meio da manhã · máquina em ciclo",
+     "time": "",
+     "icon": "spark",
+     "result": "Banheiros limpos e casa conservada.",
+     "tasks": [
+      {
+       "id": "qui-4-0",
+       "t": "Separar produtos, panos e equipamentos por ambiente — banheiro, cozinha e demais áreas, sem misturar",
+       "amb": "Banheiros"
+      },
+      {
+       "id": "qui-4-1",
+       "t": "Limpar os banheiros",
+       "amb": "Banheiros",
+       "nivel": 4,
+       "proc": "p7",
+       "checklist": [
+        "Vaso sanitário higienizado",
+        "Pia e bancada limpas",
+        "Espelho sem marcas aparentes",
+        "Box limpo",
+        "Piso limpo e seco",
+        "Lixeira organizada",
+        "Papel higiênico abastecido",
+        "Sabonete disponível",
+        "Toalhas organizadas",
+        "Materiais guardados corretamente"
+       ],
+       "procObrig": false
+      },
+      {
+       "id": "qui-4-2",
+       "t": "Retirar o pó dos móveis",
+       "amb": "Geral"
+      },
+      {
+       "id": "qui-4-3",
+       "t": "Ao fim de cada ciclo, estender ou levar as peças para secar e iniciar a próxima lavagem programada",
+       "tag": "ciclo",
+       "amb": "Lavanderia"
+      },
+      {
+       "id": "qui-4-4",
+       "t": "Passar pano nos pisos por último",
+       "amb": "Lavanderia",
+       "proc": "p1"
+      }
+     ]
+    },
+    {
+     "id": "b5",
+     "name": "Preparação e pausa do almoço",
+     "when": "Antes do almoço da família",
+     "time": "",
+     "icon": "plate",
+     "result": "Mesa pronta para o almoço.",
+     "tasks": [
+      {
+       "id": "qui-5-0",
+       "t": "Conferir a cozinha e deixar a mesa preparada para o almoço",
+       "amb": "Cozinha"
+      },
+      {
+       "id": "qui-5-1",
+       "t": "Pausa para o almoço da colaboradora",
+       "tag": "pausa",
+       "amb": "Cozinha"
+      }
+     ]
+    },
+    {
+     "id": "b6",
+     "name": "Atividades complementares",
+     "when": "Após a pausa do almoço",
+     "time": "",
+     "icon": "list",
+     "result": "Cozinha limpa, área gourmet conservada e sexta-feira planejada.",
+     "tasks": [
+      {
+       "id": "qui-6-0",
+       "t": "Limpar a cozinha",
+       "amb": "Cozinha"
+      },
+      {
+       "id": "qui-6-1",
+       "t": "Organizar e limpar a área gourmet (se houver), conforme a necessidade",
+       "amb": "Áreas externas"
+      },
+      {
+       "id": "qui-6-2",
+       "t": "Anotar o que a sexta-feira vai exigir: geladeira, área gourmet, vidros e entradas",
+       "tag": "prior",
+       "amb": "Áreas externas"
+      }
+     ]
+    },
+    {
+     "id": "b7",
+     "name": "Encerramento e conferência",
+     "when": "Final do expediente",
+     "time": "",
+     "icon": "check",
+     "result": "Lavanderia finalizada e materiais guardados.",
+     "tasks": [
+      {
+       "id": "qui-7-0",
+       "t": "Finalizar a lavanderia",
+       "amb": "Lavanderia"
+      },
+      {
+       "id": "qui-7-1",
+       "t": "Lavar e estender os panos utilizados na limpeza",
+       "amb": "Lavanderia"
+      },
+      {
+       "id": "qui-7-2",
+       "t": "Guardar materiais e equipamentos",
+       "amb": "Geral"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sex",
+   "abbr": "SEX",
+   "name": "Sexta-feira",
+   "active": true,
+   "focus": "Entrega da casa para o fim de semana",
+   "goal": "Entregar a residência pronta para o fim de semana: entradas limpas, vidros das salas e cozinha, geladeira organizada e área de churrasqueira pronta para uso.",
+   "priorities": [
+    "Geladeira organizada",
+    "Churrasqueira pronta para uso",
+    "Entradas limpas",
+    "Vidros das salas e cozinha",
+    "Convivência pronta para o fim de semana",
+    "Toalhas · 3ª troca"
+   ],
+   "blocks": [
+    {
+     "id": "b1",
+     "name": "Chegada e café da manhã",
+     "when": "Ao chegar · antes de a família tomar café",
+     "time": "",
+     "icon": "cup",
+     "result": "Café servido conforme o cardápio, com cozinha e mesa em ordem.",
+     "tasks": [
+      {
+       "id": "sex-1-0",
+       "t": "Organizar pias, mesas e bancadas",
+       "amb": "Cozinha"
+      },
+      {
+       "id": "sex-1-1",
+       "t": "Preparar e servir o café da manhã",
+       "amb": "Cozinha"
+      },
+      {
+       "id": "sex-1-2",
+       "t": "Conferir o aparador da cafeteira: limpo, abastecido e organizado",
+       "tag": "fixo",
+       "amb": "Cozinha"
+      }
+     ]
+    },
+    {
+     "id": "b2",
+     "name": "Ambientes sociais e entradas",
+     "when": "Enquanto a família toma café",
+     "time": "",
+     "icon": "door",
+     "result": "Entradas limpas e ambientes sociais prontos.",
+     "tasks": [
+      {
+       "id": "sex-2-0",
+       "t": "Limpar garagens e entradas, conforme a viabilidade",
+       "tag": "prior",
+       "amb": "Áreas externas"
+      },
+      {
+       "id": "sex-2-1",
+       "t": "Organizar as salas e os ambientes sociais",
+       "amb": "Salas"
+      },
+      {
+       "id": "sex-2-2",
+       "t": "Pausa para o café da colaboradora",
+       "tag": "pausa",
+       "amb": "Cozinha"
+      }
+     ]
+    },
+    {
+     "id": "b3",
+     "name": "Organização geral e lavanderia",
+     "when": "Após a pausa do café · antes de limpar",
+     "time": "",
+     "icon": "basket",
+     "result": "Ambientes organizados, toalhas trocadas e lavagens em andamento.",
+     "tasks": [
+      {
+       "id": "sex-3-0",
+       "t": "Reorganizar a cozinha e deixá-la pronta para o almoço",
+       "amb": "Cozinha"
+      },
+      {
+       "id": "sex-3-1",
+       "t": "Organizar os ambientes internos antes da limpeza",
+       "amb": "Geral"
+      },
+      {
+       "id": "sex-3-2",
+       "t": "Trocar as toalhas de banho — 3ª troca da semana",
+       "tag": "fixo",
+       "amb": "Lavanderia"
+      },
+      {
+       "id": "sex-3-3",
+       "t": "Recolher as roupas e as toalhas e levar à lavanderia em uma única viagem",
+       "amb": "Lavanderia"
+      },
+      {
+       "id": "sex-3-4",
+       "t": "Organizar a lavanderia",
+       "amb": "Lavanderia"
+      },
+      {
+       "id": "sex-3-5",
+       "t": "Separar e lavar as peças programadas",
+       "amb": "Geral"
+      },
+      {
+       "id": "sex-3-6",
+       "t": "Limpar os calçados",
+       "amb": "Lavanderia",
+       "proc": "p9"
+      }
+     ]
+    },
+    {
+     "id": "b4",
+     "name": "Limpeza principal do dia",
+     "when": "Meio da manhã · máquina em ciclo",
+     "time": "",
+     "icon": "spark",
+     "result": "Limpeza interna concluída antes do almoço.",
+     "tasks": [
+      {
+       "id": "sex-4-0",
+       "t": "Preparar os equipamentos de limpeza — sem misturar banheiro, cozinha e demais áreas",
+       "amb": "Banheiros"
+      },
+      {
+       "id": "sex-4-1",
+       "t": "Limpar os banheiros: higienizar pias, box e vasos sanitários",
+       "amb": "Banheiros",
+       "nivel": 4,
+       "proc": "p7",
+       "checklist": [
+        "Vaso sanitário higienizado",
+        "Pia e bancada limpas",
+        "Espelho sem marcas aparentes",
+        "Box limpo",
+        "Piso limpo e seco",
+        "Lixeira organizada",
+        "Papel higiênico abastecido",
+        "Sabonete disponível",
+        "Toalhas organizadas",
+        "Materiais guardados corretamente"
+       ],
+       "procObrig": false
+      },
+      {
+       "id": "sex-4-2",
+       "t": "Limpar os quartos",
+       "amb": "Quartos"
+      },
+      {
+       "id": "sex-4-3",
+       "t": "Retirar o pó dos móveis",
+       "amb": "Geral"
+      },
+      {
+       "id": "sex-4-4",
+       "t": "Ao fim de cada ciclo, estender ou levar as peças para secar e iniciar a próxima lavagem programada",
+       "tag": "ciclo",
+       "amb": "Lavanderia"
+      },
+      {
+       "id": "sex-4-5",
+       "t": "Limpar os pisos de quartos, banheiros e circulação interna",
+       "note": "Pisos de salas, cozinha e lavanderia ficam para depois dos vidros (Bloco 06).",
+       "amb": "Banheiros",
+       "proc": "p1",
+       "nivel": 2,
+       "checklist": [
+        "Pó removido, inclusive dos cantos",
+        "Solução preparada conforme o rótulo",
+        "Limpeza feita do fundo para a saída",
+        "Piso sem poças ou marcas de pano",
+        "Rodapés conferidos",
+        "Móveis e tapetes recolocados com o piso seco"
+       ]
+      },
+      {
+       "id": "sex-4-6",
+       "t": "Confirmar que a limpeza interna está concluída",
+       "tag": "prior",
+       "amb": "Geral"
+      }
+     ]
+    },
+    {
+     "id": "b5",
+     "name": "Preparação e pausa do almoço",
+     "when": "Antes do almoço da família",
+     "time": "",
+     "icon": "plate",
+     "result": "Mesa posta para o almoço.",
+     "tasks": [
+      {
+       "id": "sex-5-0",
+       "t": "Deixar a mesa posta para o almoço",
+       "amb": "Cozinha"
+      },
+      {
+       "id": "sex-5-1",
+       "t": "Pausa para o almoço da colaboradora",
+       "tag": "pausa",
+       "amb": "Cozinha"
+      }
+     ]
+    },
+    {
+     "id": "b6",
+     "name": "Atividades complementares",
+     "when": "Após a pausa do almoço",
+     "time": "",
+     "icon": "list",
+     "result": "Geladeira, vidros, churrasqueira e áreas de convivência prontos para o fim de semana.",
+     "tasks": [
+      {
+       "id": "sex-6-0",
+       "t": "Limpar e organizar a cozinha",
+       "amb": "Cozinha"
+      },
+      {
+       "id": "sex-6-1",
+       "t": "Conferir e organizar a geladeira",
+       "tag": "fixo",
+       "amb": "Cozinha"
+      },
+      {
+       "id": "sex-6-2",
+       "t": "Limpar os vidros das salas e da cozinha",
+       "tag": "fixo",
+       "amb": "Salas"
+      },
+      {
+       "id": "sex-6-3",
+       "t": "Finalizar os pisos das salas e da cozinha",
+       "amb": "Salas",
+       "proc": "p1"
+      },
+      {
+       "id": "sex-6-4",
+       "t": "Conferir e organizar a churrasqueira (se houver), deixando-a pronta para uso",
+       "tag": "prior",
+       "amb": "Áreas externas"
+      },
+      {
+       "id": "sex-6-5",
+       "t": "Deixar a área gourmet (se houver) limpa e preparada para utilização",
+       "tag": "prior",
+       "amb": "Áreas externas"
+      },
+      {
+       "id": "sex-6-6",
+       "t": "Conferir as áreas de convivência preparadas para o fim de semana",
+       "tag": "prior",
+       "amb": "Geral"
+      },
+      {
+       "id": "sex-6-v",
+       "t": "Conferir o quarto de visita (se houver): cama feita, toalhas limpas e ambiente arejado para o fim de semana",
+       "amb": "Quartos"
+      }
+     ]
+    },
+    {
+     "id": "b7",
+     "name": "Encerramento e conferência",
+     "when": "Final do expediente",
+     "time": "",
+     "icon": "check",
+     "result": "Lavanderia entregue limpa e casa pronta para o fim de semana.",
+     "tasks": [
+      {
+       "id": "sex-7-0",
+       "t": "Recolher e guardar roupas e calçados que estiverem secos e prontos",
+       "amb": "Lavanderia",
+       "proc": "p9"
+      },
+      {
+       "id": "sex-7-1",
+       "t": "Lavar, higienizar e guardar todos os utensílios utilizados",
+       "amb": "Geral"
+      },
+      {
+       "id": "sex-7-2",
+       "t": "Finalizar o piso da lavanderia",
+       "amb": "Lavanderia",
+       "proc": "p1"
+      },
+      {
+       "id": "sex-7-3",
+       "t": "Entregar a lavanderia limpa e organizada",
+       "amb": "Lavanderia"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sab",
+   "abbr": "SÁB",
+   "name": "Sábado",
+   "active": false,
+   "focus": "",
+   "goal": "",
+   "priorities": [],
+   "blocks": []
+  },
+  {
+   "id": "dom",
+   "abbr": "DOM",
+   "name": "Domingo",
+   "active": false,
+   "focus": "",
+   "goal": "",
+   "priorities": [],
+   "blocks": []
+  }
+ ],
+ "closing": [
+  {
+   "id": "c-0",
+   "t": "Cozinha limpa e organizada"
+  },
+  {
+   "id": "c-1",
+   "t": "Bancadas e mesas em ordem"
+  },
+  {
+   "id": "c-2",
+   "t": "Salas organizadas"
+  },
+  {
+   "id": "c-3",
+   "t": "Quartos organizados"
+  },
+  {
+   "id": "c-4",
+   "t": "Banheiros conferidos"
+  },
+  {
+   "id": "c-5",
+   "t": "Lixeiras verificadas"
+  },
+  {
+   "id": "c-6",
+   "t": "Roupas encaminhadas ou guardadas conforme a etapa de lavagem"
+  },
+  {
+   "id": "c-7",
+   "t": "Calçados guardados quando secos"
+  },
+  {
+   "id": "c-8",
+   "t": "Lavanderia limpa"
+  },
+  {
+   "id": "c-9",
+   "t": "Panos de limpeza lavados e estendidos"
+  },
+  {
+   "id": "c-10",
+   "t": "Produtos e utensílios armazenados corretamente"
+  },
+  {
+   "id": "c-11",
+   "t": "Materiais de limpeza higienizados"
+  },
+  {
+   "id": "c-12",
+   "t": "Pendências registradas"
+  },
+  {
+   "id": "c-13",
+   "t": "Ambientes entregues em condições de uso"
+  }
+ ],
+ "guides": [
+  {
+   "id": "g1",
+   "section": "freq",
+   "title": "Geladeira",
+   "icon": "fridge",
+   "meta": "2× por semana · Seg: higienização, organização, validade e lista de compras · Sex: conferência e organização",
+   "status": "Definido",
+   "items": [
+    "Segunda: retirar os itens por prateleira, higienizar, verificar validade e condições de armazenamento.",
+    "Segunda: elaborar a lista de compras da semana.",
+    "Sexta: conferir e organizar para o fim de semana."
+   ]
+  },
+  {
+   "id": "g2",
+   "section": "freq",
+   "title": "Roupas de cama",
+   "icon": "bed",
+   "meta": "1× por semana, por quarto · Ter: quarto do casal · Qua: quartos das crianças e quarto de visita",
+   "status": "A validar",
+   "items": [
+    "Trocar no dia da faxina de cada quarto, evitando concentrar toda a roupa de cama em um só dia.",
+    "Lavar conforme a etiqueta de cada peça."
+   ]
+  },
+  {
+   "id": "g3",
+   "section": "freq",
+   "title": "Toalhas de banho",
+   "icon": "towel",
+   "meta": "3× por semana + sempre que necessário · Seg · Qua · Sex",
+   "status": "A validar",
+   "items": [
+    "Trocar no Bloco 03, junto com o recolhimento das roupas.",
+    "Substituição adicional sempre que necessário."
+   ]
+  },
+  {
+   "id": "g4",
+   "section": "freq",
+   "title": "Toalhas do lavabo (se houver)",
+   "icon": "towel",
+   "meta": "Sempre que necessário · Conferência reforçada na quinta",
+   "status": "Definido",
+   "items": [
+    "Substituir sempre que necessário; conferir também lixeira e poeira do lavabo."
+   ]
+  },
+  {
+   "id": "g5",
+   "section": "freq",
+   "title": "Vidros",
+   "icon": "window",
+   "meta": "1× por semana, por ambiente · Ter: quarto do casal · Qua: quartos das crianças e quarto de visita · Sex: salas e cozinha",
+   "status": "Definido",
+   "items": [
+    "Limpar os vidros antes do piso do ambiente, para que respingos não sujem o piso já limpo."
+   ]
+  },
+  {
+   "id": "g6",
+   "section": "freq",
+   "title": "Armários internos",
+   "icon": "cabinet",
+   "meta": "1× por semana, em blocos de manutenção · Qua: armários, sala e despensa",
+   "status": "A validar",
+   "items": [
+    "Manutenção da organização interna — não é faxina profunda diária.",
+    "Somente armários autorizados pela família; respeitar a privacidade."
+   ]
+  },
+  {
+   "id": "g7",
+   "section": "freq",
+   "title": "Aparador da cafeteira",
+   "icon": "coffee",
+   "meta": "Diário · Seg a Sex · Bloco 01 e conferência ao longo do dia",
+   "status": "Definido",
+   "items": [
+    "Conferir limpeza, abastecimento e organização."
+   ]
+  },
+  {
+   "id": "g8",
+   "section": "freq",
+   "title": "Lavanderia",
+   "icon": "wash",
+   "meta": "Diário · Seg a Sex · início no Bloco 03, entrega no Bloco 07",
+   "status": "Definido",
+   "items": [
+    "Separar as roupas por tecido, cor e instruções de lavagem.",
+    "Lavar, secar e guardar adequadamente os panos de limpeza.",
+    "Não misturar panos de banheiro, cozinha e demais ambientes.",
+    "Não guardar peças ou calçados ainda úmidos.",
+    "Encerrar o dia com os equipamentos organizados."
+   ]
+  },
+  {
+   "id": "g9",
+   "section": "amb",
+   "title": "Cozinha",
+   "icon": "plate",
+   "meta": "",
+   "items": [
+    "A cozinha é o primeiro ambiente do dia: o café da família vem antes de qualquer outra tarefa.",
+    "Depois do café, deixar bancadas livres para as atividades do almoço.",
+    "Piso da cozinha sempre por último na limpeza do ambiente."
+   ]
+  },
+  {
+   "id": "g10",
+   "section": "amb",
+   "title": "Aparador da cafeteira",
+   "icon": "coffee",
+   "meta": "",
+   "items": [
+    "Conferir diariamente limpeza, abastecimento e organização.",
+    "Repetir a conferência ao passar pela cozinha e no encerramento."
+   ]
+  },
+  {
+   "id": "g11",
+   "section": "amb",
+   "title": "Salas e ambientes sociais",
+   "icon": "door",
+   "meta": "",
+   "items": [
+    "Devem estar prontas todos os dias para receber pessoas. Se houver escritório em casa, deixá-lo pronto para uso.",
+    "Papéis e documentos de trabalho: alinhar sem ler, descartar ou mudar de lugar. Na dúvida, deixar como está e perguntar."
+   ]
+  },
+  {
+   "id": "g12",
+   "section": "amb",
+   "title": "Quartos",
+   "icon": "bed",
+   "meta": "",
+   "items": [
+    "Organizar primeiro (camas, objetos, roupas), limpar depois — um ambiente organizado uma única vez.",
+    "Respeitar a privacidade: não abrir gavetas e armários sem autorização.",
+    "Guardar roupas passadas antes de limpar o piso."
+   ]
+  },
+  {
+   "id": "g13",
+   "section": "amb",
+   "title": "Quarto do casal",
+   "icon": "bed",
+   "meta": "",
+   "items": [
+    "Faxina completa na terça, com vidros e troca da roupa de cama.",
+    "Closets, gavetas e criados-mudos somente com autorização; objetos pessoais e documentos permanecem onde estão."
+   ]
+  },
+  {
+   "id": "g14",
+   "section": "amb",
+   "title": "Quartos das crianças (se houver)",
+   "icon": "bed",
+   "meta": "",
+   "items": [
+    "Faxina na quarta, com vidros e troca da roupa de cama.",
+    "Organizar brinquedos, livros e material escolar por categoria, cada item no seu lugar.",
+    "Produtos de limpeza nunca ficam ao alcance das crianças: guardar logo após o uso."
+   ]
+  },
+  {
+   "id": "g15",
+   "section": "amb",
+   "title": "Quarto de visita (se houver)",
+   "icon": "bed",
+   "meta": "",
+   "items": [
+    "Faxina na quarta, com vidros; trocar a roupa de cama sempre que o quarto for usado.",
+    "Mesmo sem uso, retirar o pó e arejar, para que esteja sempre pronto para receber.",
+    "Antes do fim de semana ou de uma visita: cama feita, toalhas limpas e lixeira vazia."
+   ]
+  },
+  {
+   "id": "g16",
+   "section": "amb",
+   "title": "Banheiros e lavabo",
+   "icon": "drop",
+   "meta": "",
+   "items": [
+    "Materiais do banheiro são exclusivos e não circulam por outros ambientes (circuito sanitário com kit exclusivo).",
+    "Panos separados por ambiente, com microfibras por cor. Definir as cores com a família.",
+    "Lavabo (se houver): poeira, lixeira e toalhas sempre conferidos — é o banheiro das visitas."
+   ]
+  },
+  {
+   "id": "g17",
+   "section": "amb",
+   "title": "Lavanderia e panos",
+   "icon": "wash",
+   "meta": "",
+   "items": [
+    "Iniciar a primeira lavagem logo após recolher as roupas, para a máquina trabalhar enquanto a limpeza acontece.",
+    "Separar por tecido, cor e etiqueta; não misturar panos de banheiro, cozinha e demais ambientes.",
+    "Nunca guardar peças úmidas; encerrar o dia com bancadas, piso e equipamentos organizados."
+   ]
+  },
+  {
+   "id": "g18",
+   "section": "amb",
+   "title": "Calçados",
+   "icon": "shoe",
+   "meta": "",
+   "items": [
+    "Limpar pela manhã para que sequem até o fim do expediente.",
+    "Guardar somente quando completamente secos; os úmidos permanecem em local ventilado."
+   ]
+  },
+  {
+   "id": "g19",
+   "section": "amb",
+   "title": "Garagens, entradas e piscina (se houver)",
+   "icon": "home",
+   "meta": "",
+   "items": [
+    "Executar durante o café da família, sem interferir na circulação dos moradores.",
+    "Usar água somente quando adequado; na piscina, remover a poeira da área ao redor."
+   ]
+  },
+  {
+   "id": "g20",
+   "section": "amb",
+   "title": "Área gourmet e churrasqueira (se houver)",
+   "icon": "flame",
+   "meta": "",
+   "items": [
+    "Segunda: limpeza após o almoço. Quinta: conforme a necessidade.",
+    "Sexta: conferida, organizada e pronta para uso no fim de semana."
+   ]
+  },
+  {
+   "id": "g21",
+   "section": "amb",
+   "title": "Geladeira e despensa",
+   "icon": "fridge",
+   "meta": "",
+   "items": [
+    "Segunda: higienizar, verificar validade e preparar a lista de compras.",
+    "Sexta: conferir e organizar. Quarta: manutenção da organização da despensa."
+   ]
+  },
+  {
+   "id": "g22",
+   "section": "princ",
+   "title": "Sequência de todos os dias",
+   "meta": "",
+   "items": [
+    "Preparar → Organizar → Executar a limpeza → Conferir → Finalizar"
+   ]
+  },
+  {
+   "id": "g23",
+   "section": "princ",
+   "title": "O café da família vem primeiro",
+   "meta": "",
+   "items": [
+    "Ao chegar, a cozinha é preparada e o café servido antes de qualquer outra atividade."
+   ]
+  },
+  {
+   "id": "g24",
+   "section": "princ",
+   "title": "Organizar antes de limpar",
+   "meta": "",
+   "items": [
+    "Camas, objetos, resíduos e roupas são resolvidos no Bloco 03. A limpeza do Bloco 04 encontra os ambientes livres — cada ambiente é organizado uma única vez."
+   ]
+  },
+  {
+   "id": "g25",
+   "section": "princ",
+   "title": "Pisos sempre por último",
+   "meta": "",
+   "items": [
+    "Primeiro o que produz sujeira (pó, vidros, banheiros); o piso fecha a limpeza de cada ambiente."
+   ]
+  },
+  {
+   "id": "g26",
+   "section": "princ",
+   "title": "A máquina trabalha enquanto você trabalha",
+   "meta": "",
+   "items": [
+    "A lavagem começa antes da limpeza principal; ao fim de cada ciclo, estender e iniciar a próxima."
+   ]
+  },
+  {
+   "id": "g27",
+   "section": "princ",
+   "title": "Uma viagem à lavanderia",
+   "meta": "",
+   "items": [
+    "Roupas, toalhas e roupa de cama do dia são recolhidas juntas, evitando idas e vindas entre quartos e lavanderia."
+   ]
+  },
+  {
+   "id": "g28",
+   "section": "princ",
+   "title": "Materiais por ambiente",
+   "meta": "",
+   "items": [
+    "Banheiro, cozinha e demais áreas com panos e utensílios próprios, sem contaminação cruzada."
+   ]
+  },
+  {
+   "id": "g29",
+   "section": "princ",
+   "title": "O almoço tem hora protegida",
+   "meta": "",
+   "items": [
+    "Tarefas demoradas ficam antes do Bloco 05 ou depois da pausa do almoço, nunca encostadas no serviço da refeição."
+   ]
+  },
+  {
+   "id": "g30",
+   "section": "princ",
+   "title": "Pausas fazem parte da rotina",
+   "meta": "",
+   "items": [
+    "A pausa do café e a do almoço da colaboradora estão previstas em todos os dias."
+   ]
+  },
+  {
+   "id": "g31",
+   "section": "princ",
+   "title": "Discrição e privacidade",
+   "meta": "",
+   "items": [
+    "Escritório, quartos e armários são tratados com sigilo e só com autorização."
+   ]
+  },
+  {
+   "id": "g32",
+   "section": "princ",
+   "title": "Conferir e registrar",
+   "meta": "",
+   "items": [
+    "O dia termina com a conferência final; o que não foi feito é registrado como pendência, não esquecido."
+   ]
+  },
+  {
+   "id": "g33",
+   "section": "val",
+   "title": "Ambientes da casa",
+   "meta": "",
+   "items": [
+    "Conferir quais ambientes a casa tem: lavabo, área gourmet, churrasqueira, piscina, escritório. Tarefas de ambientes que a casa não tiver ficam sem marcar ou podem ser removidas no editor."
+   ]
+  },
+  {
+   "id": "g34",
+   "section": "val",
+   "title": "Quartos",
+   "meta": "",
+   "items": [
+    "Confirmar quantos quartos de cada tipo a casa tem: quarto do casal (faxina na terça), quartos das crianças e quarto de visita (faxina na quarta). Se a casa não tiver algum deles, a tarefa fica sem marcar ou pode ser removida no editor."
+   ]
+  },
+  {
+   "id": "g35",
+   "section": "val",
+   "title": "Roupas de cama",
+   "meta": "",
+   "items": [
+    "Troca no dia da faxina de cada quarto (terça e quarta); no quarto de visita, sempre que tiver sido usado."
+   ]
+  },
+  {
+   "id": "g36",
+   "section": "val",
+   "title": "Toalhas de banho",
+   "meta": "",
+   "items": [
+    "Dias de referência sugeridos: segunda, quarta e sexta."
+   ]
+  },
+  {
+   "id": "g37",
+   "section": "val",
+   "title": "Horários",
+   "meta": "",
+   "items": [
+    "Definir início e fim do expediente, horário do café e do almoço da família e duração das pausas da colaboradora."
+   ]
+  },
+  {
+   "id": "g38",
+   "section": "val",
+   "title": "Preparo do almoço",
+   "meta": "",
+   "items": [
+    "A rotina prevê preparar a cozinha e a mesa; definir quem prepara a refeição."
+   ]
+  },
+  {
+   "id": "g39",
+   "section": "val",
+   "title": "Roupas para passar",
+   "meta": "",
+   "items": [
+    "Terça separa as roupas para passar e quarta guarda as passadas — definir quem passa e em que momento."
+   ]
+  },
+  {
+   "id": "g40",
+   "section": "val",
+   "title": "Dimensão da casa",
+   "meta": "",
+   "items": [
+    "Registrar metragem e número de quartos e banheiros, para estimar os tempos de cada bloco."
+   ]
+  },
+  {
+   "id": "g41",
+   "section": "val",
+   "title": "Uso de água",
+   "meta": "",
+   "items": [
+    "Garagens, entradas e área da piscina (se houver): definir quando a lavagem com água é adequada."
+   ]
+  },
+  {
+   "id": "g42",
+   "section": "val",
+   "title": "Armários internos",
+   "meta": "",
+   "items": [
+    "Definir quais armários a colaboradora pode abrir e organizar."
+   ]
+  },
+  {
+   "id": "g43",
+   "section": "val",
+   "title": "Panos e produtos",
+   "meta": "",
+   "items": [
+    "Definir com a família as cores de panos por ambiente e os produtos por superfície."
+   ]
+  },
+  {
+   "id": "g44",
+   "section": "val",
+   "title": "Lavanderia",
+   "meta": "",
+   "items": [
+    "Seguir as etiquetas das peças e as orientações da família."
+   ]
+  },
+  {
+   "id": "g45",
+   "section": "val",
+   "title": "Calçados programados",
+   "meta": "",
+   "items": [
+    "Definir quais calçados entram em cada dia (terça a sexta)."
+   ]
+  },
+  {
+   "id": "g46",
+   "section": "val",
+   "title": "Lixeiras",
+   "meta": "",
+   "items": [
+    "Definir a programação de limpeza das lixeiras."
+   ]
+  },
+  {
+   "id": "g47",
+   "section": "val",
+   "title": "Lista de compras",
+   "meta": "",
+   "items": [
+    "Definir a quem a lista é entregue e em que formato."
+   ]
+  }
+ ],
+ "instr": {
+  "cats": [
+   {
+    "id": "c1",
+    "nome": "Limpeza de pisos",
+    "icon": "spark",
+    "subs": [
+     {
+      "id": "c1s1",
+      "nome": "Rotina de limpeza"
+     },
+     {
+      "id": "c1s2",
+      "nome": "Tipos de piso"
+     }
+    ]
+   },
+   {
+    "id": "c2",
+    "nome": "Produtos de limpeza",
+    "icon": "drop",
+    "subs": [
+     {
+      "id": "c2s1",
+      "nome": "Uso correto"
+     },
+     {
+      "id": "c2s2",
+      "nome": "Segurança"
+     }
+    ]
+   },
+   {
+    "id": "c3",
+    "nome": "Limpeza de banheiros",
+    "icon": "towel",
+    "subs": [
+     {
+      "id": "c3s1",
+      "nome": "Limpeza completa"
+     },
+     {
+      "id": "c3s2",
+      "nome": "Conferência"
+     }
+    ]
+   },
+   {
+    "id": "c4",
+    "nome": "Limpeza e conservação de calçados",
+    "icon": "shoe",
+    "subs": [
+     {
+      "id": "c4s1",
+      "nome": "Identificação e limpeza"
+     },
+     {
+      "id": "c4s2",
+      "nome": "Secagem e conservação"
+     }
+    ]
+   },
+   {
+    "id": "c5",
+    "nome": "Produtos proibidos e cuidados",
+    "icon": "alert",
+    "subs": [
+     {
+      "id": "c5s1",
+      "nome": "Superfícies de alto padrão"
+     },
+     {
+      "id": "c5s2",
+      "nome": "Acidentes e danos"
+     }
+    ]
+   }
+  ],
+  "procs": [
+   {
+    "id": "p1",
+    "cat": "c1",
+    "sub": "c1s1",
+    "nome": "Limpeza diária de pisos",
+    "objetivo": "Remover pó e sujeira do piso sem danificar o revestimento e sem deixar marcas ou resíduos.",
+    "materiais": [
+     "Vassoura de pelo macio ou aspirador",
+     "Mop ou rodo com pano de microfibra",
+     "Dois baldes: um com a solução e outro com água limpa",
+     "Panos de microfibra separados por ambiente",
+     "Luvas de borracha",
+     "Placa de \"piso molhado\" quando houver circulação"
+    ],
+    "produtos": [
+     "Detergente neutro ou limpador indicado pelo fabricante do piso",
+     "Diluição: exatamente a indicada no rótulo do produto"
+    ],
+    "proibidos": [
+     "Misturar produtos de limpeza",
+     "Excesso de água em madeira e laminado",
+     "Palha de aço, saponáceo e esponjas abrasivas em pisos polidos",
+     "Cera em porcelanato sem indicação do fabricante"
+    ],
+    "passos": [
+     "Retirar do caminho objetos soltos, tapetes e cadeiras leves.",
+     "Remover o pó e os resíduos com vassoura macia ou aspirador, começando pelos cantos e rodapés.",
+     "Preparar a solução no balde na diluição indicada no rótulo.",
+     "Umedecer e torcer bem o pano ou o mop: ele deve ficar úmido, não encharcado.",
+     "Limpar do fundo do ambiente em direção à saída, para não pisar no piso já limpo.",
+     "Enxaguar o pano no balde de água limpa sempre que estiver sujo e trocar a água quando turvar.",
+     "Secar com pano seco os pisos que marcam com água ou que ficam escorregadios.",
+     "Recolocar móveis e tapetes somente com o piso seco."
+    ],
+    "cuidados": [
+     "Sinalizar o piso molhado e avisar quem estiver em casa.",
+     "Usar luvas ao manusear produtos.",
+     "Não arrastar móveis: levantar com ajuda quando necessário.",
+     "Mancha desconhecida: perguntar à responsável antes de testar qualquer produto."
+    ],
+    "imagens": [],
+    "videos": [],
+    "criterios": [
+     "Piso sem pó, manchas ou marcas de pano",
+     "Sem poças de água",
+     "Cantos e rodapés limpos",
+     "Móveis e tapetes recolocados no lugar"
+    ],
+    "checklist": [
+     "Pó removido, inclusive dos cantos",
+     "Solução preparada conforme o rótulo",
+     "Limpeza feita do fundo para a saída",
+     "Piso sem poças ou marcas de pano",
+     "Rodapés conferidos",
+     "Móveis e tapetes recolocados com o piso seco"
+    ],
+    "validar": true,
+    "fonte": "Conteúdo-base com orientações gerais de conservação e segurança. Validar com a responsável pela casa, com os rótulos dos produtos usados e com os manuais dos fabricantes dos revestimentos e objetos."
+   },
+   {
+    "id": "p2",
+    "cat": "c1",
+    "sub": "c1s2",
+    "nome": "Como identificar o tipo de piso",
+    "objetivo": "Reconhecer o revestimento de cada ambiente antes de escolher o produto e o método de limpeza.",
+    "materiais": [
+     "Caderno ou o próprio app (Regras da casa) para anotar o piso de cada ambiente"
+    ],
+    "produtos": [],
+    "proibidos": [],
+    "passos": [
+     "Perguntar à responsável pela casa qual é o piso de cada ambiente e anotar.",
+     "Pedras naturais (mármore, granito, travertino): desenhos e veios irregulares; o mármore costuma ser mais claro e marca com facilidade.",
+     "Porcelanato: peças grandes e uniformes, rejunte fino; pode ser polido (brilhante) ou acetinado/fosco.",
+     "Cerâmica: peças esmaltadas, normalmente menores, com rejunte mais aparente.",
+     "Madeira maciça, taco ou assoalho: emendas e veios naturais de madeira.",
+     "Laminado e vinílico: imitam madeira com padrão que se repete; o vinílico é mais macio e silencioso ao pisar.",
+     "Na dúvida, não testar produto no piso: perguntar antes."
+    ],
+    "cuidados": [
+     "Nunca usar produto ácido ou abrasivo para \"descobrir\" o tipo de piso.",
+     "Em casas com pisos diferentes, deixar a informação de cada ambiente registrada."
+    ],
+    "imagens": [],
+    "videos": [],
+    "criterios": [
+     "Tipo de piso de cada ambiente confirmado com a responsável e registrado"
+    ],
+    "checklist": [
+     "Tipo de piso confirmado com a responsável",
+     "Informação registrada nas regras da casa"
+    ],
+    "validar": true,
+    "fonte": "Conteúdo-base com orientações gerais de conservação e segurança. Validar com a responsável pela casa, com os rótulos dos produtos usados e com os manuais dos fabricantes dos revestimentos e objetos."
+   },
+   {
+    "id": "p3",
+    "cat": "c1",
+    "sub": "c1s2",
+    "nome": "Cuidados por tipo de piso",
+    "objetivo": "Aplicar o cuidado adequado a cada revestimento, preservando brilho, cor e acabamento.",
+    "materiais": [
+     "Panos de microfibra",
+     "Mop",
+     "Vassoura macia ou aspirador"
+    ],
+    "produtos": [
+     "Detergente neutro diluído conforme o rótulo (uso geral)",
+     "Produtos específicos (para madeira, mármore, vinílico) somente quando indicados pelo fabricante e autorizados pela responsável"
+    ],
+    "proibidos": [
+     "Ácidos (vinagre, limão, removedores de ferrugem e de rejunte) em mármore, granito e outras pedras",
+     "Abrasivos em pisos polidos, pedras e vinílico",
+     "Água em excesso em madeira e laminado",
+     "Solventes e produtos à base de petróleo em vinílico",
+     "Cera e produtos que formam película sem orientação do fabricante"
+    ],
+    "passos": [
+     "Porcelanato: detergente neutro diluído, pano bem torcido; secar se ficar marcado.",
+     "Mármore e pedras claras: somente produto neutro ou próprio para mármore; secar logo depois. Ácidos mancham e corroem a pedra.",
+     "Granito: produto neutro; evitar ácidos e abrasivos, que tiram o brilho.",
+     "Madeira (maciça, taco, assoalho): retirar o pó primeiro; pano apenas úmido e bem torcido ou produto próprio para madeira; nunca jogar água; secar na hora.",
+     "Laminado: pouca água e pano bem torcido; não usar cera.",
+     "Vinílico: detergente neutro diluído; nada de solventes ou removedores.",
+     "Cerâmica: detergente neutro; no rejunte, escova de cerdas macias."
+    ],
+    "cuidados": [
+     "Estas são orientações gerais: a orientação do fabricante do piso e do produto sempre prevalece.",
+     "Ceras, impermeabilizantes e removedores só com autorização da responsável."
+    ],
+    "imagens": [],
+    "videos": [],
+    "criterios": [
+     "Produto escolhido de acordo com o piso",
+     "Nenhuma mancha nova, perda de brilho ou risco",
+     "Piso seco ao final"
+    ],
+    "checklist": [
+     "Tipo de piso conferido",
+     "Produto compatível com o piso",
+     "Água em quantidade mínima em madeira e laminado",
+     "Piso seco ao final"
+    ],
+    "validar": true,
+    "fonte": "Conteúdo-base com orientações gerais de conservação e segurança. Validar com a responsável pela casa, com os rótulos dos produtos usados e com os manuais dos fabricantes dos revestimentos e objetos."
+   },
+   {
+    "id": "p4",
+    "cat": "c2",
+    "sub": "c2s1",
+    "nome": "Como usar produtos de limpeza com segurança",
+    "objetivo": "Usar cada produto para a finalidade certa, na diluição indicada pelo fabricante e com proteção.",
+    "materiais": [
+     "Luvas de borracha",
+     "Óculos de proteção ao manusear produtos concentrados, quando o rótulo indicar",
+     "Borrifadores identificados com o nome do produto",
+     "Medidor ou tampa dosadora"
+    ],
+    "produtos": [
+     "Detergente neutro: limpeza geral de pisos, bancadas e superfícies laváveis",
+     "Desinfetante: desinfecção de pisos e sanitários, conforme o rótulo",
+     "Água sanitária: desinfecção de louças sanitárias e de áreas indicadas no rótulo, sempre diluída",
+     "Limpa-vidros: vidros e espelhos",
+     "Multiuso: somente nas superfícies indicadas no rótulo",
+     "Álcool 70%: superfícies pequenas indicadas no rótulo; é inflamável"
+    ],
+    "proibidos": [
+     "Misturar produtos",
+     "Reaproveitar embalagens de alimentos ou bebidas",
+     "Usar mais produto do que o indicado"
+    ],
+    "passos": [
+     "Ler o rótulo antes de usar: finalidade, modo de uso, diluição e cuidados.",
+     "Usar a diluição indicada pelo fabricante: mais produto não limpa mais e pode manchar ou deixar resíduo.",
+     "Diluir conforme o rótulo; quando não houver outra instrução, colocar primeiro a água e depois o produto.",
+     "Identificar borrifadores e frascos com o nome do produto.",
+     "Em superfície nova ou delicada, testar em um ponto escondido, com autorização.",
+     "Manter o ambiente ventilado durante e depois do uso.",
+     "Fechar e guardar o produto logo após o uso."
+    ],
+    "cuidados": [
+     "Usar luvas sempre.",
+     "Produtos na embalagem original, longe de alimentos, do calor e do alcance de crianças e animais.",
+     "Confirmar com a responsável quais produtos e marcas são usados na casa."
+    ],
+    "imagens": [],
+    "videos": [],
+    "criterios": [
+     "Produto adequado à superfície",
+     "Diluição conforme o rótulo",
+     "Produtos guardados e frascos identificados"
+    ],
+    "checklist": [
+     "Rótulo lido",
+     "Diluição conforme o fabricante",
+     "Frasco identificado",
+     "Ambiente ventilado",
+     "Produto guardado após o uso"
+    ],
+    "validar": true,
+    "fonte": "Conteúdo-base com orientações gerais de conservação e segurança. Validar com a responsável pela casa, com os rótulos dos produtos usados e com os manuais dos fabricantes dos revestimentos e objetos."
+   },
+   {
+    "id": "p5",
+    "cat": "c2",
+    "sub": "c2s2",
+    "nome": "Produtos que nunca devem ser misturados",
+    "objetivo": "Evitar intoxicações e acidentes causados pela mistura de produtos de limpeza.",
+    "materiais": [],
+    "produtos": [],
+    "proibidos": [
+     "Água sanitária (cloro) + amoníaco ou produtos com amônia: libera gases tóxicos",
+     "Água sanitária + produtos ácidos (vinagre, removedores de ferrugem, alguns limpadores de vaso e de rejunte): libera gás cloro, tóxico",
+     "Água sanitária + álcool: forma compostos tóxicos",
+     "Desinfetantes ou limpadores diferentes entre si: reação imprevisível"
+    ],
+    "passos": [
+     "Usar um produto de cada vez.",
+     "Enxaguar a superfície com água antes de aplicar outro produto.",
+     "Não aplicar produtos diferentes em sequência no mesmo vaso sanitário ou ralo sem enxaguar.",
+     "Em caso de mistura acidental: sair do ambiente, abrir janelas se for seguro e não tentar neutralizar.",
+     "Avisar imediatamente a responsável pela casa.",
+     "Em caso de mal-estar, contato com os olhos ou ingestão: procurar atendimento médico levando o rótulo do produto (SAMU 192; Disque-Intoxicação da Anvisa 0800 722 6001 — confirmar o número vigente)."
+    ],
+    "cuidados": [
+     "Nunca misturar produtos \"para potencializar\" a limpeza.",
+     "Não guardar restos de solução preparada em garrafas sem identificação."
+    ],
+    "imagens": [],
+    "videos": [],
+    "criterios": [
+     "Nenhum produto misturado",
+     "Produtos usados um de cada vez, com enxágue entre eles"
+    ],
+    "checklist": [
+     "Um produto de cada vez",
+     "Enxágue entre produtos diferentes",
+     "Ambiente ventilado"
+    ],
+    "validar": true,
+    "fonte": "Conteúdo-base com orientações gerais de conservação e segurança. Validar com a responsável pela casa, com os rótulos dos produtos usados e com os manuais dos fabricantes dos revestimentos e objetos."
+   },
+   {
+    "id": "p6",
+    "cat": "c2",
+    "sub": "c2s2",
+    "nome": "Armazenamento seguro de produtos",
+    "objetivo": "Guardar os produtos de forma segura, preservando a validade e evitando acidentes.",
+    "materiais": [],
+    "produtos": [],
+    "proibidos": [],
+    "passos": [
+     "Manter cada produto na embalagem original, bem fechada e com o rótulo legível.",
+     "Guardar em local ventilado, fresco e protegido do sol.",
+     "Separar os produtos de limpeza dos alimentos.",
+     "Deixar fora do alcance de crianças e animais (armário alto ou com trava).",
+     "Manter produtos inflamáveis, como o álcool, longe do fogão e de fontes de calor.",
+     "Guardar produtos à base de cloro separados dos ácidos.",
+     "Conferir a validade e descartar embalagens conforme o rótulo."
+    ],
+    "cuidados": [
+     "Nunca transferir produto para garrafas de bebida.",
+     "Avisar a responsável quando um produto estiver acabando (lista de compras)."
+    ],
+    "imagens": [],
+    "videos": [],
+    "criterios": [
+     "Produtos fechados, identificados e no lugar definido",
+     "Nenhum produto ao alcance de crianças"
+    ],
+    "checklist": [
+     "Embalagens fechadas e identificadas",
+     "Longe de alimentos e do calor",
+     "Fora do alcance de crianças e animais",
+     "Validade conferida"
+    ],
+    "validar": true,
+    "fonte": "Conteúdo-base com orientações gerais de conservação e segurança. Validar com a responsável pela casa, com os rótulos dos produtos usados e com os manuais dos fabricantes dos revestimentos e objetos."
+   },
+   {
+    "id": "p7",
+    "cat": "c3",
+    "sub": "c3s1",
+    "nome": "Limpeza completa do banheiro",
+    "objetivo": "Deixar o banheiro limpo, higienizado, seco e abastecido, sem danificar louças, metais, vidros e pedras.",
+    "materiais": [
+     "Kit exclusivo do banheiro: luvas, panos de cor própria, escova sanitária, esponja não abrasiva, rodo e balde",
+     "Pano seco para metais e espelho"
+    ],
+    "produtos": [
+     "Detergente neutro para pias, bancadas, box e revestimentos",
+     "Desinfetante ou água sanitária diluída conforme o rótulo para as louças sanitárias",
+     "Limpa-vidros para o espelho",
+     "Produto próprio para box ou para pedras, somente quando indicado"
+    ],
+    "proibidos": [
+     "Misturar água sanitária com outros produtos",
+     "Abrasivos em metais, acrílico e vidros",
+     "Ácidos em bancadas de mármore e outras pedras",
+     "Usar o kit do banheiro em outros ambientes"
+    ],
+    "passos": [
+     "Ventilar: abrir a janela ou ligar o exaustor.",
+     "Organização inicial: recolher toalhas usadas, lixo e objetos fora do lugar; retirar os tapetes.",
+     "Aplicar o produto no interior do vaso sanitário e deixar agir pelo tempo indicado no rótulo.",
+     "Pia e bancada: limpar com detergente neutro e pano úmido; enxaguar e secar, principalmente os metais.",
+     "Espelho: aplicar o limpa-vidros no pano (não direto no espelho) e finalizar com pano seco.",
+     "Box: lavar vidros e paredes de cima para baixo com detergente neutro e esponja macia; enxaguar, puxar a água com o rodo e secar os trilhos.",
+     "Vaso sanitário: esfregar o interior com a escova; limpar assento, tampa, base e parte externa com o pano próprio; dar descarga.",
+     "Ralos: retirar cabelos e resíduos com luva, lavar a grelha e aplicar desinfetante conforme o rótulo.",
+     "Revestimentos: limpar os azulejos próximos à pia e ao vaso.",
+     "Piso: por último, do fundo para a porta; deixar seco.",
+     "Reposição: papel higiênico, sabonete, toalhas limpas e saco de lixo.",
+     "Lavar o kit do banheiro e guardá-lo separado dos demais materiais."
+    ],
+    "cuidados": [
+     "O kit do banheiro é exclusivo e não circula por outros ambientes.",
+     "Usar luvas durante toda a limpeza.",
+     "Bancadas de pedra: somente produto neutro.",
+     "Nunca misturar produtos."
+    ],
+    "imagens": [],
+    "videos": [],
+    "criterios": [
+     "Sem odor desagradável",
+     "Louças, metais e espelho sem marcas",
+     "Piso limpo e seco",
+     "Itens de uso repostos"
+    ],
+    "checklist": [
+     "Vaso sanitário higienizado",
+     "Pia e bancada limpas",
+     "Espelho sem marcas aparentes",
+     "Box limpo",
+     "Piso limpo e seco",
+     "Lixeira organizada",
+     "Papel higiênico abastecido",
+     "Sabonete disponível",
+     "Toalhas organizadas",
+     "Materiais guardados corretamente"
+    ],
+    "validar": true,
+    "fonte": "Conteúdo-base com orientações gerais de conservação e segurança. Validar com a responsável pela casa, com os rótulos dos produtos usados e com os manuais dos fabricantes dos revestimentos e objetos."
+   },
+   {
+    "id": "p8",
+    "cat": "c3",
+    "sub": "c3s2",
+    "nome": "Checklist final de conferência do banheiro",
+    "objetivo": "Conferir o banheiro antes de considerar a atividade concluída.",
+    "materiais": [],
+    "produtos": [],
+    "proibidos": [],
+    "passos": [
+     "Olhar o banheiro da porta, como uma visita veria.",
+     "Conferir louças, metais, espelho e box sob boa iluminação.",
+     "Conferir o piso: limpo, seco e sem fios de cabelo.",
+     "Conferir abastecimento: papel, sabonete, toalhas e saco de lixo.",
+     "Conferir se o kit de limpeza foi recolhido.",
+     "Registrar no app e, se pedido, tirar a foto DEPOIS do mesmo ângulo da foto ANTES."
+    ],
+    "cuidados": [],
+    "imagens": [],
+    "videos": [],
+    "criterios": [
+     "Todos os itens do checklist confirmados"
+    ],
+    "checklist": [
+     "Vaso sanitário higienizado",
+     "Pia e bancada limpas",
+     "Espelho sem marcas aparentes",
+     "Box limpo",
+     "Piso limpo e seco",
+     "Lixeira organizada",
+     "Papel higiênico abastecido",
+     "Sabonete disponível",
+     "Toalhas organizadas",
+     "Materiais guardados corretamente"
+    ],
+    "validar": true,
+    "fonte": "Conteúdo-base com orientações gerais de conservação e segurança. Validar com a responsável pela casa, com os rótulos dos produtos usados e com os manuais dos fabricantes dos revestimentos e objetos."
+   },
+   {
+    "id": "p9",
+    "cat": "c4",
+    "sub": "c4s1",
+    "nome": "Identificar o material do calçado",
+    "objetivo": "Reconhecer o material antes de limpar, para escolher o método e o produto corretos.",
+    "materiais": [],
+    "produtos": [],
+    "proibidos": [],
+    "passos": [
+     "Conferir a etiqueta interna do calçado, quando houver.",
+     "Couro liso: superfície lisa, com brilho suave e toque firme.",
+     "Camurça e nobuck: superfície aveludada (o nobuck tem o pelo mais curto e fino).",
+     "Tecido ou lona: trama aparente.",
+     "Sintético: imita couro, com aparência mais uniforme e plástica.",
+     "Tênis: geralmente combinam tecido, couro ou sintético e borracha.",
+     "Depois de identificar, seguir o procedimento do material nesta mesma categoria.",
+     "Na dúvida, perguntar à responsável antes de limpar."
+    ],
+    "cuidados": [
+     "Calçados de alto valor, couros exóticos ou muito delicados devem ser encaminhados a um profissional, com autorização."
+    ],
+    "imagens": [],
+    "videos": [],
+    "criterios": [
+     "Material identificado antes de qualquer limpeza"
+    ],
+    "checklist": [
+     "Etiqueta conferida",
+     "Material identificado",
+     "Procedimento do material escolhido"
+    ],
+    "validar": true,
+    "fonte": "Conteúdo-base com orientações gerais de conservação e segurança. Validar com a responsável pela casa, com os rótulos dos produtos usados e com os manuais dos fabricantes dos revestimentos e objetos."
+   },
+   {
+    "id": "p10",
+    "cat": "c4",
+    "sub": "c4s1",
+    "nome": "Limpeza de calçados de couro liso",
+    "objetivo": "Limpar o couro sem ressecar, manchar ou deformar o calçado.",
+    "materiais": [
+     "Pano macio",
+     "Escova de cerdas macias",
+     "Creme ou hidratante próprio para couro, quando autorizado"
+    ],
+    "produtos": [
+     "Sabão neutro bem diluído, apenas quando necessário",
+     "Creme ou hidratante próprio para couro, conforme o fabricante"
+    ],
+    "proibidos": [
+     "Molhar em excesso",
+     "Álcool, solventes, água sanitária e removedores",
+     "Secar ao sol, no secador ou perto de fonte de calor"
+    ],
+    "passos": [
+     "Retirar o pó com escova macia ou pano seco.",
+     "Se necessário, limpar com pano levemente úmido (ou com sabão neutro bem diluído), sem encharcar.",
+     "Retirar o resíduo com pano úmido limpo e secar com pano seco.",
+     "Deixar secar naturalmente, à sombra e em local ventilado.",
+     "Aplicar o creme próprio para couro somente com o calçado seco e se autorizado."
+    ],
+    "cuidados": [
+     "Testar produtos em área pouco visível.",
+     "Manchas de tinta, óleo ou descoloração: encaminhar a profissional."
+    ],
+    "imagens": [],
+    "videos": [],
+    "criterios": [
+     "Couro limpo, sem manchas novas, seco e sem deformação"
+    ],
+    "checklist": [
+     "Pó retirado",
+     "Pouca água utilizada",
+     "Seco à sombra",
+     "Guardado somente seco"
+    ],
+    "validar": true,
+    "fonte": "Conteúdo-base com orientações gerais de conservação e segurança. Validar com a responsável pela casa, com os rótulos dos produtos usados e com os manuais dos fabricantes dos revestimentos e objetos."
+   },
+   {
+    "id": "p11",
+    "cat": "c4",
+    "sub": "c4s1",
+    "nome": "Limpeza de camurça e nobuck",
+    "objetivo": "Limpar sem amassar o pelo e sem manchar.",
+    "materiais": [
+     "Escova própria para camurça",
+     "Borracha própria para camurça"
+    ],
+    "produtos": [
+     "Produtos específicos para camurça e nobuck, conforme o fabricante e com autorização"
+    ],
+    "proibidos": [
+     "Água em excesso",
+     "Sabão comum, álcool e solventes",
+     "Secador ou sol"
+    ],
+    "passos": [
+     "Com o calçado seco, escovar delicadamente no sentido do pelo.",
+     "Usar a borracha própria nas marcas mais leves.",
+     "Escovar novamente para levantar o pelo.",
+     "Guardar em local arejado."
+    ],
+    "cuidados": [
+     "Manchas de óleo, gordura ou tinta: não tentar remover; encaminhar a profissional.",
+     "Se molhar, deixar secar naturalmente à sombra e escovar depois de seco."
+    ],
+    "imagens": [],
+    "videos": [],
+    "criterios": [
+     "Pelo uniforme, sem manchas novas"
+    ],
+    "checklist": [
+     "Escovado no sentido do pelo",
+     "Sem uso de água em excesso",
+     "Guardado em local arejado"
+    ],
+    "validar": true,
+    "fonte": "Conteúdo-base com orientações gerais de conservação e segurança. Validar com a responsável pela casa, com os rótulos dos produtos usados e com os manuais dos fabricantes dos revestimentos e objetos."
+   },
+   {
+    "id": "p12",
+    "cat": "c4",
+    "sub": "c4s1",
+    "nome": "Limpeza de calçados de tecido e tênis",
+    "objetivo": "Limpar tecido, solado e cadarços sem deformar o calçado.",
+    "materiais": [
+     "Escova de cerdas macias",
+     "Pano",
+     "Papel toalha branco"
+    ],
+    "produtos": [
+     "Água e sabão neutro"
+    ],
+    "proibidos": [
+     "Máquina de lavar sem autorização da responsável e sem que a etiqueta permita",
+     "Água sanitária e alvejantes em tecidos coloridos",
+     "Secar ao sol forte ou no secador"
+    ],
+    "passos": [
+     "Retirar cadarços e palmilhas.",
+     "Escovar a seco para tirar a terra.",
+     "Limpar o tecido com escova macia, água e sabão neutro, sem encharcar.",
+     "Escovar o solado de borracha separadamente.",
+     "Retirar o sabão com pano úmido.",
+     "Colocar papel toalha branco dentro para manter o formato e absorver a umidade (jornal pode manchar).",
+     "Secar à sombra, em local ventilado."
+    ],
+    "cuidados": [
+     "Tênis com partes de couro ou camurça: limpar cada parte conforme o seu material."
+    ],
+    "imagens": [],
+    "videos": [],
+    "criterios": [
+     "Tecido e solado limpos, calçado seco e com formato preservado"
+    ],
+    "checklist": [
+     "Cadarços e palmilhas retirados",
+     "Sabão removido",
+     "Papel toalha dentro",
+     "Secagem à sombra"
+    ],
+    "validar": true,
+    "fonte": "Conteúdo-base com orientações gerais de conservação e segurança. Validar com a responsável pela casa, com os rótulos dos produtos usados e com os manuais dos fabricantes dos revestimentos e objetos."
+   },
+   {
+    "id": "p13",
+    "cat": "c4",
+    "sub": "c4s2",
+    "nome": "Secagem, armazenamento e quando chamar um profissional",
+    "objetivo": "Conservar os calçados por mais tempo e evitar mofo, deformação e danos.",
+    "materiais": [],
+    "produtos": [],
+    "proibidos": [],
+    "passos": [
+     "Secar sempre à sombra e em local ventilado.",
+     "Guardar somente quando estiverem completamente secos.",
+     "Usar formas ou papel para manter o formato.",
+     "Guardar em local arejado, de preferência em sacos de tecido que deixem o ar circular.",
+     "Separar os calçados de uso diário dos de uso eventual."
+    ],
+    "cuidados": [
+     "Encaminhar a profissional: couros exóticos, calçados de alto valor, manchas de tinta ou óleo, descoloração e danos em costura ou solado — sempre com autorização da responsável."
+    ],
+    "imagens": [],
+    "videos": [],
+    "criterios": [
+     "Calçados secos, com formato preservado e guardados no lugar definido"
+    ],
+    "checklist": [
+     "Completamente secos",
+     "Formato preservado",
+     "Guardados em local arejado"
+    ],
+    "validar": true,
+    "fonte": "Conteúdo-base com orientações gerais de conservação e segurança. Validar com a responsável pela casa, com os rótulos dos produtos usados e com os manuais dos fabricantes dos revestimentos e objetos."
+   },
+   {
+    "id": "p14",
+    "cat": "c5",
+    "sub": "c5s1",
+    "nome": "Produtos inadequados por tipo de material",
+    "objetivo": "Prevenir danos permanentes a superfícies e acabamentos de alto padrão.",
+    "materiais": [],
+    "produtos": [],
+    "proibidos": [
+     "Mármore e pedras claras: ácidos (vinagre, limão), abrasivos e produtos não indicados para pedra",
+     "Granito: ácidos e abrasivos",
+     "Madeira e móveis laqueados: excesso de água, álcool, solventes e multiuso sem indicação",
+     "Inox: palha de aço, saponáceo e cloro (podem riscar e manchar)",
+     "Vidros e espelhos: abrasivos",
+     "Acrílico: álcool e abrasivos (riscam e deixam opaco)",
+     "Couro de móveis: álcool e solventes",
+     "Metais dourados ou banhados: abrasivos e ácidos"
+    ],
+    "passos": [
+     "Antes de limpar, identificar o material da superfície.",
+     "Na dúvida, usar apenas pano seco ou levemente úmido com água e perguntar à responsável.",
+     "Seguir o manual do fabricante do móvel, revestimento ou equipamento."
+    ],
+    "cuidados": [
+     "Orientações gerais: o manual do fabricante prevalece.",
+     "Produtos novos só com autorização da responsável."
+    ],
+    "imagens": [],
+    "videos": [],
+    "criterios": [
+     "Nenhum produto inadequado usado",
+     "Superfícies sem manchas, riscos ou perda de brilho"
+    ],
+    "checklist": [
+     "Material identificado",
+     "Produto compatível",
+     "Dúvidas esclarecidas antes de limpar"
+    ],
+    "validar": true,
+    "fonte": "Conteúdo-base com orientações gerais de conservação e segurança. Validar com a responsável pela casa, com os rótulos dos produtos usados e com os manuais dos fabricantes dos revestimentos e objetos."
+   },
+   {
+    "id": "p15",
+    "cat": "c5",
+    "sub": "c5s1",
+    "nome": "Preservação de móveis, acabamentos e objetos delicados",
+    "objetivo": "Proteger o patrimônio da casa durante a limpeza e a organização.",
+    "materiais": [
+     "Pano de microfibra seco",
+     "Espanador macio",
+     "Luvas de algodão para objetos delicados, quando indicado"
+    ],
+    "produtos": [],
+    "proibidos": [],
+    "passos": [
+     "Tirar o pó com pano seco ou espanador macio.",
+     "Aplicar o produto no pano, nunca direto no móvel ou no objeto.",
+     "Levantar os objetos para limpar embaixo; não arrastar.",
+     "Recolocar cada objeto exatamente no lugar.",
+     "Obras de arte, porcelanas, cristais, objetos de valor e eletrônicos: limpar somente com autorização e orientação.",
+     "Usar escada adequada; nunca subir em cadeiras ou móveis."
+    ],
+    "cuidados": [
+     "Objetos de valor sentimental merecem o mesmo cuidado que os de valor financeiro.",
+     "Respeitar a privacidade: não abrir gavetas e armários sem autorização."
+    ],
+    "imagens": [],
+    "videos": [],
+    "criterios": [
+     "Móveis e objetos limpos, sem danos e no lugar original"
+    ],
+    "checklist": [
+     "Produto aplicado no pano",
+     "Objetos levantados, não arrastados",
+     "Tudo recolocado no lugar"
+    ],
+    "validar": true,
+    "fonte": "Conteúdo-base com orientações gerais de conservação e segurança. Validar com a responsável pela casa, com os rótulos dos produtos usados e com os manuais dos fabricantes dos revestimentos e objetos."
+   },
+   {
+    "id": "p16",
+    "cat": "c5",
+    "sub": "c5s2",
+    "nome": "O que fazer em caso de acidente ou dano",
+    "objetivo": "Agir com segurança e transparência quando algo der errado.",
+    "materiais": [],
+    "produtos": [],
+    "proibidos": [],
+    "passos": [
+     "Parar a atividade.",
+     "Segurança primeiro: vidro quebrado se recolhe com luvas e cuidado; com produto químico, ventilar o ambiente e sair dele.",
+     "Não tentar consertar, colar ou esconder o dano.",
+     "Fotografar a situação, se for seguro.",
+     "Avisar a responsável imediatamente (use \"Pedir orientação\" na atividade).",
+     "Registrar o ocorrido nas observações do dia.",
+     "Acidente com pessoas: acionar o SAMU (192)."
+    ],
+    "cuidados": [
+     "Comunicar um problema é um ato de responsabilidade e confiança."
+    ],
+    "imagens": [],
+    "videos": [],
+    "criterios": [
+     "Situação segura, responsável avisada e ocorrência registrada"
+    ],
+    "checklist": [
+     "Ambiente seguro",
+     "Responsável avisada",
+     "Ocorrência registrada"
+    ],
+    "validar": true,
+    "fonte": "Conteúdo-base com orientações gerais de conservação e segurança. Validar com a responsável pela casa, com os rótulos dos produtos usados e com os manuais dos fabricantes dos revestimentos e objetos."
+   }
+  ]
+ },
+ "frases": [
+  "A excelência está nos pequenos detalhes que fazem a diferença.",
+  "Organização é transformar cuidado em qualidade de vida.",
+  "Cada tarefa realizada com atenção demonstra profissionalismo.",
+  "Grandes resultados são construídos com pequenas atitudes diárias.",
+  "Disciplina e constância transformam a rotina em excelência.",
+  "Um ambiente bem cuidado acolhe quem chega e valoriza quem cuida.",
+  "Fazer bem feito da primeira vez é a forma mais inteligente de trabalhar.",
+  "Respeito ao espaço do outro é a base de um serviço de confiança.",
+  "Capricho não é exagero: é o cuidado que todos percebem.",
+  "Quem se organiza encontra tempo para fazer melhor.",
+  "Responsabilidade é cumprir o combinado, mesmo quando ninguém está olhando.",
+  "Trabalho em equipe é saber que cada parte faz o todo funcionar.",
+  "Aprender algo novo hoje é crescer como profissional amanhã.",
+  "A atenção aos detalhes transforma uma casa limpa em uma casa cuidada.",
+  "Constância é fazer bem feito todos os dias, não apenas nos dias fáceis.",
+  "O seu trabalho cuida da rotina e da tranquilidade de uma família.",
+  "Comunicar uma dificuldade também é um ato de responsabilidade.",
+  "Cada ambiente organizado é um convite à leveza.",
+  "Comprometimento é dar o seu melhor em cada tarefa, grande ou pequena.",
+  "Discrição e confiança caminham juntas no trabalho de excelência.",
+  "Um passo de cada vez, com método, leva longe.",
+  "Valorize o seu trabalho: ele faz diferença na vida das pessoas.",
+  "Organizar antes de limpar poupa tempo, esforço e retrabalho.",
+  "O cuidado com os materiais também é cuidado com a casa.",
+  "Excelência é um hábito construído dia após dia.",
+  "Pedir orientação diante de uma dúvida evita erros e demonstra profissionalismo.",
+  "Pontualidade e organização são formas de respeito.",
+  "Um trabalho bem feito fala por si.",
+  "O amor está nos detalhes. Cuidar de um lar é cuidar da história, da rotina e da felicidade de cada família.",
+  "Orgulhe-se do que você faz: dedicação também é talento.",
+  "A fé, o amor e a constância transformam o comum em experiências extraordinárias."
+ ],
+ "tz": "America/Sao_Paulo",
+ "extras": [],
+ "ambientes": [
+  "Cozinha",
+  "Banheiros",
+  "Quartos",
+  "Salas",
+  "Lavanderia",
+  "Áreas externas",
+  "Geral"
+ ]
+}

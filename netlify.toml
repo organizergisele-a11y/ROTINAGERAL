@@ -1,10 +1,38 @@
-# ROTINA GERAL · todos os arquivos ficam soltos na raiz do repositório (sem pastas).
-# O build copia o app para "public" (é ela que vai ao ar) e coloca a API (api.mjs)
-# no lugar esperado pelo Netlify. Este comando substitui qualquer "npm run build" do painel.
+# ROTINA GERAL · publicação no Netlify
+# O que vai ao ar é a pasta "dist", montada a partir de "src" e "publico". A API é netlify/functions/api.mjs.
+# Este arquivo vale mais do que as opções do painel do Netlify.
 [build]
-  command = "mkdir -p public netlify/functions && cp index.html manifest.webmanifest sw.js robots.txt versao.json *.png public/ && cp api.mjs netlify/functions/api.mjs"
-  publish = "public"
+  command = "node ferramentas/build.mjs"
+  publish = "dist"
+  # Cada publicação na produção gasta créditos: mudança só em documentação ou testes não publica de novo. A prévia é sempre montada.
+  ignore = "[ \"$CONTEXT\" = production ] && [ \"$CACHED_COMMIT_REF\" != \"$COMMIT_REF\" ] && git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- src publico netlify netlify.toml package.json package-lock.json ferramentas/build.mjs"
+
+[build.environment]
+  NODE_VERSION = "24"
 
 [functions]
   directory = "netlify/functions"
   node_bundler = "esbuild"
+
+# Proteções do navegador. A política de conteúdo completa fica na própria página (o build calcula os códigos dos scripts);
+# aqui entra só o que o navegador exige em cabeçalho.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Content-Security-Policy = "frame-ancestors 'none'"
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Strict-Transport-Security = "max-age=63072000"
+    Referrer-Policy = "no-referrer"
+    Permissions-Policy = "geolocation=(), microphone=(), payment=(), usb=()"
+    Cross-Origin-Opener-Policy = "same-origin"
+
+[[headers]]
+  for = "/versao.json"
+  [headers.values]
+    Cache-Control = "no-store"
+
+[[headers]]
+  for = "/sw.js"
+  [headers.values]
+    Cache-Control = "no-cache"

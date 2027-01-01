@@ -1,0 +1,24 @@
+{
+  "id": "./",
+  "name": "ROTINA GERAL",
+  "short_name": "ROTINA GERAL",
+  "description": "Rotinas de organização, limpeza e manutenção residencial · Gisele Oliveira, Personal Organizer de Alto Padrão",
+  "lang": "pt-BR",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#3B3E32",
+  "theme_color": "#3B3E32",
+  "categories": ["productivity", "lifestyle"],
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ],
+  "shortcuts": [
+    {"name": "Rotina de hoje", "url": "./#/dia", "icons": [{"src": "icon-192.png", "sizes": "192x192"}]},
+    {"name": "Instruções", "url": "./#/instrucoes", "icons": [{"src": "icon-192.png", "sizes": "192x192"}]},
+    {"name": "Calendário", "url": "./#/calendario", "icons": [{"src": "icon-192.png", "sizes": "192x192"}]}
+  ]
+}

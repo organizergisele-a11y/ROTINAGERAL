@@ -1,0 +1,49 @@
+# Depois que uma alteração entra em main, o Netlify publica. Aqui se confere o site de verdade, registra a versão e,
+# se algo estiver errado, volta para a última estável (com a chave NETLIFY_TOKEN) e abre um aviso.
+name: Publicação
+on:
+  push:
+    branches: [main]
+    paths: [src/**, publico/**, netlify/**, netlify.toml, package.json, package-lock.json, ferramentas/build.mjs]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency: {group: publicacao}
+env:
+  SITE: https://rotinageral.netlify.app
+  TZ: America/Sao_Paulo
+jobs:
+  conferir:
+    name: Conferir o site e registrar a versão
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    permissions: {contents: write, issues: write, pull-requests: read, checks: read}
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: {persist-credentials: false}
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with: {node-version: 24}
+      - name: Esperar a versão nova e conferir o site
+        id: site
+        run: |
+          set +e
+          if [ "$GITHUB_EVENT_NAME" = push ]; then node ferramentas/conferir.mjs "$SITE" --commit "$GITHUB_SHA" --espera 900; else node ferramentas/conferir.mjs "$SITE"; fi
+          cod=$?; echo "cod=$cod" >> "$GITHUB_OUTPUT"; exit $cod
+        env: {SAIDA: conferencia.md}
+      - name: Registrar a versão publicada
+        run: node ferramentas/registrar.mjs
+      - name: Encerrar o aviso, se havia um
+        run: node ferramentas/alerta.mjs resolver "Publicação com problema"
+      - name: Voltar para a última versão estável
+        if: failure() && steps.site.outputs.cod == '1' && github.event_name == 'push'
+        continue-on-error: true
+        run: node ferramentas/recuperar.mjs | tee -a conferencia.md
+        env:
+          NETLIFY_TOKEN: ${{ secrets.NETLIFY_TOKEN }}
+      - name: Abrir aviso
+        if: failure()
+        run: |
+          { echo; echo "Como resolver: docs/recuperacao.md"; } >> conferencia.md
+          node ferramentas/alerta.mjs abrir "Publicação com problema" conferencia.md
