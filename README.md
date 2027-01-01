@@ -23,7 +23,7 @@ Ninguém precisa enviar arquivos à mão. Alterações diretas em `main` são re
 | `netlify/functions/api.mjs` | Servidor: contas com PIN, permissões, registros, fotos, versões da rotina, cópia de segurança |
 | `ferramentas/` | Montagem, testes, conferência do site, registro de versão, recuperação |
 | `testes/` | Regras, ferramentas, API (inclui segurança e compatibilidade) e telas no navegador |
-| `docs/` | [Arquitetura e decisões](docs/arquitetura.md) · [Publicação](docs/publicacao.md) · [Recuperação](docs/recuperacao.md) |
+| `docs/` | [Arquitetura e decisões](docs/arquitetura.md) · [Publicação](docs/publicacao.md) · [Recuperação](docs/recuperacao.md) · [Relatório da 4.0](docs/relatorio-4.0.md) |
 | `dist/` | Resultado da montagem; não é guardado no GitHub |
 
 ## Comandos

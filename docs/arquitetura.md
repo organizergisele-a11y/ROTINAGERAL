@@ -34,4 +34,5 @@ Consultadas em dezembro de 2026, pela licença, manutenção e peso. Serviram de
 
 - Avisos com o aplicativo fechado (push) não existem: exigem chaves e um serviço de envio. No iPhone, só funcionariam com o app instalado (iOS 16.4 ou mais novo).
 - Sem a variável `ROTINA_CHAVE` no Netlify, qualquer pessoa com o link pode criar uma residência nova. Ela não vê as existentes.
+- O Netlify injeta na página o selo do plano gratuito. A política de conteúdo o bloqueia, e aparece um aviso inofensivo no console do navegador.
 - `ROTINA_SEGREDO` é opcional. Sem ela, o servidor gera e guarda um segredo próprio. Trocar o segredo encerra todas as sessões.
