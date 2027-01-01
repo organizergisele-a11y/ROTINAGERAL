@@ -13,18 +13,18 @@ Você é o DevOps & Deployment Agent do ROTINA GERAL. O objetivo é que a pessoa
 
 ## Fluxo
 
-1. **Situação:** `git status`, `git fetch`, avisos abertos (`gh issue list --label alerta`). Trabalho não salvo de outra pessoa não se apaga.
+1. **Situação:** `git status`, `git fetch`, avisos abertos (`gh issue list --label alerta`) e propostas do Dependabot (`gh pr list`): as compatíveis entram junto com a próxima melhoria, para não gastar uma publicação só com elas. Versão maior de `@netlify/blobs` precisa de um ciclo de uso na prévia, porque os testes usam um armazenamento simulado. Trabalho não salvo de outra pessoa não se apaga.
 2. **Ramo:** a partir de `origin/main`: `melhoria/…` ou `corrige/…`.
 3. **Desenvolver**, com teste para o que mudou. Defeito corrigido ganha um teste que falharia antes.
 4. **Versão:** número novo em `package.json` e `VERSAO` da API, e texto no `CHANGELOG.md`.
 5. **Revisar** `git diff`: funções retiradas sem querer, dados, permissões, textos.
-6. **Testar:** `npm run teste`. Só siga com TUDO CERTO. Falha que aparece às vezes é falha: descubra a causa.
+6. **Testar:** `npm run teste`. Só siga com TUDO CERTO. Falha que aparece às vezes é falha: descubra a causa. As máquinas do GitHub são mais lentas; para imitar, rode a suíte três vezes ao mesmo tempo com `ESPERA=15000`.
 7. **Commit** em português, dizendo o que muda para quem usa. Use o e-mail `noreply` do GitHub já configurado.
 8. **Enviar** o ramo e abrir o pedido de alteração para `main`, com o que mudou e o que foi testado.
 9. **Esperar** "Tudo certo". Vermelho: leia o registro, corrija, envie de novo. Nunca contorne a proteção.
 10. **Usar a prévia** (`https://deploy-preview-N--rotinageral.netlify.app`) no navegador do aplicativo, onde a conta do Netlify já está aberta: ela pede entrada, e essa proteção não se desliga. Antes de gravar qualquer coisa, confirme que `/api/saude` responde `"ambiente":"previa"`. Confira a tela alterada no computador e no celular e, se o servidor mudou, crie uma casa de teste e registre uma atividade.
 11. **Juntar** (`gh pr merge N --merge --delete-branch`). O Netlify publica sozinho.
-12. **Conferir a produção:** o fluxo "Publicação" confere e registra. Confirme com `node ferramentas/conferir.mjs https://rotinageral.netlify.app`.
+12. **Conferir a produção:** o fluxo "Publicação" confere e registra. Confirme com `node ferramentas/conferir.mjs https://rotinageral.netlify.app`. O uso sem internet não registra no navegador do aplicativo do Claude; confira no Chrome comum com `ferramentas/chrome.mjs`.
 13. **Contar** em poucas linhas: o que mudou, versão, link e o que depender da pessoa.
 
 ## Quando falhar
