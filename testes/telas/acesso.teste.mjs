@@ -43,6 +43,10 @@ await teste("entrar: código errado, trocar de pessoa, PIN errado e PIN certo", 
   await cel.clicar('[data-act="esqueci"]'); await cel.tem("Redefinir o PIN", ".camada"); await cel.tecla("Escape"); await cel.semCamada();
   await cel.digitar("#lg-pin", PIN.bia); await cel.tecla("Enter"); await cel.ate('document.body.dataset.modo === "app"', "entrar");
 });
+await teste("entrar: o campo do PIN já vem pronto para digitar", async () => {
+  const x = await aparelho({nome:"foco", largura:390, altura:844, celular:true}), c = await casaTeste(); await x.ir(s.url + "#/entrar/" + c.casa); await x.clicar(`[data-act=lg-u][data-id="${c.bia.eu.id}"]`); await x.ate('document.activeElement && document.activeElement.id === "lg-pin"', "cursor no PIN");
+  await x.cmd("Input.insertText", {text:c.bia.pin}); await x.tecla("Enter"); await x.ate('document.body.dataset.modo === "app" && !!me()', "entrar sem tocar no campo"); await x.fechar(); x.fechado = true;
+});
 await teste("trocar o PIN: confere o atual e o novo passa a valer", async () => {
   await cel.rota("#/conta"); await cel.clicar('[data-act="pin-trocar"]'); await cel.digitar("#pt-a", "000111"); await cel.digitar("#pt-n", "551927"); await cel.digitar("#pt-n2", "551927"); await cel.clicar('[data-act="pin-salvar"]'); await cel.ate('!!document.querySelector("#pt-e .erro-c")', "PIN atual errado");
   await cel.digitar("#pt-a", PIN.bia); await cel.clicar('[data-act="pin-salvar"]'); await cel.aviso("PIN alterado"); await cel.semCamada();

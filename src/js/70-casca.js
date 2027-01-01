@@ -128,7 +128,8 @@ function route(){
   else {
     main.innerHTML = vista.html; main.classList.remove("entra"); void main.offsetWidth; main.classList.add("entra");
     setTimeout(() => main.classList.remove("entra"), 500);
-    if (ultimaRota !== null) main.focus({preventScroll:true});
+    const campo1 = vista.entrada && $("#lg-pin,#lg-casa", main); // na entrada, já deixa pronto para digitar
+    if (campo1) campo1.focus({preventScroll:true}); else if (ultimaRota !== null) main.focus({preventScroll:true});
     usar(); observarTitulo();
   }
   ultimaRota = chaveR;
