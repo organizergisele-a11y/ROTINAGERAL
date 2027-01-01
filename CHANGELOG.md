@@ -2,6 +2,25 @@
 
 Cada versão publicada também fica registrada na aba Releases, com data, hora, código, testes e situação da publicação.
 
+## 4.2.0 · janeiro de 2027
+
+O aplicativo das casas continua igual. A novidade é um painel separado, só para quem administra a plataforma.
+
+### Painel da gestão
+- Receita, custo, lucro estimado, clientes ativos, custo médio por residência e por empresa, consumo do Netlify, disponibilidade e alertas em verde, amarelo, laranja e vermelho.
+- Previsão do fim do ciclo de créditos, comparação de planos pelos preços oficiais, simulador de crescimento e projeção para 30, 60 e 90 dias.
+- Cadastro de contratos e despesas, com reajuste sem alterar os meses passados, planilha e impressão.
+- Entrada por chave própria. Quem administra uma residência não tem acesso.
+
+### Segurança e continuidade
+- Cópia automática diária de todas as casas, com volta a qualquer uma delas, e cópia completa para baixar.
+- Medição de uso sem nomes de pessoas.
+- Aviso no GitHub quando a capacidade chega a laranja ou vermelho.
+- Teste de capacidade com 120 pessoas ao mesmo tempo em toda alteração.
+
+### Correções
+- Uma parte da tela que estava vazia podia receber o conteúdo em dobro ao ser atualizada.
+
 ## 4.1.1 · janeiro de 2027
 
 - O título profissional agora é "Gestora de Organização Alto Padrão" também na folha impressa, nos relatórios do dia e da semana e na descrição de instalação.

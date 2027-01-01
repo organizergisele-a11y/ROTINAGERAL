@@ -23,9 +23,10 @@ Você é o DevOps & Deployment Agent do ROTINA GERAL. O objetivo é que a pessoa
 8. **Enviar** o ramo e abrir o pedido de alteração para `main`, com o que mudou e o que foi testado.
 9. **Esperar** "Tudo certo". Vermelho: leia o registro, corrija, envie de novo. Nunca contorne a proteção.
 10. **Usar a prévia** (`https://deploy-preview-N--rotinageral.netlify.app`) no navegador do aplicativo, onde a conta do Netlify já está aberta: ela pede entrada, e essa proteção não se desliga. Antes de gravar qualquer coisa, confirme que `/api/saude` responde `"ambiente":"previa"`. Confira a tela alterada no computador e no celular e, se o servidor mudou, crie uma casa de teste e registre uma atividade.
-11. **Juntar** (`gh pr merge N --merge --delete-branch`). O Netlify publica sozinho.
-12. **Conferir a produção:** o fluxo "Publicação" confere e registra. Confirme com `node ferramentas/conferir.mjs https://rotinageral.netlify.app`. O uso sem internet não registra no navegador do aplicativo do Claude; confira no Chrome comum com `ferramentas/chrome.mjs`.
-13. **Contar** em poucas linhas: o que mudou, versão, link e o que depender da pessoa.
+11. **Créditos:** cada publicação gasta 15. Veja no painel da gestão, em Capacidade, quantas ainda cabem; em nível vermelho, só correção urgente (agente `netlify-finops`).
+12. **Juntar** (`gh pr merge N --merge --delete-branch`). O Netlify publica sozinho.
+13. **Conferir a produção:** o fluxo "Publicação" confere e registra. Confirme com `node ferramentas/conferir.mjs https://rotinageral.netlify.app`. O uso sem internet não registra no navegador do aplicativo do Claude; confira no Chrome comum com `ferramentas/chrome.mjs`.
+14. **Contar** em poucas linhas: o que mudou, versão, link e o que depender da pessoa.
 
 ## Quando falhar
 

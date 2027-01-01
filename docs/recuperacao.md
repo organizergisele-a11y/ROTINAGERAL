@@ -31,6 +31,7 @@ O código da 3.1.1 está marcado como `v3.1.1`.
 
 - **Rotina:** Administrar a casa → Cópias e versões → escolher uma versão anterior.
 - **Cópia da casa:** a mesma tela gera um arquivo com rotina, pessoas e registros. Gere uma por mês e guarde fora do computador.
+- **Cópia automática:** painel da gestão → Ajustes → Cópias de segurança → escolher a casa e a data. Guarda antes o estado atual. Veja `docs/capacidade.md`.
 - **PIN esquecido:** quem administra gera um convite novo. Se for a única pessoa administradora, só o código de recuperação resolve: gere e guarde em Minha conta → Segurança.
 
 ## Aviso de site fora do ar
@@ -38,5 +39,5 @@ O código da 3.1.1 está marcado como `v3.1.1`.
 1. Abra o aviso em Issues e veja o item com ❌.
 2. Confira https://www.netlifystatus.com.
 3. Página abre, mas "Servidor de dados" falha: veja Netlify → Logs → Functions → `api`.
-4. Nada abre, e o Netlify está normal: veja os créditos do mês. Quando acabam, o site é pausado até a virada do mês ou a troca de plano.
+4. Nada abre, e o Netlify está normal: veja os créditos do mês. Quando acabam, o site é pausado até o próximo ciclo ou a troca de plano.
 5. O aviso se encerra sozinho quando a conferência volta a passar.

@@ -18,8 +18,10 @@
 //   h/{casa}/rec                 tentativas erradas de recuperação de PIN
 import { getStore } from "@netlify/blobs";
 import crypto from "node:crypto";
+import { abrirGestao } from "./lib/armazem.mjs";
+import { criarMedidor } from "./lib/medidor.mjs";
 
-const VERSAO = "4.1.1";
+const VERSAO = "4.2.0";
 const STORE = "rotina-geral";
 const ALPHA = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
 const DIA = 86400000;
@@ -36,8 +38,8 @@ class HttpError extends Error { constructor(status, msg, extra){ super(msg); thi
 const fail = (status, msg, extra) => { throw new HttpError(status, msg, extra); };
 // cabeçalhos de segurança de toda resposta da API (ela nunca devolve página nem script)
 const SEGUROS = {"X-Content-Type-Options": "nosniff", "Strict-Transport-Security": "max-age=63072000", "Referrer-Policy": "no-referrer", "Cross-Origin-Resource-Policy": "same-origin", "Content-Security-Policy": "default-src 'none'; frame-ancestors 'none'"};
-const json = (data, status = 200) => new Response(JSON.stringify(data), {status,
-  headers: {...SEGUROS, "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store"}});
+const json = (data, status = 200) => { const txt = JSON.stringify(data); return Object.assign(new Response(txt, {status,
+  headers: {...SEGUROS, "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store"}}), {tam: Buffer.byteLength(txt)}); }; // "tam": tamanho, para o medidor de consumo
 // registro estruturado: uma linha em JSON, sem PIN, sessão, códigos nem textos digitados pelas pessoas
 const logar = (nivel, o) => (nivel === "erro" ? console.error : console.warn)(JSON.stringify({nivel, em: new Date().toISOString(), ...o}));
 
@@ -493,15 +495,15 @@ function periodo(de, ate, max){
 // Netlify: as prévias (Deploy Previews) enxergam o mesmo armazenamento do site publicado. Para um teste nunca tocar nos dados
 // reais, qualquer publicação que não seja a de produção usa um armazenamento à parte.
 const emProducao = ctx => { const a = ctx && ctx.deploy && ctx.deploy.context; return !a || a === "production"; };
-export function criarApi(abrirStore){
+export function criarApi(abrirStore, {nivel} = {}){
   const memo = {seg: null, segAte: 0, rotinas: new Map()}; // só dados que podem ser relidos a qualquer momento
-  return async function api(req, ctx){
+  return async function api(req, ctx, info = {}){ // "info" leva ao medidor a rota, a casa e a pessoa do pedido
     const M = req.method, producao = emProducao(ctx);
     let rota = "", casaLog = "";
     try {
       const store = abrirStore(producao);
       const url = new URL(req.url);
-      rota = url.pathname.replace(/^\/api\/?/, "").replace(/\/$/, "");
+      rota = info.rota = url.pathname.replace(/^\/api\/?/, "").replace(/\/$/, "");
       const q = k => url.searchParams.get(k) || "";
       const corpo = async () => {
         if (Number(req.headers.get("content-length")) > LIM_CORPO) fail(413, "Dados grandes demais.");
@@ -517,7 +519,7 @@ export function criarApi(abrirStore){
       if (rota === "saude" && M === "GET") {
         try { await store.get("_cfg/segredo", {type: "text"}); }
         catch (e) { logar("erro", {rota, metodo: M, evento: "armazenamento-indisponivel", msg: str(e && e.message, 300)}); return json({ok: false, erro: "Armazenamento indisponível."}, 503); }
-        return json({ok: true, versao: VERSAO, ambiente: producao ? "producao" : "previa", agora: Date.now(), armazenamento: "ok"});
+        return json({ok: true, versao: VERSAO, ambiente: producao ? "producao" : "previa", agora: Date.now(), armazenamento: "ok", ...(nivel ? {capacidade: await nivel(producao)} : {})});
       }
 
       /* criar residência (a primeira pessoa vira administradora) */
@@ -625,7 +627,7 @@ export function criarApi(abrirStore){
 
       /* daqui em diante, somente com sessão válida */
       const c = await autenticar(req, store, memo);
-      casaLog = c.casa;
+      casaLog = info.casa = c.casa; info.pessoa = c.U;
       const meuPin = async (pin, acertou) => (await conferirPin(store, c.casa, c.U, pin, acertou)) || fail(403, "PIN atual incorreto."); // 403: a sessão continua válida
       const auditarEu = (acao, resumo) => auditar(store, c.casa, {por: c.U, nome: c.user.nome, acao, resumo});
 
@@ -814,7 +816,7 @@ export function criarApi(abrirStore){
         const r = await store.getWithMetadata(`h/${c.casa}/foto/${data}/${id}`, {type: "arrayBuffer"});
         if (!r) fail(404, "Foto não encontrada (pode ter sido apagada pelo prazo de retenção).");
         const mime = r.metadata && /^image\/(jpeg|png|webp)$/.test(r.metadata.tipoMime) ? r.metadata.tipoMime : "image/jpeg";
-        return new Response(r.data, {headers: {...SEGUROS, "Content-Security-Policy": "default-src 'none'; sandbox", "Content-Type": mime, "Cache-Control": "private, max-age=604800", "Vary": "Authorization"}});
+        return Object.assign(new Response(r.data, {headers: {...SEGUROS, "Content-Security-Policy": "default-src 'none'; sandbox", "Content-Type": mime, "Cache-Control": "private, max-age=604800", "Vary": "Authorization"}}), {tam: r.data.byteLength || 0});
       }
 
       if (rota === "rotina" && M === "POST") {
@@ -998,7 +1000,9 @@ function limparRotina(r){
   return resto;
 }
 
-export default criarApi(producao => getStore({name: producao ? STORE : STORE + "-previa", consistency: "strong"}));
+export const medidor = criarMedidor(abrirGestao);
+const api = criarApi(producao => getStore({name: producao ? STORE : STORE + "-previa", consistency: "strong"}), {nivel: medidor.nivel});
+export default medidor.envolver(api, emProducao);
 // limite por endereço de internet, aplicado pelo Netlify antes da função (folgado: a casa toda usa o mesmo Wi-Fi);
 // é um complemento do bloqueio por conta, não o substitui
 export const config = {path: "/api/*", rateLimit: {windowLimit: 300, windowSize: 60, aggregateBy: ["ip", "domain"]}};
