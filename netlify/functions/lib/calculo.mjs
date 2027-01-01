@@ -16,8 +16,9 @@ export const PLANOS = [
 ];
 export const CUSTO = {publicacao: 15, gbHora: 10, gb: 20, pedidos10mil: 2}; // em créditos; a função usa 1 GB de memória
 export const LIMITE_POR_REDE = 300; // pedidos por minuto de um mesmo endereço de internet (rateLimit da API)
-// medido no teste de capacidade (testes/carga.mjs), enquanto não há uso real suficiente
-export const REFERENCIA = {em: "", msPorPedido: 120, bytesPorPedido: 1500, pedidosPorHora: 240};
+// medido pelo próprio medidor, na prévia, com 293 pedidos de 6 pessoas de teste. Vale enquanto não há uso real suficiente.
+// pedidosPorHora: uma tela em uso consulta a cada 15 segundos
+export const REFERENCIA = {em: "2027-01-01", msPorPedido: 80, bytesPorPedido: 2200, pedidosPorHora: 240};
 
 export const NIVEIS = ["verde", "amarelo", "laranja", "vermelho"];
 export const nivelDe = pct => pct === null || pct === undefined || Number.isNaN(pct) ? null : pct > 85 ? "vermelho" : pct > 70 ? "laranja" : pct > 50 ? "amarelo" : "verde";

@@ -17,7 +17,7 @@ await teste("ativar mostra a chave uma vez, que pode ser copiada e baixada", asy
   await fora.ir(P + "#ativar/" + CODIGO_TESTE); await fora.digitar("#at-nome", "Outra"); await fora.clicar("button[type=submit]"); await fora.tem("já foi usado", "#p-e");
 });
 await teste("sem dados, diz que não há dados em vez de inventar números", async () => {
-  await pc.tem("Sem dados ainda"); await pc.tem("Ainda não há receita nem custo"); await pc.tem("Ainda não dá para prever"); await secao(pc, "capacidade", "Capacidade"); await pc.tem("Nenhuma leitura neste ciclo");
+  await pc.tem("Sem dados ainda"); await pc.tem("Ainda não há receita nem custo"); await pc.tem("Nenhuma empresa ativa"); await pc.tem("Ainda não dá para prever"); await secao(pc, "capacidade", "Capacidade"); await pc.tem("Nenhuma leitura neste ciclo");
   await pc.clicar('[data-act="atualizar"]'); await pc.aviso("Números e cópias atualizados"); await pc.tem("Residências com o aplicativo 1");
 });
 await teste("registrar a leitura do Netlify desenha o ciclo e a previsão", async () => {

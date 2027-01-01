@@ -32,7 +32,7 @@ Verde até 50%, amarelo até 70%, laranja até 85%, vermelho acima, pela previs�
 
 - `testes/api/carga.test.mjs`: 30 residências e 120 pessoas com 840 pedidos ao mesmo tempo, sem perda nem mistura de dados, em toda alteração. O armazenamento é simulado: prova a correção, não a velocidade do Netlify.
 - Limite de segurança: 300 pedidos por minuto por rede. Uma tela em uso faz 4 por minuto e cada registro soma mais um.
-- Os valores de referência do simulador estão em `REFERENCIA`, em `lib/calculo.mjs`, com a data da medição. Com 200 pedidos reais em uma semana, o painel passa a usar os do próprio aplicativo.
+- Medido na prévia, com o armazenamento do Netlify (01/01/2027, 293 pedidos, 6 pessoas): média de 80 ms de servidor e 2,2 KB por pedido, sem erro do servidor. São os valores de `REFERENCIA`, em `lib/calculo.mjs`, usados pelo simulador. Com 200 pedidos reais em uma semana, o painel passa a usar os do próprio aplicativo.
 
 ## Ativar o painel
 
