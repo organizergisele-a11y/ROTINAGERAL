@@ -53,7 +53,7 @@ TELAS.relatorios = function(){
 };
 function reportText(date){
   const day = weekdayId(date), d = dayById(day), p = progress(date), L = [];
-  L.push(`${H().name.toUpperCase()} — RELATÓRIO DE EXECUÇÃO DA ROTINA`, "Gisele Oliveira · Personal Organizer de Alto Padrão", "");
+  L.push(`${H().name.toUpperCase()} — RELATÓRIO DE EXECUÇÃO DA ROTINA`, "Gisele Oliveira · " + TITULO_MARCA, "");
   L.push(`Data de referência: ${fmtDate(date)}`, `Rotina: ${d.name}${d.focus ? " — " + d.focus : ""}`, `Concluídas: ${p.done} de ${p.total} (${p.pct}%)`, "");
   blocksOf(day, date).forEach(b => {
     L.push(b.id === "c" ? "CONFERÊNCIA FINAL" : `${b.label.toUpperCase()} — ${b.name.toUpperCase()}`);
@@ -68,7 +68,7 @@ function reportText(date){
 }
 function weekText(iso){
   const mon = mondayOf(iso), wk = weekProgress(iso), L = [], dia = d => fmtDate(d, {day:"2-digit", month:"2-digit", year:"numeric"});
-  L.push(`${H().name.toUpperCase()} — RELATÓRIO DA SEMANA`, "Gisele Oliveira · Personal Organizer de Alto Padrão", "", `Semana de ${dia(mon)} a ${dia(addDays(mon, 6))}`, `Concluídas na semana: ${wk.done} de ${wk.total} (${wk.pct}%)`, "");
+  L.push(`${H().name.toUpperCase()} — RELATÓRIO DA SEMANA`, "Gisele Oliveira · " + TITULO_MARCA, "", `Semana de ${dia(mon)} a ${dia(addDays(mon, 6))}`, `Concluídas na semana: ${wk.done} de ${wk.total} (${wk.pct}%)`, "");
   activeDays().forEach(d => {
     const dt = dateOfWeekday(iso, d.id), p = progress(dt), pend = tarefasDe(dt).filter(t => !isDone(dt, t)), obs = (execDay(H().id, dt).obs || {}).txt || "";
     L.push(`${d.name.toUpperCase()} · ${dm(dt)} — ${p.done} de ${p.total} (${p.pct}%)`);

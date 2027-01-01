@@ -105,7 +105,7 @@ TELAS.dia = function(day){
   const c = contagem(date), blocks = blocksOf(day, date), pct = c.total ? Math.round(c.feitas*100/c.total) : 0;
   const titulo = eHoje ? "Rotina de hoje" : date === addDays(hoje, -1) ? "Rotina de ontem" : date === addDays(hoje, 1) ? "Rotina de amanhã" : `Rotina de ${d.name.toLowerCase()}`;
   const sem = activeDays().includes(d) ? activeDays() : [...activeDays(), d].sort((a, b) => WEEK.indexOf(a.id) - WEEK.indexOf(b.id));
-  const topo = `<div class="so-impresso"><p>ROTINA GERAL · ${esc(H().name)} · Gisele Oliveira, Personal Organizer de Alto Padrão</p></div>
+  const topo = `<div class="so-impresso"><p>ROTINA GERAL · ${esc(H().name)} · Gisele Oliveira, ${TITULO_MARCA}</p></div>
     ${cab(titulo, `${esc(dataLonga(date))}${d.focus ? `<br><em class="foco">${esc(d.focus)}</em>` : ""}`, navData())}
     <nav class="semana nao-imp" aria-label="Dias da semana" data-k="sem">${sem.map(x => { const dt = dateOfWeekday(date, x.id), p = progress(dt); return `<button data-open="${dt}" ${x.id === day ? `aria-current="date"` : ""} class="${dt === hoje ? "hoje-d" : ""}" aria-label="${esc(x.name)}, ${dm(dt)}: ${p.pct}%"><b>${esc(cap(x.abbr.toLowerCase()))}</b><small class="num">${dt.slice(8)}</small>${medidor(p.pct, "fino")}</button>`; }).join("")}</nav>`;
   const extra = adm ? btn("Atividade extra nesta data", `data-act="extra-new"`, {ic:"plus", cls:"tracejado larg nao-imp"}) : "";

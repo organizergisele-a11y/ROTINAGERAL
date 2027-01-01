@@ -2,6 +2,10 @@
 
 Cada versão publicada também fica registrada na aba Releases, com data, hora, código, testes e situação da publicação.
 
+## 4.1.1 · janeiro de 2027
+
+- O título profissional agora é "Gestora de Organização Alto Padrão" também na folha impressa, nos relatórios do dia e da semana e na descrição de instalação.
+
 ## 4.1.0 · janeiro de 2027
 
 ### Marca
