@@ -1,6 +1,6 @@
 # ROTINA GERAL
 
-Gestão da rotina de organização e manutenção residencial. Gisele Oliveira · Personal Organizer.
+Gestão da rotina de organização e manutenção residencial. Gisele Oliveira · Gestora de Organização Alto Padrão.
 
 **Aplicativo:** https://rotinageral.netlify.app · **Versões publicadas:** aba [Releases](../../releases) · **O que mudou:** [CHANGELOG.md](CHANGELOG.md)
 
