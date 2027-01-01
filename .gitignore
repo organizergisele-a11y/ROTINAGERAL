@@ -1,0 +1,9 @@
+/node_modules/
+/dist/
+/testes/relatorio/
+/testes/api/api.mjs
+.netlify/
+.env
+.env.*
+*.log
+.claude/settings.local.json

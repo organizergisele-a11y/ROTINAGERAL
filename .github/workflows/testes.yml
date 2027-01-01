@@ -1,0 +1,82 @@
+# Confere toda alteração antes de ela poder entrar na versão principal. O item "Tudo certo" é obrigatório para juntar.
+name: Testes
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: testes-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+env:
+  TZ: America/Sao_Paulo
+jobs:
+  codigo:
+    name: Código, segredos, API e segurança
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: {persist-credentials: false}
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with: {node-version: 24}
+      - name: Segredos e dados pessoais
+        run: node ferramentas/segredos.mjs
+      - name: Versão registrada no CHANGELOG
+        run: node ferramentas/notas.mjs
+      - name: Dependências com falha de segurança conhecida
+        run: npm audit --package-lock-only --audit-level=high
+      - name: Montar o aplicativo
+        run: node ferramentas/build.mjs
+      - name: Regras do app, ferramentas e API
+        run: |
+          node testes/unidade.mjs
+          node testes/ferramentas.mjs
+          node testes/api/rodar.mjs
+  telas:
+    name: Telas no navegador
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: {persist-credentials: false}
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with: {node-version: 24}
+      - run: node ferramentas/build.mjs
+      - name: Todas as telas, botões e fluxos
+        run: node testes/telas/rodar.mjs
+        env: {ESPERA: 15000, JUNTOS: 3}
+      - name: Guardar imagens e relatório das falhas
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with: {name: relatorio-telas, path: testes/relatorio, retention-days: 7}
+  previa:
+    name: Prévia no Netlify
+    if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions: {contents: read, statuses: read}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: {persist-credentials: false}
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with: {node-version: 24}
+      - name: Esperar o Netlify montar a prévia deste código
+        run: node ferramentas/previa.mjs "$CODIGO" 600
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CODIGO: ${{ github.event.pull_request.head.sha }}
+  aprovado:
+    name: Tudo certo
+    if: always()
+    needs: [codigo, telas, previa]
+    runs-on: ubuntu-latest
+    steps:
+      - run: '[ "$CODIGO" = success ] && [ "$TELAS" = success ] && { [ "$PREVIA" = success ] || [ "$PREVIA" = skipped ]; }'
+        env:
+          CODIGO: ${{ needs.codigo.result }}
+          TELAS: ${{ needs.telas.result }}
+          PREVIA: ${{ needs.previa.result }}

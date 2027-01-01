@@ -1,0 +1,37 @@
+# Arquitetura e decisões
+
+## Como funciona
+
+- **Aplicativo:** uma página só (`dist/index.html`), sem framework, montada por `ferramentas/build.mjs` a partir de `src/`. Instala no celular e funciona sem internet (`src/sw.js`).
+- **No aparelho:** dados em `localStorage` (`rotinaGeral.app.v2`, o mesmo formato desde a versão 3) e fotos em IndexedDB até o envio. Registros feitos sem conexão entram numa fila e só aparecem como enviados depois da confirmação do servidor.
+- **Servidor:** uma função (`netlify/functions/api.mjs`) e o Netlify Blobs. Gravação com conferência de versão (etag): duas gravações ao mesmo tempo não se sobrepõem.
+- **Permissões:** decididas no servidor a cada pedido. Esconder um botão nunca é a proteção.
+
+## Decisões
+
+| Decisão | Motivo |
+|---|---|
+| Manter JavaScript puro | O app tem 136 controles e pesa 376 KB com a rotina modelo. Um framework traria centenas de dependências, sem ganho para quem usa |
+| Uma só dependência (`@netlify/blobs`) | Menos falhas de segurança e menos manutenção |
+| Manter o Netlify e o formato dos dados | Nada a migrar: as casas, pessoas, fotos e registros continuam valendo |
+| Prévia com armazém separado (`rotina-geral-previa`) | O Netlify Blobs é do site inteiro; sem isso, uma prévia gravaria nos dados reais. `/api/saude` informa o ambiente |
+| Juntar edições feitas ao mesmo tempo | A rotina é comparada com a última versão em comum, item por item. Se as duas pessoas mudam a mesma parte, fica a do aparelho que salvou por último e a outra continua em Versões da rotina |
+| Testes de tela sem bibliotecas | `ferramentas/chrome.mjs` controla o Chrome diretamente. O teste reprova se algum botão do código nunca foi tocado |
+| A montagem reprova nomes repetidos, ícones e botões inexistentes | São erros que passam despercebidos na leitura |
+
+## Bibliotecas pesquisadas
+
+Consultadas em dezembro de 2026, pela licença, manutenção e peso. Serviram de referência; nenhuma foi incorporada.
+
+- **Componentes e estilo:** shadcn/ui, Radix, Base UI, Mantine, Tailwind, Web Awesome. Shoelace foi arquivado.
+- **Telas leves:** Alpine, Preact, Lit, idiomorph.
+- **Dados e rotas:** TanStack Query e Router.
+- **Gráficos:** Recharts, uPlot, Frappe Charts.
+- **Ícones:** Lucide, Phosphor. **Animação:** Motion.
+- **Uso sem internet e avisos:** Workbox, web-push.
+
+## Limites conhecidos
+
+- Avisos com o aplicativo fechado (push) não existem: exigem chaves e um serviço de envio. No iPhone, só funcionariam com o app instalado (iOS 16.4 ou mais novo).
+- Sem a variável `ROTINA_CHAVE` no Netlify, qualquer pessoa com o link pode criar uma residência nova. Ela não vê as existentes.
+- `ROTINA_SEGREDO` é opcional. Sem ela, o servidor gera e guarda um segredo próprio. Trocar o segredo encerra todas as sessões.

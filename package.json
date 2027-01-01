@@ -1,7 +1,17 @@
 {
   "name": "rotina-geral",
+  "version": "4.0.0",
   "private": true,
   "type": "module",
+  "engines": {"node": ">=22"},
+  "scripts": {
+    "build": "node ferramentas/build.mjs",
+    "servidor": "node ferramentas/build.mjs && node ferramentas/servidor.mjs dist",
+    "teste": "node ferramentas/testar.mjs",
+    "teste:api": "node testes/api/rodar.mjs",
+    "teste:telas": "node testes/telas/rodar.mjs",
+    "conferir": "node ferramentas/conferir.mjs"
+  },
   "dependencies": {
     "@netlify/blobs": "10.7.13"
   }

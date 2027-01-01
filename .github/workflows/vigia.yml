@@ -1,0 +1,59 @@
+# Vigia do site: consulta leve a cada 30 minutos e conferência completa uma vez por dia. Abre um aviso quando falha e encerra quando volta.
+name: Vigia do site
+on:
+  schedule:
+    - cron: "7,37 * * * *"
+    - cron: "22 9 * * *"
+  workflow_dispatch:
+    inputs:
+      endereco: {description: "Endereço a conferir (vazio = site oficial)", required: false, default: ""}
+permissions:
+  contents: read
+concurrency: {group: vigia}
+jobs:
+  site:
+    name: Site no ar
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions: {contents: read, issues: write}
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TITULO: "Site fora do ar ou com problema"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: {persist-credentials: false}
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with: {node-version: 24}
+      - name: Conferir
+        run: |
+          url="${ENDERECO:-https://rotinageral.netlify.app}"; modo=--leve; [ "$AGENDA" = "7,37 * * * *" ] || modo=
+          # só avisa se falhar duas vezes, com um minuto de intervalo, para não alarmar por uma oscilação
+          node ferramentas/conferir.mjs "$url" $modo || { sleep 60; node ferramentas/conferir.mjs "$url" $modo; }
+        env:
+          ENDERECO: ${{ inputs.endereco }}
+          AGENDA: ${{ github.event.schedule }}
+          SAIDA: conferencia.md
+      - if: failure()
+        run: node ferramentas/alerta.mjs abrir "$TITULO" conferencia.md
+      - if: success()
+        run: node ferramentas/alerta.mjs resolver "$TITULO"
+  dependencias:
+    name: Dependências seguras
+    if: github.event.schedule != '7,37 * * * *'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions: {contents: read, issues: write}
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TITULO: "Dependência com falha de segurança conhecida"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: {persist-credentials: false}
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with: {node-version: 24}
+      - run: npm audit --package-lock-only --audit-level=high | tee auditoria.md
+        shell: bash
+      - if: failure()
+        run: node ferramentas/alerta.mjs abrir "$TITULO" auditoria.md
+      - if: success()
+        run: node ferramentas/alerta.mjs resolver "$TITULO"

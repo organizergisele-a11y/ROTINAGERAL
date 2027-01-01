@@ -1,0 +1,14 @@
+/* ---------- impressão: folha A4 clara, com tudo aberto ---------- */
+@media print{
+  @page{margin:14mm 12mm;}
+  :root,:root[data-tema=escuro]{--fundo:#fff;--sup:#fff;--sup2:#fff;--afundado:#f3f3ef;--linha:#d8d8d0;--linha2:#a9a99f;--tinta:#111;--tinta2:#333;--tinta3:#555;--feita:#2f5a1f;--feita-f:#fff;--cor:#8c2f18;--cor-f:#fff;--agu-f:#fff;--and-f:#fff;--imp-f:#fff;--ouro:#6b5117;--ouro-suave:#fff;--sombra1:none;--sombra2:none;color-scheme:light;}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact;animation:none!important;transition:none!important;}
+  body{font-size:11pt;background:#fff;} #app{display:block;} .coluna{display:block;padding:0;}
+  .lateral,.topo,.barra,#faixa,#camadas,.avisos-rapidos,.dica,.nao-imp,.pular,.chev,.frase,.ajuda,.resumo .seguinte{display:none!important;}
+  #conteudo{max-width:none;padding:0;} .so-impresso{display:block;font-size:9.5pt;color:#555;margin-bottom:6mm;padding-bottom:2mm;border-bottom:1px solid #ccc;}
+  .pg-h{margin:0 0 5mm;} .pg-h h1{font-size:20pt;} .pg-h .acoes{display:none;}
+  .dia-g{display:block;} .cartao{border:1px solid #ddd;padding:4mm;break-inside:avoid;margin-bottom:4mm;} .ar-lad{display:block;}
+  .bloco{padding:0 0 3mm;} .bloco::before,.no{display:none;} .bl-h{min-height:0;padding:2mm 0 1mm;margin:0;width:100%;border-bottom:1px solid #bbb;break-after:avoid;} .bl-c{display:block;} .bl-c>div{overflow:visible;visibility:visible;}
+  .at{border:0;border-bottom:1px solid #eee;border-radius:0;margin:0;break-inside:avoid;} .at .cx{width:9mm;min-height:0;padding-top:2.2mm;} .at .cx i{width:4.2mm;height:4.2mm;border-radius:1mm;color:transparent;} .at .cx svg{width:3mm;height:3mm;} .at.feita .cx i{background:#fff;color:#111;border-color:#111;} .at-c{padding:1.8mm 0;} .at-t,.feita .at-t{font-size:10.5pt;color:#111;} .at-m{font-size:9pt;margin-top:.5mm;}
+  textarea.ent{border:1px solid #ccc;min-height:24mm;} .ini{display:block;} .passos li,.pl li{break-inside:avoid;}
+}

@@ -1,0 +1,42 @@
+// Passa por todas as telas, em vários tamanhos e nos dois temas: nada cortado, botões que funcionam, nomes para leitores de tela e contraste.
+import {teste, fim, aparelho, casaTeste, igual, certo, espera, t, dia, hoje} from "./comum.mjs";
+const casa = await casaTeste(); await casa.acao("bia", t(1), "registrar"); await casa.acao("bia", t(4), "iniciar"); await casa.foto("bia", t(4), "depois"); await casa.acao("bia", t(4), "registrar"); await casa.acao("bia", t(3), "iniciar"); await casa.acao("bia", t(2), "registrar"); await casa.acao("ana", t(2), "devolver", {txt:"Refazer o café"}); await casa.acao("bia", t(7), "impossivel", {txt:"Faltou sabão"});
+const pr = casa.rotina.instr.procs[0], TUDO = ["#/", "#/dia/" + dia, "#/calendario", "#/verificar", "#/painel", "#/historico", "#/relatorios", "#/instrucoes", "#/instrucoes/c/" + pr.cat, "#/instrucoes/p/" + pr.id, "#/instrucoes/editar/" + pr.id, "#/regras", "#/gestao", "#/gestao/equipe", "#/gestao/residencias", "#/gestao/frases", "#/gestao/copias", "#/gestao/sistema", "#/editar/" + dia, "#/avisos", "#/conta", "#/endereco-que-nao-existe"];
+// examina a tela aberta e devolve a lista de problemas
+const EXAME = `(async () => {
+  await Promise.race([Promise.all(document.getAnimations().filter(a => a.effect && a.effect.getComputedTiming().endTime < 3000).map(a => a.finished.catch(() => {}))), new Promise(r => setTimeout(r, 1500))]);
+  const P = [], vis = e => { const r = e.getBoundingClientRect(), c = getComputedStyle(e); return r.width > 0 && r.height > 0 && c.visibility !== "hidden" && c.display !== "none" && !e.closest("[inert],.so-leitor,[aria-hidden=true]"); }, nome = e => (e.getAttribute("aria-label") || e.textContent || e.title || "").replace(/\\s+/g, " ").trim(), cur = e => e.outerHTML.slice(0, 110);
+  const raiz = [...document.querySelectorAll(".camada:not(.sai)")].pop() || document.body;
+  if (document.documentElement.scrollWidth > innerWidth + 1) { const l = [...document.querySelectorAll("#app *")].filter(e => e.getBoundingClientRect().right > innerWidth + 1 && vis(e)).slice(-1)[0]; P.push("passa da largura: " + (l ? cur(l) : "?")); }
+  const ED = new Set(${JSON.stringify(["addBlock","delB","upB","downB","addT","delT","upT","downT","addC","delC","upC","clFromProc","copyDay"])}), TK = new Set(["iniciar","registrar","pausar","retomar","devolver","aprovar","reabrir","duvida","impossivel","obs"]), CH = new Set(Object.keys(TOQUES));
+  for (const e of raiz.querySelectorAll("button,a")) { if (!vis(e)) continue; const d = e.dataset; if (!nome(e)) P.push("sem nome: " + cur(e));
+    if (d.act !== undefined && !ACOES[d.act]) P.push("botão sem função: " + d.act); if (d.ed !== undefined && !ED.has(d.ed)) P.push("edição sem função: " + d.ed); if (d.tk !== undefined && !TK.has(d.tk)) P.push("ação sem função: " + d.tk);
+    if (!Object.keys(d).some(k => CH.has(k) || ["r", "sug", "pular"].includes(k)) && e.type !== "submit" && !/^https:/.test(e.getAttribute("href") || "")) P.push("botão ilustrativo: " + cur(e));
+    if (innerWidth < 720 && !e.disabled) { const r = e.getBoundingClientRect(); if (r.height < 31 || r.width < 31) P.push("alvo pequeno (" + Math.round(r.width) + "x" + Math.round(r.height) + "): " + cur(e)); } }
+  for (const e of raiz.querySelectorAll("input:not([type=hidden]):not([type=file]),select,textarea")) if (vis(e) && !e.labels?.length && !e.getAttribute("aria-label") && !e.getAttribute("aria-labelledby")) P.push("campo sem rótulo: " + cur(e));
+  for (const i of raiz.querySelectorAll("img")) if (vis(i) && !i.hasAttribute("alt")) P.push("imagem sem descrição: " + cur(i));
+  const ids = [...document.querySelectorAll("[id]")].map(e => e.id), rep = ids.filter((x, i) => x && ids.indexOf(x) !== i); if (rep.length) P.push("código repetido: " + rep.join());
+  if (/undefined|\\[object|NaN|null%/.test(raiz.innerText)) P.push("texto quebrado: " + raiz.innerText.match(/.{0,30}(undefined|\\[object|NaN|null%).{0,30}/)[0]);
+  // contraste (WCAG AA) do texto sobre o fundo real
+  const cv = document.createElement("canvas").getContext("2d", {willReadFrequently:true}), px = c => { cv.clearRect(0, 0, 1, 1); cv.fillStyle = c; cv.fillRect(0, 0, 1, 1); const d = cv.getImageData(0, 0, 1, 1).data; return [d[0], d[1], d[2], d[3]/255]; }, lum = c => { const f = c.slice(0, 3).map(v => (v /= 255) <= .03928 ? v/12.92 : ((v + .055)/1.055)**2.4); return .2126*f[0] + .7152*f[1] + .0722*f[2]; }, mist = (a, b) => [0, 1, 2].map(i => a[i]*a[3] + b[i]*(1 - a[3])).concat(1);
+  const fundo = e => { const p = []; for (let x = e; x; x = x.parentElement) { const s = getComputedStyle(x); if (s.backgroundImage !== "none" && /url|gradient/.test(s.backgroundImage)) return null; const c = px(s.backgroundColor); if (c[3] > 0) { p.push(c); if (c[3] === 1) break; } } return p.reverse().reduce((b, c) => mist(c, b), [255, 255, 255, 1]); }, feito = new Set();
+  const w = document.createTreeWalker(raiz, NodeFilter.SHOW_TEXT); while (w.nextNode()) { const e = w.currentNode.parentElement; if (!w.currentNode.data.trim() || feito.has(e) || !vis(e) || e.closest(":disabled,[aria-disabled=true],.ligado-nao")) continue; feito.add(e); let op = 1; for (let x = e; x; x = x.parentElement) op *= +getComputedStyle(x).opacity; const s = getComputedStyle(e), b = fundo(e); if (!b) continue; const cor = px(s.color); cor[3] *= op; const l1 = lum(mist(cor, b)), l2 = lum(b), k = (Math.max(l1, l2) + .05)/(Math.min(l1, l2) + .05), g = parseFloat(s.fontSize), grande = g >= 24 || (g >= 18.6 && +s.fontWeight >= 700); if (k < (grande ? 3 : 4.5) - .02) P.push("contraste " + k.toFixed(2) + " em \\"" + w.currentNode.data.trim().slice(0, 30) + "\\" (" + e.tagName.toLowerCase() + "." + e.className + ")"); }
+  return [...new Set(P)];
+})()`;
+const MODOS = {celular:{largura:390, altura:844, celular:true}, "celular pequeno":{largura:320, altura:640, celular:true}, tablet:{largura:834, altura:1100, celular:true}, computador:{largura:1366, altura:860}, "tela grande":{largura:1920, altura:1000}, "celular deitado":{largura:844, altura:390, celular:true}};
+const so = (process.env.MODOS || "").split(",").filter(Boolean);
+let vez = Promise.resolve();
+await Promise.all(Object.entries(MODOS).map(([nome, op]) => teste(`todas as telas, tema claro e escuro: ${nome}`, async () => {
+  const ap = await aparelho({...op, nome:nome.replace(/ /g, "-")}), achados = []; await (vez = vez.then(() => ap.entrar(casa, "ana"))); // um de cada vez: muitas entradas juntas da mesma pessoa acionam a trava de PIN
+  for (const tema of ["claro", "escuro"]) { await ap.avaliar(`temaAplicar("${tema}")`); await espera(300);
+    for (const h of TUDO) { await ap.avaliar(`location.hash = ${JSON.stringify(h)}`); await espera(420); for (const p of await ap.avaliar(EXAME)) achados.push(`${tema} ${h}: ${p}`); }
+    await ap.avaliar(`location.hash = "#/dia/${dia}"`); await espera(250);
+    for (const n of [1, 2, 3, 4, 5, 7]) { await ap.avaliar(`openTask("${t(n)}", "${hoje}")`); await espera(300); for (const p of await ap.avaliar(EXAME)) achados.push(`${tema} atividade ${n}: ${p}`); await ap.avaliar("fecharTudo()"); await espera(230); }
+    for (const f of ["abrirBusca()", "extraSheet()", "folhaMais()", "menuPerfil(document.querySelector('[data-act=perfil]'))", "novaPessoa()", "folhaAtalhos()", "guideSheet(H().guides[0])", "confirmar({titulo:'Excluir?', texto:'Texto', perigo:true})"]) { await ap.avaliar(`void (${f})`); await espera(300); for (const p of await ap.avaliar(EXAME)) achados.push(`${tema} ${f.split("(")[0]}: ${p}`); await ap.avaliar("fecharTudo()"); await espera(230); } }
+  const u = [...new Set(achados)]; if (u.length) throw new Error(`${u.length} problemas:\n      ` + u.slice(0, 40).join("\n      "));
+})));
+await teste("entrada, criação e recuperação em todos os tamanhos", async () => {
+  const achados = []; await Promise.all(Object.entries(MODOS).map(async ([nome, op]) => { const ap = await aparelho({...op, nome:"porta-" + nome.replace(/ /g, "-")}); for (const esc of [false, true]) { await ap.tema(esc); for (const h of ["", "#/entrar", "#/criar", "#/recuperar", "#/convite/AAAABBBBCCCC/XXXXXXXXXX"]) { await ap.ir("about:blank"); await ap.ir((await import("./comum.mjs")).s.url + h); await espera(450); for (const p of await ap.avaliar(EXAME)) achados.push(`${nome} ${esc ? "escuro" : "claro"} ${h || "início"}: ${p}`); } } }));
+  if (achados.length) throw new Error(`${achados.length} problemas:\n      ` + [...new Set(achados)].slice(0, 30).join("\n      "));
+});
+await fim();
