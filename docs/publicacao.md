@@ -7,7 +7,8 @@ Pedido → ramo → testes no computador → commit → GitHub → testes e pré
 | Etapa | Quem faz | Onde |
 |---|---|---|
 | Testes, segredos, dependências | GitHub | `.github/workflows/testes.yml` |
-| Prévia, com ciclo completo de uso em dados separados | Netlify e GitHub | `https://deploy-preview-N--rotinageral.netlify.app` |
+| Montar a prévia | Netlify; o GitHub confirma | `https://deploy-preview-N--rotinageral.netlify.app` |
+| Usar a prévia de verdade, com dados separados | Agente, no navegador | As prévias pedem entrada no Netlify; essa proteção fica ligada |
 | Montar e publicar | Netlify | `netlify.toml` |
 | Conferir o site, registrar a versão, avisar | GitHub | `.github/workflows/publicacao.yml` |
 | Vigiar: a cada 30 minutos, e completo uma vez por dia | GitHub | `.github/workflows/vigia.yml` |

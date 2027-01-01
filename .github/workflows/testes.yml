@@ -58,15 +58,16 @@ jobs:
     if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    permissions: {contents: read, statuses: read}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with: {persist-credentials: false}
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with: {node-version: 24}
-      - name: Conferir a prévia, com o armazenamento de verdade e dados separados
-        run: node ferramentas/conferir.mjs "https://deploy-preview-${PR}--rotinageral.netlify.app" --ambiente previa --commit "$CODIGO" --espera 600 --gravar
+      - name: Esperar o Netlify montar a prévia deste código
+        run: node ferramentas/previa.mjs "$CODIGO" 600
         env:
-          PR: ${{ github.event.pull_request.number }}
+          GH_TOKEN: ${{ github.token }}
           CODIGO: ${{ github.event.pull_request.head.sha }}
   aprovado:
     name: Tudo certo
