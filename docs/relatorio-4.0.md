@@ -69,7 +69,7 @@ Os botões do uso sem conta saíram; veja o [CHANGELOG](../CHANGELOG.md).
 - `NETLIFY_TOKEN` não configurado: sem ele, a volta automática de versão não age; o aviso traz o passo a passo.
 - Avisos com o aplicativo fechado.
 - Instruções marcadas "A validar".
-- `@netlify/blobs` 11: compatível, segue com a próxima melhoria.
+- `@netlify/blobs` 11: resolvido na 4.1.0.
 
 ## 10. Manutenção
 

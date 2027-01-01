@@ -2,6 +2,10 @@
 import {teste, fim, aparelho, casaTeste, api, s, PIN, igual, certo, espera} from "./comum.mjs";
 const pc = await aparelho({nome:"pc"}), cel = await aparelho({nome:"cel", largura:390, altura:844, celular:true});
 let casa, codRec, convite;
+const corCanto = async (ap, url) => ap.avaliar(`(async () => { const i = new Image(); i.src = "${url}"; await i.decode(); const c = document.createElement("canvas"); c.width = i.naturalWidth; c.height = i.naturalHeight; const x = c.getContext("2d"); x.drawImage(i, 0, 0); return "rgb(" + [...x.getImageData(2, 2, 1, 1).data].slice(0, 3).join(", ") + ")"; })()`);
+await teste("a logo aparece na entrada, sem emenda com o fundo", async () => {
+  for (const ap of [pc, cel]) { await ap.ir(s.url); await ap.ate('(document.querySelector(".porta-m img") || {}).naturalWidth > 300', "logo na entrada"); igual(await ap.avaliar('getComputedStyle(document.querySelector(".porta-m")).backgroundColor'), await corCanto(ap, await ap.avaliar('document.querySelector(".porta-m img").src')), "fundo da logo igual ao da tela"); }
+});
 await teste("criar residência: confere os campos e mostra o código de recuperação", async () => {
   await pc.ir(s.url); await pc.tem("Entre com o código da residência"); await pc.clicar('a[data-nav="criar"]');
   await pc.clicar("button[type=submit]"); await pc.tem("Informe o nome da residência", "#cr-e");
@@ -13,6 +17,9 @@ await teste("criar residência: confere os campos e mostra o código de recupera
   await pc.clicar('.fo-p [data-act="fechar"]'); await pc.semCamada(); igual(await pc.hash(), "#/gestao/equipe", "abre a equipe");
   casa = await pc.avaliar("({casa:H().remote.casa, token:auth().token, id:me().id})").catch(() => pc.avaliar("({casa:H().remote.casa, token:DB.auth[H().id].token, id:me().id})"));
   igual(await pc.avaliar("H().name"), "Casa Jardins", "nome da casa"); igual(await pc.avaliar("activeDays().length"), 5, "rotina modelo com 5 dias");
+});
+await teste("o menu mostra o símbolo da marca", async () => {
+  const url = await pc.avaliar('getComputedStyle(document.querySelector(".lat-topo .lotus")).backgroundImage.slice(5, -2)'); igual(await corCanto(pc, url), "rgb(51, 51, 43)", "símbolo no menu");
 });
 await teste("convidar pessoa gera o link, que pode ser copiado", async () => {
   await pc.clicar('[data-act="nova-pessoa"]'); await pc.clicar('[data-act="usr-criar"]'); await pc.aviso("Informe o nome da pessoa");

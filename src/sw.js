@@ -1,7 +1,7 @@
 /* ROTINA GERAL · service worker: abre sem internet e com conexão ruim.
    Nunca interfere na API: os registros são enviados pelo próprio aplicativo. */
 const CACHE = "rotina-geral-__VERSAO__-__CODIGO__";
-const ARQUIVOS = ["./", "./manifest.webmanifest", "./logo-light.png", "./icon-192.png", "./icon-512.png", "./icon-maskable-512.png", "./apple-touch-icon.png", "./favicon-32.png"];
+const ARQUIVOS = ["./", "./manifest.webmanifest", "./marca-ouro.png", "./marca-ouro-simbolo.png", "./icone-ouro-192.png", "./icone-ouro-512.png", "./icone-ouro-recorte-512.png", "./apple-touch-icon.png", "./favicon-ouro-32.png"];
 const ESPERA = 3500; // rede lenta: depois disso abre a cópia guardada (e a nova chega para a próxima vez)
 
 self.addEventListener("install", e => e.waitUntil((async () => {

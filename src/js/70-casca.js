@@ -35,7 +35,7 @@ function lateralHTML(){
   const grupo = id => (PREF.grupos || {})[id];
   const abre = (id, padrao) => grupo(id) ?? padrao;
   const instr = v === "instrucoes";
-  return `<div class="lat-topo"><span class="lotus" style="background-image:url(${LOGO})"></span><div><b>ROTINA GERAL</b><small>Gisele Oliveira</small></div></div>
+  return `<div class="lat-topo"><span class="lotus" style="background-image:url(${SIMBOLO})"></span><div><b>ROTINA GERAL</b><small>Gisele Oliveira</small></div></div>
     <button class="lat-casa" data-act="casas" aria-haspopup="dialog" title="${esc(H().name)}">${icon("casas", "p")}<span>${esc(H().name)}</span>${icon("expand", "p")}</button>
     <div class="lat-rol">${GRUPOS.map(([g, nome]) => {
       const itens = vis.filter(p => p.g === g); if (!itens.length) return "";
@@ -54,7 +54,7 @@ function lateralHTML(){
 function topoHTML(v){
   const n = naoLidas(), eu = me();
   const trilha = [[H().name, ""], ...(v.trilha || []), [v.t, null]].filter((x, i, a) => i === a.length - 1 || x[0]);
-  return `<div class="topo-casa">${v.volta !== undefined ? `<a class="bi" href="#/${v.volta}" data-nav="${v.volta}" data-volta aria-label="Voltar" style="margin-left:-10px">${icon("left", "g")}</a>` : `<button class="lotus" data-act="casas" aria-label="Trocar de residência" style="background-image:url(${LOGO})"></button>`}
+  return `<div class="topo-casa">${v.volta !== undefined ? `<a class="bi" href="#/${v.volta}" data-nav="${v.volta}" data-volta aria-label="Voltar" style="margin-left:-10px">${icon("left", "g")}</a>` : `<button class="lotus" data-act="casas" aria-label="Trocar de residência" style="background-image:url(${SIMBOLO})"></button>`}
       <div class="tx"><span class="casa">${esc(H().name)}</span><span class="tit" aria-hidden="true">${esc(v.t)}</span></div></div>
     <nav class="trilha" aria-label="Você está em"><ol>${trilha.map(([t, r], i) => `<li ${r === null ? `aria-current="page"` : ""}>${i ? icon("right", "p") : ""}${r === null ? `<span>${esc(t)}</span>` : `<a href="#/${r}" data-nav="${r}">${esc(t)}</a>`}</li>`).join("")}</ol></nav>
     <button class="busca-b" data-act="buscar" aria-label="Buscar">${icon("search")}<span>Buscar</span><kbd>${/Mac/.test(navigator.platform) ? "⌘" : "Ctrl"} K</kbd></button>

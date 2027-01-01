@@ -30,7 +30,9 @@ for (const [marca, v] of [["<!--CSP-->", `<meta http-equiv="Content-Security-Pol
 fs.writeFileSync(path.join(dist, "index.html"), html);
 
 for (const f of fs.readdirSync(em("publico"))) fs.copyFileSync(em("publico", f), path.join(dist, f));
-JSON.parse(ler("publico/manifest.webmanifest"));
+const manifesto = ler("publico/manifest.webmanifest"); JSON.parse(manifesto);
+// toda imagem citada na página, no app ou na instalação precisa existir
+for (const [, f] of (html + manifesto).matchAll(/["'(]([\w-]+\.png)["')]/g)) if (!fs.existsSync(path.join(dist, f))) erro(`a imagem ${f} é citada, mas não existe em publico.`);
 const codigo = crypto.createHash("sha256").update(html).digest("hex").slice(0, 8);
 const sw = ler("src/sw.js").replace("__VERSAO__", versao).replace("__CODIGO__", codigo);
 for (const [, f] of sw.matchAll(/"\.\/([\w.-]+)"/g)) if (!fs.existsSync(path.join(dist, f))) erro(`o sw.js pede ${f}, que não existe.`);

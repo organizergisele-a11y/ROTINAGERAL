@@ -8,17 +8,17 @@
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#3B3E32",
+  "background_color": "#33332B",
   "theme_color": "#3B3E32",
   "categories": ["productivity", "lifestyle"],
   "icons": [
-    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
-    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
-    {"src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+    {"src": "icone-ouro-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icone-ouro-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icone-ouro-recorte-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
   ],
   "shortcuts": [
-    {"name": "Rotina de hoje", "url": "./#/dia", "icons": [{"src": "icon-192.png", "sizes": "192x192"}]},
-    {"name": "Instruções", "url": "./#/instrucoes", "icons": [{"src": "icon-192.png", "sizes": "192x192"}]},
-    {"name": "Calendário", "url": "./#/calendario", "icons": [{"src": "icon-192.png", "sizes": "192x192"}]}
+    {"name": "Rotina de hoje", "url": "./#/dia", "icons": [{"src": "icone-ouro-192.png", "sizes": "192x192"}]},
+    {"name": "Instruções", "url": "./#/instrucoes", "icons": [{"src": "icone-ouro-192.png", "sizes": "192x192"}]},
+    {"name": "Calendário", "url": "./#/calendario", "icons": [{"src": "icone-ouro-192.png", "sizes": "192x192"}]}
   ]
 }

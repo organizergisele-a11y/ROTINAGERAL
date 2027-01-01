@@ -33,7 +33,7 @@ export async function casaTeste({equipe = true, rotina = rotinaTeste()} = {}){
   casa.reg = async (id, data = hoje) => { const e = await casa.estado(data); return ((e.dia || {}).tarefas || {})[id] || {}; };
   return casa;
 }
-export const FOTO = path.join(RAIZ, "publico/icon-512.png"), T1 = dia + "t1", t = n => dia + "t" + n;
+export const FOTO = path.join(RAIZ, "publico/icone-ouro-512.png"), T1 = dia + "t1", t = n => dia + "t" + n;
 
 /* aparelhos */
 const aparelhos = [], tocados = new Set();
