@@ -25,12 +25,13 @@ Verde até 50%, amarelo até 70%, laranja até 85%, vermelho acima, pela previs�
 ## Cópias
 
 - Uma por dia, guardada por 30 dias, e a primeira de cada mês por um ano.
-- Traz rotina, pessoas e registros. Fotos não entram. O arquivo baixado não traz os PINs: quem administra recebe um convite novo.
+- Traz rotina, pessoas, registros e a Central de Instruções com as fotografias dela. As fotos das atividades não entram. O arquivo baixado não traz os PINs: quem administra recebe um convite novo.
 - Voltar a uma cópia guarda antes o estado atual, então dá para desfazer.
 
 ## Capacidade medida
 
 - `testes/api/carga.test.mjs`: 30 residências e 120 pessoas com 840 pedidos ao mesmo tempo, sem perda nem mistura de dados, em toda alteração. O armazenamento é simulado: prova a correção, não a velocidade do Netlify.
+- Central de Instruções: até 2 MB de texto e 300 fotografias de 600 KB por casa. O aparelho baixa de novo só quando algo muda (cerca de 110 KB antes da compressão).
 - Limite de segurança: 300 pedidos por minuto por rede. Uma tela em uso faz 4 por minuto e cada registro soma mais um.
 - Medido na prévia, com o armazenamento do Netlify (01/01/2027, 293 pedidos, 6 pessoas): média de 80 ms de servidor e 2,2 KB por pedido, sem erro do servidor. São os valores de `REFERENCIA`, em `lib/calculo.mjs`, usados pelo simulador. Com 200 pedidos reais em uma semana, o painel passa a usar os do próprio aplicativo.
 

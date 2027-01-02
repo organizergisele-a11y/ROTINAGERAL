@@ -11,7 +11,7 @@ const mostra = (arq, r) => {
   if (arq.startsWith("desempenho")) console.log(r.saida.split("\n").filter(l => l.includes("4.0:")).join("\n"));
   if (detalhe || !ok) console.log(r.saida.split("\n").filter(l => detalhe || l.includes("FALHOU")).join("\n") + (ok ? "" : "\n" + r.erro.slice(0, 3000)));
 };
-const grupos = ["api.test.mjs", "seguranca.test.mjs", "api4.test.mjs", "compat.test.mjs", "previa.test.mjs", "gestor.test.mjs", "plataforma.test.mjs", "carga.test.mjs"];
+const grupos = ["api.test.mjs", "seguranca.test.mjs", "api4.test.mjs", "compat.test.mjs", "previa.test.mjs", "gestor.test.mjs", "plataforma.test.mjs", "central.test.mjs", "carga.test.mjs"];
 const [v, ...rs] = await Promise.all([roda("seguranca.test.mjs", "antiga"), ...grupos.map(g => roda(g))]); grupos.forEach((g, i) => mostra(g, rs[i]));
 const pegas = v.saida.split("\n").filter(l => l.includes("FALHOU")), prova = v.cod === 1 && pegas.length >= 20; if (!prova) ruins++;
 console.log(`${prova ? "PASSOU " : "FALHOU "} prova na versão 3.1.3      ${pegas.length} das verificações de segurança falham na versão antiga (é o esperado)`);

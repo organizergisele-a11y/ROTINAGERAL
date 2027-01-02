@@ -2,6 +2,33 @@
 
 Cada versão publicada também fica registrada na aba Releases, com data, hora, código, testes e situação da publicação.
 
+## 4.3.0 · janeiro de 2027
+
+A aba Instruções virou a Central de Instruções. Os procedimentos que cada casa já tinha continuam iguais, em "Procedimentos Operacionais Padrão".
+
+### Para a equipe
+- Dez categorias com produtos, equipamentos, atividades e cuidados. Um produto aparece em várias categorias com um cadastro só.
+- Ficha de cada produto: onde usar, onde não usar, modo correto, diluição, tempo de ação, equipamentos, armazenamento, fonte e data da revisão.
+- Busca que entende perguntas, como "Como limpar um tênis branco?", com filtros por ambiente, tipo e produto. Quando não há nada cadastrado, ela diz.
+- Favoritos, últimas consultas, conferência interativa, impressão e consulta sem internet.
+- Botão "Consultar instruções" dentro da atividade da rotina, sem sair dela.
+
+### Para a administração
+- Cadastro de produtos, equipamentos, atividades, alertas e categorias pela tela, com fotografia, vídeo e vínculo aos POPs.
+- Aprovação com a fonte registrada. O que está pendente não é enviado para a equipe.
+- Cor de panos e acessórios por área, com aviso quando a mesma cor cai em áreas que não podem se misturar.
+- Desativar, reativar, voltar ao conteúdo original e histórico de alterações com nome e data.
+- Em "Montar a rotina", dá para escolher a instrução de cada atividade.
+
+### Segurança
+- O servidor recusa instrução que junte água sanitária com ácido, amônia, álcool ou percarbonato, ou percarbonato com ácido.
+- Permissão, aprovação e isolamento entre casas conferidos no servidor.
+- A Central e as fotografias dela entram na cópia automática diária.
+
+### Correções
+- Com muita gente registrando no mesmo instante, um registro ou foto podia ser recusado e sair da fila do aparelho. Agora o servidor insiste por mais tempo e, se ainda estiver ocupado, o aparelho guarda e envia de novo.
+- No tablet, o caminho no topo se sobrepunha em telas com nomes longos, e o menu recolhido ganhava uma seta sobre o ícone.
+
 ## 4.2.0 · janeiro de 2027
 
 O aplicativo das casas continua igual. A novidade é um painel separado, só para quem administra a plataforma.

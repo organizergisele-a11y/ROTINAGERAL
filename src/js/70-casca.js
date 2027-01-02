@@ -8,7 +8,7 @@ const PAGINAS = [
   {r:"painel", t:"Atividades", ic:"painel", g:"acomp", adm:true, d:"Tabela do dia com filtros por pessoa, ambiente e situação"},
   {r:"historico", t:"Histórico", ic:"clock", g:"acomp", d:"Registros dos últimos 60 dias"},
   {r:"relatorios", t:"Relatórios", ic:"relatorio", g:"acomp", d:"Relatório do dia, da semana, planilha e impressão"},
-  {r:"instrucoes", t:"Instruções", ic:"book", g:"casa", d:"Como fazer cada atividade, passo a passo"},
+  {r:"instrucoes", t:"Instruções", ic:"book", g:"casa", d:"Central: produtos, equipamentos, passo a passo e cuidados"},
   {r:"regras", t:"Regras da casa", ic:"diretriz", g:"casa", d:"Frequências, cuidados e princípios"},
   {r:"gestao", t:"Gestão", ic:"ajustes", g:"gestao", adm:true, d:"Nome da casa e atalhos de administração"},
   {r:"editar", t:"Montar a rotina", ic:"edit", g:"gestao", adm:true, d:"Blocos e atividades de cada dia", rota:() => "editar/" + ((activeDays()[0] || H().days[0]).id)},
@@ -31,7 +31,7 @@ function navItem(p, atual){
   return `<a class="nav-i" data-k="n${p.r}" href="#/${rotaDe(p)}" data-nav="${rotaDe(p)}" title="${esc(p.t)}" ${atual === p ? `aria-current="page"` : ""}>${icon(p.ic)}<span class="rot">${esc(p.t)}</span>${n ? `<span class="conta-n ${p.chama ? "chama" : ""}">${n > 99 ? "99+" : n}</span>${p.chama ? `<i class="ponto"></i>` : ""}` : ""}</a>`;
 }
 function lateralHTML(){
-  const at = paginaAtual(), {v, b} = rotaAtual(), vis = pagsVisiveis();
+  const at = paginaAtual(), {v, a, b} = rotaAtual(), vis = pagsVisiveis();
   const grupo = id => (PREF.grupos || {})[id];
   const abre = (id, padrao) => grupo(id) ?? padrao;
   const instr = v === "instrucoes";
@@ -44,10 +44,10 @@ function lateralHTML(){
           <button class="nav-i" data-act="grupo" data-g="gestao" aria-expanded="${ab}" title="${esc(nome)}">${icon(hub.ic)}<span class="rot">Administrar a casa</span>${icon("right", "p chev")}</button>
           <div class="sub ${ab ? "aberto" : ""}"><div>${[{...hub, t:"Visão geral"}, ...subs].map(p => { const sel = at && at.r === p.r; return `<a class="nav-i" data-k="n${p.r}" href="#/${rotaDe(p)}" data-nav="${rotaDe(p)}" ${sel ? `aria-current="page"` : ""}><span class="rot">${esc(p.t)}</span></a>`; }).join("")}</div></div></div>`; }
       return `<div class="lat-sec" data-k="g${g}"><h2>${nome}</h2>${itens.map(p => {
-        if (p.r !== "instrucoes" || !H().instr.cats.length) return navItem(p, at);
+        if (p.r !== "instrucoes" || !cen()) return navItem(p, at);
         const ab = abre("instr", instr);
         return `<div data-k="instr" style="position:relative">${navItem(p, at)}<button class="ic-b" data-act="grupo" data-g="instr" aria-expanded="${ab}" aria-label="Mostrar categorias" style="position:absolute;right:2px;top:2px;color:#9EA091;transform:rotate(${ab ? 90 : 0}deg)">${icon("right", "p")}</button>
-          <div class="sub ${ab ? "aberto" : ""}"><div>${H().instr.cats.map(c => `<a class="nav-i" data-k="c${esc(c.id)}" href="#/instrucoes/c/${esc(c.id)}" data-nav="instrucoes/c/${esc(c.id)}" ${instr && b === c.id ? `aria-current="page"` : ""}><span class="rot">${esc(c.nome)}</span></a>`).join("")}</div></div></div>`;
+          <div class="sub ${ab ? "aberto" : ""}"><div>${cenAtivos("categorias").map(c => { const r = c.id === "pops" ? "instrucoes/pops" : "instrucoes/categoria/" + c.id, sel = instr && (c.id === "pops" ? ["pops", "c", "p", "editar"].includes(a) : a === "categoria" && (b || "").split(".")[0] === c.id); return `<a class="nav-i" data-k="c${esc(c.id)}" href="#/${esc(r)}" data-nav="${esc(r)}" ${sel ? `aria-current="page"` : ""}><span class="rot">${esc(c.nome)}</span></a>`; }).join("")}</div></div></div>`;
       }).join("")}</div>`; }).join("")}</div>
     <div class="lat-pe"><button class="nav-i" data-act="lateral" title="Recolher ou abrir o menu">${icon("lateral")}<span class="rot">Recolher menu</span></button></div>`;
 }
@@ -90,6 +90,7 @@ function pintarTopo(){
   desenhar($("#topo"), topoHTML(VISTA)); desenhar($("#faixa"), faixaHTML());
 }
 function pintarCasca(){
+  if (!cen() && !S.cenErro && !S.cenIndo) setTimeout(carregarCentral, 0); // da cópia deste aparelho, mesmo sem internet
   desenhar($("#lateral"), lateralHTML()); mostrarAtual(); desenhar($("#barra"), barraHTML()); pintarTopo();
 }
 
@@ -111,7 +112,7 @@ function resolver(){
   const pag = PAGINAS.find(p => p.r === [v, a].filter(Boolean).join("/")) || PAGINAS.find(p => p.r === v);
   if ((v && !pag) || !TELAS[v]) return ir("", "Essa página não existe. Você voltou ao início.");
   if (pag.adm && !isAdm()) return ir("", "Essa área é exclusiva da administradora.");
-  if (v === "instrucoes" && a === "editar" && !isAdm()) return ir("instrucoes", "Somente a administradora pode editar.");
+  if (v === "instrucoes" && ["editar", "painel", "form"].includes(a) && !isAdm()) return ir("instrucoes", "Somente a administradora pode editar.");
   if (v === "dia" && !dayById(a)) return ir("dia/" + weekdayId(S.date));
   if (v === "editar" && !dayById(a)) return ir("editar/" + (activeDays()[0] || H().days[0]).id);
   return TELAS[v](a, b);
@@ -198,12 +199,13 @@ function indice(){
   pagsVisiveis().forEach(p => põe("Páginas", p.t, p.d, p.ic, `data-nav="${rotaDe(p)}"`));
   const ac = (t, s, ic, a) => põe("Ações", t, s, ic, a);
   ac("Ir para hoje", "Rotina do dia de hoje", "calendar", `data-act="today"`);
-  if (isAdm()) { ac("Nova atividade extraordinária", "Vale só para uma data", "plus", `data-act="extra-new"`); ac("Convidar pessoa para a equipe", "Gera o link de convite", "equipe", `data-act="nova-pessoa"`); ac("Exportar planilha", "CSV com todos os registros", "download", `data-nav="relatorios"`); ac("Novo procedimento", "Central de instruções", "book", `data-act="proc-new"`); }
+  if (isAdm()) { ac("Nova atividade extraordinária", "Vale só para uma data", "plus", `data-act="extra-new"`); ac("Convidar pessoa para a equipe", "Gera o link de convite", "equipe", `data-act="nova-pessoa"`); ac("Exportar planilha", "CSV com todos os registros", "download", `data-nav="relatorios"`); ac("Novo procedimento", "Procedimentos da casa", "book", `data-act="proc-new"`); ac("Administrar a Central de Instruções", "Produtos, equipamentos, cores e aprovações", "ajustes", `data-nav="instrucoes/painel"`); }
   ac("Mudar para tema " + (document.documentElement.dataset.tema === "escuro" ? "claro" : "escuro"), "Aparência do aplicativo", "lua", `data-act="tema-troca"`);
   const hoje = todayISO();
   for (const t of tarefasDe(hoje)) põe("Atividades de hoje", t.t, `${t.block.name} · ${ST[taskRec(hoje, t).status][0]}`, t.block.icon || "list", `data-otask="${esc(t.id)}" data-data="${hoje}"`);
   for (const d of activeDays()) if (d.id !== weekdayId(hoje)) { const dt = dateOfWeekday(hoje, d.id); for (const t of allTasks(d.id, dt)) if (t.block.id !== "c") põe("Outros dias desta semana", t.t, `${d.name} · ${t.block.name}`, t.block.icon || "list", `data-otask="${esc(t.id)}" data-data="${dt}"`); }
-  for (const p of H().instr.procs) põe("Instruções", p.nome, `${(catById(p.cat) || {}).nome || ""} ${p.objetivo || ""}`, "book", `data-nav="instrucoes/p/${esc(p.id)}"`), out[out.length-1].x += " " + achatar((p.passos || []).join(" ") + " " + (p.produtos || []).join(" "));
+  for (const t of ["atividades", "produtos", "equipamentos"]) for (const x of cenAtivos(t)) { põe("Central de Instruções", x.nome, x.objetivo || x.finalidade || "", ICONS[x.ic] ? x.ic : "book", `data-nav="instrucoes/${CEN[t][0]}/${esc(x.id)}"`); out[out.length-1].x += " " + achatar((x.chaves || []).join(" ")); }
+  for (const p of H().instr.procs) põe("Procedimentos da casa", p.nome, `${(catById(p.cat) || {}).nome || ""} ${p.objetivo || ""}`, "book", `data-nav="instrucoes/p/${esc(p.id)}"`), out[out.length-1].x += " " + achatar((p.passos || []).join(" ") + " " + (p.produtos || []).join(" "));
   for (const g of H().guides) { põe("Regras da casa", g.title, g.meta || (g.items || [])[0] || "", "diretriz", `data-act="ver-regra" data-id="${esc(g.id)}"`); out[out.length-1].x += " " + achatar((g.items || []).join(" ")); }
   if (isAdm()) for (const u of resid().usuarios) põe("Equipe", u.nome, papelNome(u.papel), "user", `data-nav="gestao/equipe"`);
   return out;

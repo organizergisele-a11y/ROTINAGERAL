@@ -90,7 +90,7 @@ main:focus,.folha:focus{outline:none;}
 .sub .nav-i{min-height:36px;padding-left:44px;font-size:14px;}
 .sub .nav-i[aria-current=page]::before{left:22px;top:12px;bottom:12px;border-radius:3px;}
 .lat-pe{padding:10px 12px;border-top:1px solid var(--li);}
-:root[data-lateral=fechada] .lateral :is(.rot,.lat-topo div,.lat-sec>h2,.conta-n,.chev,.lat-casa span,.sub){display:none;}
+:root[data-lateral=fechada] .lateral :is(.rot,.lat-topo div,.lat-sec>h2,.conta-n,.chev,.lat-casa span,.sub,.ic-b){display:none;}
 :root[data-lateral=fechada] .lateral .lat-casa{justify-content:center;padding:0;}
 :root[data-lateral=fechada] .lateral .nav-i{justify-content:center;padding:0;}
 :root[data-lateral=fechada] .lateral .lat-sec+.lat-sec{border-top:1px solid var(--li);padding-top:10px;margin-top:10px;}
@@ -102,7 +102,7 @@ main:focus,.folha:focus{outline:none;}
 .trilha{display:flex;align-items:center;gap:6px;min-width:0;flex:1;font-size:14px;color:var(--tinta3);}
 .trilha ol{display:flex;align-items:center;gap:6px;min-width:0;}
 .trilha li{display:flex;align-items:center;gap:6px;min-width:0;white-space:nowrap;}
-.trilha li:last-child{color:var(--tinta);font-weight:550;overflow:hidden;text-overflow:ellipsis;}
+.trilha li>:is(a,span){min-width:0;overflow:hidden;text-overflow:ellipsis;} .trilha li:last-child{color:var(--tinta);font-weight:550;flex-shrink:.4;}
 .trilha a{padding:6px 2px;} .trilha a:hover{color:var(--tinta);text-decoration:underline;text-underline-offset:3px;}
 .trilha .ic{color:var(--linha2);}
 .topo-casa{display:none;}
@@ -133,9 +133,10 @@ kbd{font:500 12px/1 var(--sans);color:var(--tinta3);border:1px solid var(--linha
 @media (pointer:coarse){.busca-b kbd{display:none;}}
 :root[data-lateral=fechada] .lat-casa .ic:last-child{display:none;}
 @media (min-width:720px) and (max-width:1079px){
+  .trilha li:not(:nth-last-child(-n+3)),.trilha li:nth-last-child(3)>.ic{display:none;}
   .lat-casa .ic:last-child{display:none;}
   :root{--lat:72px;}
-  .lateral :is(.rot,.lat-topo div,.lat-sec>h2,.conta-n,.chev,.lat-casa span,.sub,.lat-pe){display:none;}
+  .lateral :is(.rot,.lat-topo div,.lat-sec>h2,.conta-n,.chev,.lat-casa span,.sub,.lat-pe,.ic-b){display:none;}
   .lateral .lat-casa{justify-content:center;padding:0;} .lateral .nav-i{justify-content:center;padding:0;}
   .lateral .lat-sec+.lat-sec{border-top:1px solid var(--li);padding-top:10px;margin-top:10px;}
   .lateral .ponto{display:block;}

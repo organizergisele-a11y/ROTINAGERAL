@@ -4,17 +4,17 @@
 //           m/{casa}/ultimo          índice da cópia mais recente
 //           d/{casa}/{rótulo}/{doc}  conteúdo que mudou naquela cópia
 //           g/{rótulo}               contratos, despesas, leituras e ajustes da gestão
-// Ficam 30 cópias diárias e a primeira de cada mês, por 12 meses. Fotos não entram.
+// Ficam 30 cópias diárias e a primeira de cada mês, por 12 meses. As fotos das atividades não entram; as da Central de Instruções, sim.
 import crypto from "node:crypto";
 import { atualizar, emLotes, ler } from "./armazem.mjs";
 import { somaMeses, mesDe, somaDias } from "./calculo.mjs";
-const DOCS = ["meta", "rotina", "audit"];
+const DOCS = ["meta", "rotina", "audit", "central"];
 export const horaRotulo = (mais = 0) => new Date(Date.now() - 3 * 36e5 + mais * 1000).toISOString().slice(11, 19).replace(/:/g, "");
 // nome livre para a cópia feita antes de uma volta: duas voltas no mesmo segundo não podem gravar uma sobre a outra
 const rotuloAntes = async (copias, pasta, hoje) => { const r = new Set((await copias.list({prefix: `${pasta}${hoje}-antes-`})).blobs.map(b => b.key.slice(pasta.length))); let i = 0; while (r.has(`${hoje}-antes-${horaRotulo(i)}`)) i++; return `${hoje}-antes-${horaRotulo(i)}`; };
 
 export async function copiarCasa(casas, copias, casa, rotulo, {minimo = false} = {}){
-  const base = `h/${casa}/`, [fixos, {blobs}, ultimo] = await Promise.all([Promise.all(DOCS.map(d => casas.getWithMetadata(base + d, {type: "json"}))), casas.list({prefix: base + "dia/"}), ler(copias, `m/${casa}/ultimo`)]);
+  const base = `h/${casa}/`, [fixos, dias, midias, ultimo] = await Promise.all([Promise.all(DOCS.map(d => casas.getWithMetadata(base + d, {type: "json"}))), casas.list({prefix: base + "dia/"}), casas.list({prefix: base + "midia/"}), ler(copias, `m/${casa}/ultimo`)]), blobs = [...dias.blobs, ...midias.blobs];
   const antes = (ultimo && ultimo.itens) || {}, itens = {}, novos = [];
   const nota = (doc, etag, dados) => { const a = antes[doc]; if (a && a.e === etag) itens[doc] = a; else novos.push({doc, etag, dados}); };
   DOCS.forEach((d, i) => { if (fixos[i]) nota(d, fixos[i].etag, fixos[i].data); }); for (const b of blobs) nota(b.key.slice(base.length), b.etag, null);
@@ -46,6 +46,9 @@ export async function restaurarCasa(casas, copias, casa, rotulo, {data, quem}){
     const semRev = o => { const {rev, atualizado, por, verif, ...r} = o || {}; return JSON.stringify(r); };
     await atualizar(casas, `h/${casa}/${doc}`, cur => { if (cur && semRev(cur) === semRev(conteudo)) return undefined; mudou++; return "rev" in conteudo ? {...conteudo, rev: Math.max(Number(cur && cur.rev) || 0, Number(conteudo.rev) || 0) + 1} : conteudo; }); // revisão sempre maior: os aparelhos percebem a troca
   });
+  // os aparelhos sabem pelo cadastro da casa que a Central mudou
+  const central = m.itens.central && await ler(casas, `h/${casa}/central`);
+  if (central) await atualizar(casas, `h/${casa}/meta`, cur => !cur || cur.central === central.rev ? undefined : {...cur, central: central.rev});
   await atualizar(casas, `h/${casa}/audit`, cur => { cur = cur || {itens: []}; cur.itens.unshift({id: crypto.randomBytes(6).toString("hex").toUpperCase(), em: Date.now(), por: "", nome: "Suporte ROTINA GERAL", acao: "restauracao", resumo: `Rotina e registros voltaram à cópia de ${rotulo.slice(0, 10).split("-").reverse().join("/")}, a pedido do suporte (${quem})`}); return cur; });
   return {mudou, antes: antes && antes.rotulo};
 }
@@ -70,7 +73,7 @@ export async function restaurarGestao(g, copias, rotulo, hoje){
 export const semAcessos = meta => ({...meta, usuarios: Object.fromEntries(Object.entries(meta.usuarios || {}).map(([id, u]) => { const {pin, pinEm, convite, rec, falhas, falhasSeguidas, bloqueio, bloqueios, ...r} = u; return [id, {...r, pin: null, convite: null, falhas: 0}]; }))});
 // em partes, porque cada resposta do servidor tem limite de tamanho
 export async function parteExterna(casas, casa, desde, maximo = 3_500_000){
-  const base = `h/${casa}/`, nomes = [...DOCS, ...(await casas.list({prefix: base + "dia/"})).blobs.map(b => b.key.slice(base.length)).sort()], docs = {}; let i = desde, tam = 0;
-  while (i < nomes.length && tam < maximo) { const lote = nomes.slice(i, i + (i < DOCS.length ? 1 : 10)), d = await Promise.all(lote.map(n => ler(casas, base + n))); lote.forEach((n, j) => { if (d[j]) { docs[n] = n === "meta" ? semAcessos(d[j]) : d[j]; tam += JSON.stringify(d[j]).length; } }); i += lote.length; }
+  const base = `h/${casa}/`, nomes = [...DOCS, ...(await casas.list({prefix: base + "dia/"})).blobs.map(b => b.key.slice(base.length)).sort(), ...(await casas.list({prefix: base + "midia/"})).blobs.map(b => b.key.slice(base.length)).sort()], docs = {}; let i = desde, tam = 0;
+  while (i < nomes.length && tam < maximo) { const lote = nomes[i].startsWith("dia/") ? nomes.slice(i, i + 10).filter(n => n.startsWith("dia/")) : [nomes[i]], d = await Promise.all(lote.map(n => ler(casas, base + n))); lote.forEach((n, j) => { if (d[j]) { docs[n] = n === "meta" ? semAcessos(d[j]) : d[j]; tam += JSON.stringify(d[j]).length; } }); i += lote.length; }
   return {docs, prox: i < nomes.length ? i : null};
 }

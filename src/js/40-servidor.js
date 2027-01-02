@@ -102,6 +102,7 @@ async function pull(){
     } else changed = true;
     DB.notif[h.id] = d.notif; selo();
     S.online = true; S.servidor = true; S.falhas = 0; S.syncAt = Date.now(); S.primeira = true; persist();
+    if (d.centralV && !(cen() && CENTRAL.v === d.centralV)) carregarCentral(d.centralV);
     if (changed) refresh(); else pintarTopo();
   } catch(e) {
     if (e.offline || e.status >= 500) { S.falhas = (S.falhas || 0) + 1; S.servidor = !(e.status >= 500); if (S.online) { S.online = false; refresh(); } }

@@ -13,10 +13,14 @@ async function compress(file, max, q){
   return await new Promise((res, rej) => c.toBlob(b => b ? res(b) : rej(new Error("imagem")), "image/jpeg", q));
 }
 const PH = {};
+// fotografia da Central de Instruções: a mesma identificação nunca muda de imagem, então fica guardada no aparelho
+async function fotoCentral(id){ const k = "midia_" + id; let b = await idb.get(k).catch(() => null); if (!b) { b = await call("GET", "/midia?id=" + encodeURIComponent(id), undefined, {blob:true}); idb.put(k, b).catch(() => {}); } return b; }
+// enquadramento padrão: a imagem inteira, centralizada, em um quadrado de fundo branco
+async function quadrar(file, lado = 640){ const img = await loadImg(file), s = Math.min(lado*.94/img.width, lado*.94/img.height), c = document.createElement("canvas"); c.width = c.height = lado; const x = c.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0, 0, lado, lado); x.imageSmoothingQuality = "high"; x.drawImage(img, (lado - img.width*s)/2, (lado - img.height*s)/2, img.width*s, img.height*s); return new Promise((ok, no) => c.toBlob(b => b ? ok(b) : no(new Error("imagem")), "image/jpeg", .85)); }
 async function photoURL(f){
-  const k = f.local ? "L" + f.local : f.id;
+  const k = f.midia ? "M" + f.midia : f.local ? "L" + f.local : f.id;
   if (PH[k]) return PH[k];
-  const blob = f.local ? await idb.get(f.local) : await call("GET", `/foto?id=${encodeURIComponent(f.id)}&data=${f.data}`, undefined, {blob:true});
+  const blob = f.midia ? await fotoCentral(f.midia) : f.local ? await idb.get(f.local) : await call("GET", `/foto?id=${encodeURIComponent(f.id)}&data=${f.data}`, undefined, {blob:true});
   if (!blob) throw new Error("foto");
   return (PH[k] = URL.createObjectURL(blob));
 }

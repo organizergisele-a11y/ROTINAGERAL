@@ -65,7 +65,7 @@ export async function teste(nome, fn){
   try { await fn(); for (const a of aparelhos) await a.limpo(); } catch(e) { erro = e; }
   resultados.push({nome, ok:!erro, ms:Date.now() - ini, erro:erro && erro.message});
   console.log(`${erro ? "✗" : "✓"} ${nome} (${((Date.now() - ini)/1000).toFixed(1)}s)${erro ? "\n    " + erro.message : ""}`);
-  if (erro) { for (const q of ["offline", "falha", "arquivos"]) s.simular(q, 0); let i = 0; for (const a of aparelhos) { a.erros.length = 0; if (!a.fechado) await a.foto(path.join(REL, `falha-${suite}-${resultados.length}-${a.nome || ++i}.png`)).catch(() => {}); if (!a.fechado) await a.semRede(false).catch(() => {}); if (!a.fechado) await a.avaliar("typeof fecharTudo === \"function\" && fecharTudo({semHist:true}); S.sujo = false; histCamada = false; document.querySelectorAll(\".camada\").forEach(x => x.remove()); 1").catch(() => {}); } }
+  if (erro) { for (const q of ["offline", "falha", "disputa", "arquivos"]) s.simular(q, 0); let i = 0; for (const a of aparelhos) { a.erros.length = 0; if (!a.fechado) await a.foto(path.join(REL, `falha-${suite}-${resultados.length}-${a.nome || ++i}.png`)).catch(() => {}); if (!a.fechado) await a.semRede(false).catch(() => {}); if (!a.fechado) await a.avaliar("typeof fecharTudo === \"function\" && fecharTudo({semHist:true}); S.sujo = false; histCamada = false; document.querySelectorAll(\".camada\").forEach(x => x.remove()); 1").catch(() => {}); } }
 }
 export async function fim(){
   for (const a of aparelhos) for (const n of a.toques || []) tocados.add(n);
