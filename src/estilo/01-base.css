@@ -133,6 +133,7 @@ kbd{font:500 12px/1 var(--sans);color:var(--tinta3);border:1px solid var(--linha
 @media (pointer:coarse){.busca-b kbd{display:none;}}
 :root[data-lateral=fechada] .lat-casa .ic:last-child{display:none;}
 @media (min-width:720px) and (max-width:1079px){
+  .trilha li:not(:nth-last-child(-n+3)),.trilha li:nth-last-child(3)>.ic{display:none;}
   .lat-casa .ic:last-child{display:none;}
   :root{--lat:72px;}
   .lateral :is(.rot,.lat-topo div,.lat-sec>h2,.conta-n,.chev,.lat-casa span,.sub,.lat-pe,.ic-b){display:none;}
