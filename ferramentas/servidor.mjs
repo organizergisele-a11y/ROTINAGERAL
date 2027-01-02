@@ -18,7 +18,7 @@ export async function servir(pasta = "dist", porta = 0, {api, gestor} = {}){
   let raiz = path.resolve(pasta), semNada = false; const de = cabecalhos();
   const funcao = async f => import(pathToFileURL(path.join(aqui, "../testes/api", f)));
   if (!api) { copiarFuncoes(); api = (await funcao("api.mjs")).default; gestor ||= (await funcao("gestor.mjs")).default; }
-  const simular = (oque, v) => { if (oque === "offline") { globalThis.__OFFLINE__ = v > 0; semNada = v === 2; } if (oque === "falha") globalThis.__BLOBS_FALHA__ = !!v; if (oque === "arquivos") raiz = path.resolve(v || pasta); };
+  const simular = (oque, v) => { if (oque === "offline") { globalThis.__OFFLINE__ = v > 0; semNada = v === 2; } if (oque === "falha") globalThis.__BLOBS_FALHA__ = !!v; if (oque === "disputa") globalThis.__DISPUTA__ = v || ""; if (oque === "arquivos") raiz = path.resolve(v || pasta); };
   const s = http.createServer(async (q, r) => {
     const u = new URL(q.url, "http://" + (q.headers.host || "x"));
     if (u.pathname === "/gestor") { r.writeHead(301, {Location:"/gestor/"}); return r.end(); }

@@ -28,7 +28,7 @@ const ehData = s => typeof s === "string" && /^20\d\d-\d\d-\d\d$/.test(s) && !is
 const data = (v, nome) => ehData(v) ? v : falhar(400, `Informe ${nome}.`);
 const numero = (v, min, max, nome) => typeof v === "number" && Number.isFinite(v) && v >= min && v <= max ? v : falhar(400, `Confira ${nome}.`);
 const centavos = (v, nome, min = 0) => Math.round(numero(v, min, 1e10, nome));
-const ROTULO = /^\d{4}-\d\d-\d\d(-(antes|arquivo)-\d{6})?$/, CASA = /^[A-Z2-9]{12}$/, DOC = /^(meta|rotina|audit|dia\/\d{4}-\d\d-\d\d)$/;
+const ROTULO = /^\d{4}-\d\d-\d\d(-(antes|arquivo)-\d{6})?$/, CASA = /^[A-Z2-9]{12}$/, DOC = /^(meta|rotina|audit|central|dia\/\d{4}-\d\d-\d\d|midia\/[A-Z2-9]{16})$/;
 const dataBR = d => d.split("-").reverse().join("/"), dolar = c => "US$ " + (c / 100).toLocaleString("pt-BR", {minimumFractionDigits: 2}), reais = c => (c / 100).toLocaleString("pt-BR", {style: "currency", currency: "BRL"});
 
 export function criarGestor({casas, gestao, copias, ativacao = ATIVACAO, buscar = null}){

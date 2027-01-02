@@ -4,7 +4,7 @@ const casa = await casaTeste(); await casa.acao("bia", t(1), "registrar"); await
 const a = await aparelho({nome:"ana"}); await a.entrar(casa, "ana"); const H = e => a.avaliar(`(() => { const h = H(); return ${e}; })()`);
 let cat;
 await teste("instruções: criar categoria, mudar nome e ícone, subcategoria", async () => {
-  await a.rota("#/instrucoes"); await a.clicar('[data-act="cat-new"]'); await a.digitar("#pg-v", "Cortinas"); await a.sim(); await a.ate('location.hash.startsWith("#/instrucoes/c/")', "abrir a categoria"); cat = (await a.hash()).split("/").pop();
+  await a.rota("#/instrucoes/pops"); await a.clicar('[data-act="cat-new"]'); await a.digitar("#pg-v", "Cortinas"); await a.sim(); await a.ate('location.hash.startsWith("#/instrucoes/c/")', "abrir a categoria"); cat = (await a.hash()).split("/").pop();
   await a.clicar('[data-act="cat-menu"]'); await a.clicar('[data-act="cat-edit"]'); await a.digitar("#ct-n", "Cortinas e persianas"); await a.escolher("#ct-i", "spark"); await a.clicar('[data-act="cat-save"]'); await a.aviso("Categoria salva"); await a.semCamada(); igual(await H(`h.instr.cats.find(c => c.id === "${cat}").nome`), "Cortinas e persianas", "nome");
   await a.clicar('[data-act="cat-menu"]'); await a.clicar('[data-act="sub-new"]'); await a.digitar("#pg-v", "Linho"); await a.sim(); await a.semCamada(); await a.clicar('[data-act="sub-edit"]'); await a.digitar("#sb-n", "Linho fino"); await a.clicar('[data-act="sub-save"]'); await a.semCamada(); igual(await H(`h.instr.cats.find(c => c.id === "${cat}").subs[0].nome`), "Linho fino", "subcategoria");
 });
@@ -14,7 +14,7 @@ await teste("instruções: criar procedimento com imagem e vídeo, avisar ao sai
   await a.clicar("[data-zoomsrc]"); await a.ate('(document.querySelector(".visor img") || {}).naturalWidth > 0', "ampliar imagem"); await a.tecla("Escape"); await a.semCamada(); await a.fila0();
 });
 await teste("instruções: editar, procurar e excluir", async () => {
-  await a.clicar('#conteudo a[data-nav*="editar/"]'); await a.digitar("#pe-nome", "Lavar cortina fina"); await a.clicar("#pe-form button[type=submit]"); await a.aviso("Procedimento salvo"); await a.rota("#/instrucoes"); await a.digitar("#iq", "cortina fina"); await a.tem("Lavar cortina fina", "#conteudo"); await a.clicar("#conteudo a,#conteudo button", {texto:"Lavar cortina fina"}); await a.clicar('[data-act="proc-del"]'); await a.sim(); await a.ate('!H().instr.procs.some(p => p.nome === "Lavar cortina fina")', "excluir"); await a.avaliar("S.iq = ''");
+  await a.clicar('#conteudo a[data-nav*="editar/"]'); await a.digitar("#pe-nome", "Lavar cortina fina"); await a.clicar("#pe-form button[type=submit]"); await a.aviso("Procedimento salvo"); await a.rota("#/instrucoes/pops"); await a.digitar("#pq", "cortina fina"); await a.tem("Lavar cortina fina", "#conteudo"); await a.clicar("#conteudo a,#conteudo button", {texto:"Lavar cortina fina"}); await a.clicar('[data-act="proc-del"]'); await a.sim(); await a.ate('!H().instr.procs.some(p => p.nome === "Lavar cortina fina")', "excluir"); await a.avaliar("S.pq = ''");
   await a.rota("#/instrucoes/c/" + cat); await a.clicar('[data-act="sub-edit"]'); await a.clicar('[data-act="sub-del"]'); await a.sim(); await a.semCamada(); await a.clicar('[data-act="cat-menu"]'); await a.clicar('[data-act="cat-del"]'); await a.sim(); await a.ate(`!H().instr.cats.some(c => c.id === "${cat}")`, "excluir categoria"); await a.fila0();
 });
 await teste("regras: abas, adicionar, editar e excluir com desfazer", async () => {

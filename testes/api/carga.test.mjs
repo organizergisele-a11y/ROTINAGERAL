@@ -19,4 +19,10 @@ const fins = await Promise.all(casas.map(c => call("GET", `estado?data=${HOJE}`,
 check(feitas.every(n => n === PESSOAS * TAREFAS), `nenhum registro se perde com ${PESSOAS} pessoas registrando juntas em cada casa (${feitas.reduce((a, b) => a + b, 0)} de ${CASAS * PESSOAS * TAREFAS})`);
 check(fins.every((r, i) => r.data.residencia.nome === casas[i].nome && !casas.some((o, j) => j !== i && r.texto.includes(o.casa))), "cada residência só recebe os próprios dados");
 const ids = new Set(casas.flatMap(c => [c.admId, ...c.gente.map(g => g.id)])); check(fins.every((r, i) => { const meus = new Set([casas[i].admId, ...casas[i].gente.map(g => g.id)]); return [...ids].every(x => meus.has(x) || !r.texto.includes(x)); }), "nenhuma pessoa aparece na residência de outra");
+titulo("C2 · a mesma casa, todo mundo no mesmo instante");
+{ const c = casas[0], tks = c.gente.map(g => g.token), dados = Array.from({length: 24}, (_, i) => ({id: aid(), tipo: "obs", data: HOJE, tarefa: `${dia}-k${i % (PESSOAS * TAREFAS)}`, txt: "Texto " + i, forcar: true}));
+  const rs = await Promise.all(dados.map((d, i) => call("POST", "acao", d, tks[i % tks.length]))), ruins = rs.filter(r => r.status !== 200);
+  check(!ruins.length, `24 gravações juntas no mesmo dia da mesma casa, todas aceitas${ruins.length ? " (" + ruins.map(r => r.status + " " + r.data.erro).join("; ").slice(0, 200) + ")" : ""}`);
+  globalThis.__DISPUTA__ = "/dia/"; const r = await call("POST", "acao", {...dados[0], id: aid(), txt: "Mais um"}, tks[0]); globalThis.__DISPUTA__ = "";
+  check(r.status === 429, `se a disputa não acaba, responde "ocupado" (${r.status}), que o aparelho guarda e reenvia`); }
 fim("carga");

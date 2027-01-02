@@ -6,8 +6,8 @@ const icon = (n, cls = "") => `<svg class="ic ${cls}" viewBox="0 0 24 24" fill="
 const CHECK = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="M5.5 12.5l4.200 4.200L18.500 8"/></svg>`;
 const TAGS = {fixo:"Fixo", prior:"Prioridade", pausa:"Pausa", ciclo:"Lavanderia"};
 const WEEK = ["seg","ter","qua","qui","sex","sab","dom"];
-const ICON_CHOICES = ["cup","door","basket","spark","plate","list","check","fridge","bed","towel","window","cabinet","coffee","wash","shoe","home","flame","drop","star","clock","calendar","book","alert"];
-const ICON_NOMES = {cup:"Xícara", door:"Porta", basket:"Cesto", spark:"Brilho", plate:"Prato", list:"Lista", check:"Confirmação", fridge:"Geladeira", bed:"Cama", towel:"Toalha", window:"Janela", cabinet:"Armário", coffee:"Café", wash:"Lavadora", shoe:"Calçado", home:"Casa", flame:"Chama", drop:"Gota", star:"Estrela", clock:"Relógio", calendar:"Calendário", book:"Livro", alert:"Alerta"};
+const ICON_CHOICES = ["cup","door","basket","spark","plate","list","check","fridge","bed","towel","window","cabinet","coffee","wash","shoe","home","flame","drop","star","clock","calendar","book","alert","frasco","spray","sabao","perfume","aspirador","vassoura","rodo","luva","escova","esponja","sofa","paleta","vento","etiqueta","vaso","torneira","espelho","chuveiro","grelha","exaustor"];
+const ICON_NOMES = {cup:"Xícara", door:"Porta", basket:"Cesto", spark:"Brilho", plate:"Prato", list:"Lista", check:"Confirmação", fridge:"Geladeira", bed:"Cama", towel:"Toalha", window:"Janela", cabinet:"Armário", coffee:"Café", wash:"Lavadora", shoe:"Calçado", home:"Casa", flame:"Chama", drop:"Gota", star:"Estrela", clock:"Relógio", calendar:"Calendário", book:"Livro", alert:"Alerta", frasco:"Frasco", spray:"Spray", sabao:"Sabão", perfume:"Perfume", aspirador:"Aspirador", vassoura:"Vassoura", rodo:"Rodo", luva:"Luva", escova:"Escova", esponja:"Esponja", sofa:"Sofá", paleta:"Cores", vento:"Ventilação", etiqueta:"Etiqueta", vaso:"Vaso sanitário", torneira:"Torneira", espelho:"Espelho", chuveiro:"Chuveiro", grelha:"Grelha", exaustor:"Exaustor"};
 const pad = n => String(n).padStart(2, "0");
 const plural = (n, um, varios) => `${n} ${n === 1 ? um : varios}`;
 const isoOf = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
@@ -62,8 +62,9 @@ function ajustar(a, b){
   if (a.isEqualNode(b)) return;
   const ativo = a === document.activeElement, campo = /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName), antes = {v:a.getAttribute("value"), c:a.hasAttribute("checked"), t:a.tagName === "TEXTAREA" ? a.defaultValue : null, s:a.tagName === "OPTION" && a.hasAttribute("selected")};
   const foto = a.tagName === "IMG" && a.dataset.ph && a.dataset.ph === b.dataset.ph;
-  for (const at of [...a.attributes]) if (!b.hasAttribute(at.name) && !(foto && at.name === "src")) a.removeAttribute(at.name);
-  for (const at of b.attributes) if (a.getAttribute(at.name) !== at.value) a.setAttribute(at.name, at.value);
+  // o que a pessoa abriu continua aberto
+  for (const at of [...a.attributes]) if (!b.hasAttribute(at.name) && !(foto && at.name === "src") && !(at.name === "open" && a.tagName === "DETAILS")) a.removeAttribute(at.name);
+  for (const at of b.attributes) if (a.getAttribute(at.name) !== at.value && !(at.name === "open" && a.tagName === "DETAILS")) a.setAttribute(at.name, at.value);
   if (a.tagName === "TEXTAREA") { if (b.defaultValue !== antes.t) { const v = a.value; a.defaultValue = b.defaultValue; if (!ativo) a.value = b.defaultValue; else a.value = v; } return; }
   if (campo) {
     if (a.type === "checkbox" || a.type === "radio") { if (a.hasAttribute("checked") !== antes.c) a.checked = a.hasAttribute("checked"); }

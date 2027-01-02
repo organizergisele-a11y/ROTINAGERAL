@@ -16,17 +16,20 @@
 //   h/{casa}/versao/{rev}        conteúdo de cada versão guardada
 //   h/{casa}/erros               últimos erros informados pelos aparelhos
 //   h/{casa}/rec                 tentativas erradas de recuperação de PIN
+//   h/{casa}/central             o que a casa mudou na Central de Instruções (o conteúdo de fábrica está em lib/central-base.mjs)
+//   h/{casa}/midia/{id}          fotografias da Central enviadas pela administradora
 import { getStore } from "@netlify/blobs";
 import crypto from "node:crypto";
 import { abrirGestao } from "./lib/armazem.mjs";
 import { criarMedidor } from "./lib/medidor.mjs";
+import { BASE, alterar, montar } from "./lib/central.mjs";
 
-const VERSAO = "4.2.0";
+const VERSAO = "4.3.0";
 const STORE = "rotina-geral";
 const ALPHA = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
 const DIA = 86400000;
 const SESSAO_DIAS = 180, RENOVAR_DIAS = 90;
-const LIM_CORPO = 5_800_000, LIM_ROTINA = 4_500_000, LIM_LEGADO = 400, LIM_VERSOES = 30, LIM_ERROS_DIA = 40, LIM_FOTOS = 60;
+const LIM_CORPO = 5_800_000, LIM_ROTINA = 4_500_000, LIM_LEGADO = 400, LIM_VERSOES = 30, LIM_ERROS_DIA = 40, LIM_FOTOS = 60, LIM_MIDIA = 600_000, LIM_MIDIAS = 300;
 const BLOQUEIOS = [15, 30, 60]; // minutos: 1º, 2º e a partir do 3º bloqueio seguido
 const LIM_FALHAS = 100;         // falhas seguidas até o PIN deixar de valer (NIST SP 800-63B)
 const ITER = 600_000, ITER_ANTIGO = 120_000; // PBKDF2: PINs criados até a versão 3.1 não guardavam o número de iterações
@@ -68,16 +71,16 @@ const validTz = tz => { try { new Intl.DateTimeFormat("en", {timeZone: tz}); ret
 /* ---------- armazenamento com escrita condicional (evita que um aparelho apague o registro de outro) ---------- */
 const getJSON = (store, key) => store.get(key, {type: "json"});
 async function update(store, key, fn){
-  for (let i = 0; i < 8; i++) {
+  for (let i = 0; i < 16; i++) {
     const cur = await store.getWithMetadata(key, {type: "json"});
     const data = cur ? cur.data : null;
     const next = await fn(data === null ? null : structuredClone(data));
     if (next === undefined) return data;
     const res = cur ? await store.setJSON(key, next, {onlyIfMatch: cur.etag}) : await store.setJSON(key, next, {onlyIfNew: true});
     if (res.modified) return next;
-    if (i > 1) await new Promise(r => setTimeout(r, Math.random() * 40 * i)); // disputa: espera um pouco antes de repetir
+    await new Promise(r => setTimeout(r, Math.random() * Math.min(400, 25 * 2 ** i))); // disputa: espera cada vez mais antes de repetir
   }
-  fail(409, "Muitas alterações ao mesmo tempo. Tente novamente em instantes.");
+  fail(429, "Muitas alterações ao mesmo tempo. Tente novamente em instantes."); // 429 e não 409: com 409 o aparelho entende como recusa e tira o registro da fila
 }
 
 // a rotina é grande e muda pouco: se o ETag não mudou, usa a cópia em memória em vez de baixar tudo de novo
@@ -187,6 +190,8 @@ const euDe = u => ({id: u.id, nome: u.nome, papel: u.papel, prefs: u.prefs || {}
 const novaRecuperacao = u => { const codigo = rid(16); u.rec = {h: sha256(codigo), em: Date.now()}; return codigo; };
 const exigirAdmin = c => { if (!c.admin) fail(403, "Somente a administradora da residência pode fazer isso."); };
 const usuariosPublicos = meta => Object.values(meta.usuarios).map(u => ({id: u.id, nome: u.nome, papel: u.papel, ativo: u.ativo, pendente: !u.pin}));
+// versão da Central que o aparelho deve ter: conteúdo de fábrica + alterações da casa + o que o perfil pode ver
+const versaoCentral = (rev, admin) => `${BASE.versao}.${rev || 0}${admin ? "a" : ""}`;
 const admins = meta => Object.values(meta.usuarios).filter(u => u.ativo && u.papel === "admin").map(u => u.id);
 
 /* ---------- rotina: tarefas de uma data ---------- */
@@ -645,7 +650,7 @@ export function criarApi(abrirStore, {nivel} = {}){
         const out = {
           eu: euDe(c.user),
           residencia: {id: c.casa, nome: c.meta.nome, tz, criado: c.meta.criado || null, retencaoDias: c.meta.retencaoDias || 180, usuarios: usuariosPublicos(c.meta), ...(c.admin ? {backupEm: c.meta.backupEm || null} : {})},
-          rotinaRev: rotDoc.rev, diaRev: dia.rev, data, agora: Date.now(), hoje,
+          rotinaRev: rotDoc.rev, diaRev: dia.rev, data, agora: Date.now(), hoje, centralV: versaoCentral(c.meta.central, c.admin),
           notif: {naoLidas: notif.itens.filter(n => !n.lida).length, itens: notif.itens.slice(0, 40)},
         };
         if (String(rotDoc.rev) !== q("rr")) out.rotina = rotDoc.rotina;
@@ -704,6 +709,7 @@ export function criarApi(abrirStore, {nivel} = {}){
             residencia: {id: c.casa, nome: c.meta.nome, tz: c.meta.tz, criado: c.meta.criado || null, retencaoDias: c.meta.retencaoDias || 180},
             usuarios: usuariosPublicos(c.meta), rotina: d.rotina, rotinaRev: d.rev, audit: (a || {itens: []}).itens});
         }
+        if (q("parte") === "central") return json({central: await getJSON(store, `h/${c.casa}/central`)});
         const datas = periodo(q("de"), q("ate"), 31), docs = await lerDias(store, c.casa, datas), dias = {};
         datas.forEach((d, i) => { if (docs[i]) dias[d] = docs[i]; });
         return json({dias});
@@ -817,6 +823,48 @@ export function criarApi(abrirStore, {nivel} = {}){
         if (!r) fail(404, "Foto não encontrada (pode ter sido apagada pelo prazo de retenção).");
         const mime = r.metadata && /^image\/(jpeg|png|webp)$/.test(r.metadata.tipoMime) ? r.metadata.tipoMime : "image/jpeg";
         return Object.assign(new Response(r.data, {headers: {...SEGUROS, "Content-Security-Policy": "default-src 'none'; sandbox", "Content-Type": mime, "Cache-Control": "private, max-age=604800", "Vary": "Authorization"}}), {tam: r.data.byteLength || 0});
+      }
+
+      /* Central de Instruções: todas as pessoas da casa consultam; só a administradora altera */
+      if (rota === "central" && M === "GET") {
+        const doc = await getJSON(store, `h/${c.casa}/central`), rev = (doc && doc.rev) || 0, v = versaoCentral(rev, c.admin);
+        // se o aviso de mudança ficou para trás (falha no meio de uma gravação), acerta aqui
+        if ((c.meta.central || 0) !== rev) await update(store, `h/${c.casa}/meta`, cur => { if (!cur || (cur.central || 0) === rev) return undefined; cur.central = rev; return cur; });
+        return json(q("v") === v ? {v, igual: true} : {v, central: montar(doc, c.admin)});
+      }
+      if (rota === "central" && M === "POST") {
+        exigirAdmin(c);
+        const b = await corpo(), quem = {id: c.U, nome: c.user.nome, hoje: todayIn(c.meta.tz), agora: Date.now(), novoId: () => rid(12)};
+        for (const m of JSON.stringify(b.item || {}).match(/"m:[A-Z2-9]{16}"/g) || []) if (!await store.getMetadata(`h/${c.casa}/midia/${m.slice(3, -1)}`)) fail(400, "A fotografia não foi encontrada. Envie de novo.");
+        let feito = null;
+        const doc = await update(store, `h/${c.casa}/central`, cur => { feito = alterar(cur, b, quem, fail); return feito ? feito.doc : undefined; });
+        if (feito) {
+          await update(store, `h/${c.casa}/meta`, cur => { if (!cur || (cur.central || 0) >= doc.rev) return undefined; cur.central = doc.rev; return cur; });
+          await auditarEu("central", feito.resumo);
+        }
+        return json({v: versaoCentral((doc && doc.rev) || 0, true), mudou: !!feito, id: (feito && feito.id) || str(b.id || (b.item && b.item.id), 40), central: montar(doc, true)});
+      }
+      if (rota === "midia" && M === "POST") {
+        exigirAdmin(c);
+        if (Number(req.headers.get("content-length")) > LIM_MIDIA) fail(413, "Fotografia grande demais.");
+        const bytes = Buffer.from(await req.arrayBuffer()), pasta = `h/${c.casa}/midia/`;
+        if (bytes.length > LIM_MIDIA) fail(413, "Fotografia grande demais.");
+        const mime = tipoImagem(bytes) || fail(415, "O arquivo enviado não é uma imagem JPEG, PNG ou WebP.");
+        let {blobs} = await store.list({prefix: pasta});
+        if (blobs.length >= LIM_MIDIAS) { // no limite, saem só as fotografias que nenhum cadastro usa há mais de um dia
+          const usadas = JSON.stringify(await getJSON(store, `h/${c.casa}/central`) || {}), soltas = blobs.filter(x => !usadas.includes(`"m:${x.key.slice(pasta.length)}"`));
+          const velhas = (await emLotes(soltas, 20, async x => { const d = await getJSON(store, x.key); return d && Date.now() - d.em > DIA ? x.key : null; })).filter(Boolean);
+          await emLotes(velhas, 20, k => store.delete(k));
+          if (blobs.length - velhas.length >= LIM_MIDIAS) fail(409, `A Central guarda até ${LIM_MIDIAS} fotografias, e o limite foi atingido.`);
+        }
+        const id = rid(16);
+        await store.setJSON(pasta + id, {mime, b64: bytes.toString("base64"), por: c.U, em: Date.now()}, {onlyIfNew: true});
+        return json({id});
+      }
+      if (rota === "midia" && M === "GET") {
+        const id = q("id"); if (!/^[A-Z2-9]{16}$/.test(id)) fail(400, "Fotografia inválida.");
+        const d = (await getJSON(store, `h/${c.casa}/midia/${id}`)) || fail(404, "Fotografia não encontrada."), bytes = Buffer.from(d.b64, "base64");
+        return Object.assign(new Response(bytes, {headers: {...SEGUROS, "Content-Security-Policy": "default-src 'none'; sandbox", "Content-Type": tipoImagem(bytes) || "image/jpeg", "Cache-Control": "private, max-age=31536000, immutable", "Vary": "Authorization"}}), {tam: bytes.length});
       }
 
       if (rota === "rotina" && M === "POST") {

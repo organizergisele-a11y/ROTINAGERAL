@@ -1,7 +1,7 @@
 /* ---------- ações: um só ponto trata os toques, pelo nome em data-act ---------- */
 function goDate(iso){ if (!ehData(iso)) return; setDate(iso); const r = rotaAtual(); if (r.v === "painel") atualizar(); else { const novo = "#/dia/" + weekdayId(iso); if (location.hash === novo) { fecharTudo(); atualizar(); window.scrollTo(0, 0); } else go(novo); } pull(); }
 const meuUsuario = id => resid().usuarios.find(u => u.id === id);
-const formEnvia = {casa:loginStep, pin:loginGo, convite:inviteGo, criar:createResidence, recuperar:recuperarGo, proc:() => procSave($("#pe-form").dataset.id)};
+const formEnvia = {casa:loginStep, pin:loginGo, convite:inviteGo, criar:createResidence, recuperar:recuperarGo, proc:() => procSave($("#pe-form").dataset.id), central:cenSalvar};
 const ACOES = {
   fechar:() => fechar(), buscar:abrirBusca, perfil:menuPerfil, casas:menuCasas, mais:folhaMais, atalhos(){ fecharTudo(); folhaAtalhos(); },
   avisos:b => telaPequena() ? go("avisos") : menuAvisos(b),
@@ -69,10 +69,19 @@ const ACOES = {
   async "sub-del"(b){ const id = b.dataset.id, c = H().instr.cats.find(x => x.subs.some(s => s.id === id)); if (H().instr.procs.some(p => p.sub === id)) return toast("Mova os procedimentos antes de excluir a subcategoria.", {tipo:"erro"}); if (!await confirmar({titulo:"Excluir esta subcategoria?", ok:"Excluir", perigo:true})) return; c.subs = c.subs.filter(s => s.id !== id); gravar(); fecharTudo(); atualizar(); },
   "proc-new"(b){ S.newProc = {cat:b.dataset.cat, sub:b.dataset.sub}; S.procImgs = null; go("instrucoes/editar/novo"); },
   async "proc-del"(b){ const I = H().instr, p = procById(b.dataset.id), usos = H().days.flatMap(d => d.blocks.flatMap(x => x.tasks)).filter(t => t.proc === (p || {}).id).length; if (!p || !await confirmar({titulo:`Excluir “${p.nome}”?`, texto:usos ? `${plural(usos, "atividade da rotina fica", "atividades da rotina ficam")} sem instrução.` : "", ok:"Excluir", perigo:true})) return; I.procs = I.procs.filter(x => x.id !== p.id); H().days.forEach(d => d.blocks.forEach(x => x.tasks.forEach(t => { if (t.proc === p.id) { delete t.proc; delete t.procObrig; } }))); gravar(); go("instrucoes/c/" + p.cat); toast("Procedimento excluído"); },
-  "pimg-add":() => $("#imgin").click(), "pimg-del"(b){ S.procImgs.list.splice(+b.dataset.i, 1); S.sujo = true; $("#pe-imgs").innerHTML = procImgsHTML(); }
+  "pimg-add":() => $("#imgin").click(), "pimg-del"(b){ S.procImgs.list.splice(+b.dataset.i, 1); S.sujo = true; $("#pe-imgs").innerHTML = procImgsHTML(); },
+  /* Central de Instruções */
+  "cen-tentar"(){ S.cenErro = ""; atualizar(); carregarCentral(); }, "cen-limpar"(){ S.iq = ""; S.cenF = {}; atualizar(); $("#iq").focus(); }, "cen-ex"(b){ S.iq = b.dataset.q; atualizar(); window.scrollTo(0, 0); },
+  "cen-fav"(b){ const k = b.dataset.id, l = cenMeus("cenFav"), tem = l.includes(k); cenGuardar("cenFav", tem ? l.filter(x => x !== k) : [k, ...l].slice(0, 60)); atualizar(); toast(tem ? "Tirado dos favoritos" : "Guardado nos favoritos", {tipo:"ok"}); },
+  "cen-ck-zerar"(b){ (S.cenCk ||= {})[b.dataset.id] = {}; cenRepinta(); }, "cen-guia":folhaGuia, "cen-guia-ver"(b){ S.cenGuia = b.dataset.id; cenRepinta(); const c = $("#guia-c"); if (c) c.parentElement.scrollTop = 0; },
+  "cen-sit":cenSituacao, "cen-menu":cenMenu, "cen-ativo":cenAtivo, "cen-original":cenOriginal, "cen-hist"(){ S.cenHist = (S.cenHist || 40) + 60; atualizar(); }, "cen-cor":b => folhaCor(b.dataset.id), "cen-cor-ok":cenCorSalvar,
+  "cen-foto":() => $("#cenin").click(), "cen-foto-x"(){ cenMexe(x => { x.foto = ""; S.cenEd.blob = S.cenEd.url = null; }); },
+  "cen-uso-add"(){ cenMexe(x => x.usos.push({id:"u" + uid(), nome:"", situacao:"pendente", atividades:[], local:"casa", como:[], dil:"", tempo:"", cuidados:[], fontes:[], nota:"", novo:true})); const i = S.cenEd.item.usos.length - 1, e = document.getElementById(`cu${i}-nome`); if (e) e.focus(); }, "cen-uso-x":b => cenUsoTirar(+b.dataset.i),
+  "cen-sub-add"(){ cenMexe(x => x.subs.push({id:"s" + uid(), nome:""})); const l = $$("[data-sub-n]"); l[l.length - 1].focus(); }, "cen-sub-x":b => cenSubTirar(+b.dataset.i)
 };
 // atributos que levam um valor próprio (data-open="2026-10-12", data-otask="…")
 const TOQUES = {
+  cen:(v, e) => { e.preventDefault(); if (camadas.length) folhaCentral(v); else navegar("instrucoes/" + v); }, cabre:v => { S.cenAb[v] = !S.cenAb[v]; atualizar(); },
   nav:(v, e) => { e.preventDefault(); navegar(v); }, open:(v, e, el) => { goDate(v); if (el.dataset.abre) setTimeout(() => findTask(el.dataset.abre, v) && openTask(el.dataset.abre, v), 80); },
   otask:(v, e, el) => { const d = el.dataset.data || S.date; if (camadas.length) fecharTudo(); openTask(v, d, {daFila:el.dataset.fila !== undefined}); }, quick:(v, e, el) => quickRegister(v, el.dataset.data || S.date), tk:v => taskAction(v), proc:v => openProcSheet(v),
   toggle:v => { const k = chBloco(v); S.closed[k] = !S.closed[k]; atualizar(); }, edit:v => go("editar/" + v), ebl:v => { S.edOpen[v] = !S.edOpen[v]; atualizar(); }, et:v => { (S.etOpen ||= {})[v] = !S.etOpen[v]; atualizar(); }, ed:(v, e, el) => edAction(v, el),
@@ -83,11 +92,11 @@ const TOQUES = {
 const SEL_TOQUES = Object.keys(TOQUES).map(k => `[data-${k.replace(/[A-Z]/g, c => "-" + c.toLowerCase())}]`).join(",");
 function pedirFoto(tipo, entrada){ const t = tarefaAberta(); if (!t) return; S.photoTarget = {data:dataT(), tarefa:t.id, tipo}; $(entrada).click(); }
 // saindo de um formulário com alterações não salvas: pergunta antes
-async function navegar(v){ if (S.sujo && !await confirmar({titulo:"Sair sem salvar?", texto:"As alterações deste procedimento serão perdidas.", ok:"Sair sem salvar", cancelar:"Continuar editando", perigo:true})) return; S.sujo = false; S.newProc = rotaAtual().b === "novo" ? null : S.newProc; if (v.startsWith("dia/") && rotaAtual().v !== "dia") setDate(dateOfWeekday(todayISO(), v.slice(4))); go(v); }
+async function navegar(v){ if (S.sujo && !await confirmar({titulo:"Sair sem salvar?", texto:"As alterações desta página serão perdidas.", ok:"Sair sem salvar", cancelar:"Continuar editando", perigo:true})) return; S.sujo = false; S.newProc = rotaAtual().b === "novo" ? null : S.newProc; if (v.startsWith("dia/") && rotaAtual().v !== "dia") setDate(dateOfWeekday(todayISO(), v.slice(4))); go(v); }
 document.addEventListener("click", e => {
   if (e.target.closest("[data-pular]")) { e.preventDefault(); $("#conteudo").focus(); return; }
   const el = e.target.closest(SEL_TOQUES); if (!el || el.disabled) return;
-  if (el.tagName === "A" && (e.ctrlKey || e.metaKey || e.shiftKey) && el.dataset.nav !== undefined) return; // abrir em outra aba continua funcionando
+  if (el.tagName === "A" && (e.ctrlKey || e.metaKey || e.shiftKey) && (el.dataset.nav !== undefined || el.dataset.cen !== undefined)) return; // abrir em outra aba continua funcionando
   for (const k of Object.keys(TOQUES)) if (el.dataset[k] !== undefined) { TOQUES[k](el.dataset[k], e, el); return; }
 });
 document.addEventListener("submit", e => { e.preventDefault(); const f = e.target.dataset.form, b = $("button[type=submit]", e.target); if (f === "trocar") trocarPIN($("[data-act=pin-salvar]")); else if (formEnvia[f]) formEnvia[f](b); });
@@ -97,6 +106,9 @@ document.addEventListener("input", e => {
   if (ds.frase !== undefined) { H().frases[+ds.frase] = t.value.replace(/\n/g, " "); touch(); saveSoon(); return; }
   if (t.id === "tk-obs" && S.openTask) { setDraft(draftKey(dataT(), S.openTask), t.value); return; }
   if (t.id === "iq") { S.iq = t.value; atualizar(); return; }
+  if (t.id === "pq") { S.pq = t.value; atualizar(); return; }
+  if (t.id === "cen-q") { S.cenQ = t.value; atualizar(); return; }
+  if (t.closest("#cf-form")) { S.sujo = true; cenColher(); }
   if (t.id === "pf-q") { S.painel.q = t.value; atualizar(); return; }
   if (t.closest("#pe-form")) S.sujo = true;
   if (/^(lg-casa|rc-casa|rc-cod)$/.test(t.id)) { const fim = t.selectionStart === t.value.length, v = fmtCode(cleanCode(t.value).slice(0, t.id === "rc-cod" ? 16 : 12)); if (fim && t.value !== v) t.value = v; }
@@ -105,6 +117,8 @@ document.addEventListener("change", e => {
   const t = e.target, ds = t.dataset || {}, id = t.id;
   if (ds.e && (t.type === "checkbox" || t.tagName === "SELECT")) { applyEdit(ds.e, t); return; }
   if (ds.ck !== undefined) { const k = tarefaAberta(); if (k) enqueue({tipo:"check", data:dataT(), tarefa:k.id, item:+ds.ck, valor:t.checked}); return; }
+  if (ds.cck) { const [a, i] = ds.cck.split("."); ((S.cenCk ||= {})[a] ||= {})[i] = t.checked; cenRepinta(); return; }
+  if (/^cf-(amb|tipo|prod)$/.test(id)) { (S.cenF ||= {})[id.slice(3)] = t.value; atualizar(); return; }
   if (ds.pref) { savePrefs(); return; }
   if (id === "dpick" && t.value) { goDate(t.value); return; }
   if (id === "pf-u" || id === "pf-amb" || id === "pf-st") { S.painel[id.slice(3)] = t.value; atualizar(); return; }
@@ -114,5 +128,8 @@ document.addEventListener("change", e => {
 document.addEventListener("toggle", e => { if (e.target.querySelector && e.target.querySelector(":scope > summary[data-det]")) S.detAberto = e.target.open; }, true);
 
 /* impressão: tudo expandido e sem filtro */
+// as fichas da Central saem impressas com todos os usos abertos
+window.addEventListener("beforeprint", () => { S.abertosImp = $$("#conteudo details:not([open])").filter(d => d.matches(".uso:not(.ed),.cen-pg .mais-d")); S.abertosImp.forEach(d => { d.open = true; }); });
+window.addEventListener("afterprint", () => { (S.abertosImp || []).forEach(d => { d.open = false; }); S.abertosImp = null; });
 window.addEventListener("beforeprint", () => { if (rotaAtual().v !== "dia") return; S.imprimindo = {p:S.soPendentes, m:S.soMinhas, a:S.soAtrasadas}; S.soPendentes = S.soMinhas = S.soAtrasadas = false; atualizar(); });
 window.addEventListener("afterprint", () => { if (!S.imprimindo) return; const {p, m, a} = S.imprimindo; S.imprimindo = null; S.soPendentes = p; S.soMinhas = m; S.soAtrasadas = a; atualizar(); });

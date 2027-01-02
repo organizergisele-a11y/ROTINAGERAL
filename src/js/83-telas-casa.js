@@ -18,23 +18,24 @@ function procBodyHTML(p){
 }
 const buscaProcs = q => { const t = achatar(q).split(/\s+/).filter(Boolean); return t.length ? H().instr.procs.filter(p => { const x = achatar([p.nome, p.objetivo, (catById(p.cat) || {}).nome, ...(p.passos || []), ...(p.produtos || []), ...(p.materiais || [])].join(" ")); return t.every(y => x.includes(y)); }) : null; };
 TELAS.instrucoes = function(sub, id){
-  const I = H().instr, ed = isAdm(), base = [["Instruções", "instrucoes"]];
+  const I = H().instr, ed = isAdm(), base = [["Instruções", "instrucoes"], ["Procedimentos", "instrucoes/pops"]];
+  if (!["editar", "p", "c", "pops"].includes(sub)) return telaCentral(sub, id);
   if (sub === "editar") return telaProcEdit(id);
   if (sub === "p") {
-    const p = procById(id); if (!p) return {t:"Instruções", volta:"instrucoes", html:cartao("", vazio("book", "Este procedimento não existe mais", "", link("Ver todas as instruções", "instrucoes")))};
+    const p = procById(id); if (!p) return {t:"Instruções", volta:"instrucoes/pops", html:cartao("", vazio("book", "Este procedimento não existe mais", "", link("Ver todos os procedimentos", "instrucoes/pops")))};
     const c = catById(p.cat), s = c && c.subs.find(x => x.id === p.sub), outros = I.procs.filter(x => x.cat === p.cat && x.id !== p.id);
-    return {t:p.nome, trilha:[...base, ...(c ? [[c.nome, "instrucoes/c/" + c.id]] : [])], volta:c ? "instrucoes/c/" + c.id : "instrucoes", html:`${cab(p.nome, s ? esc(s.nome) : "", `${canPrint() ? btn("Imprimir", `data-act="imprimir-pagina"`, {ic:"printer", cls:"leve"}) : ""}${ed ? link("Editar", "instrucoes/editar/" + p.id, {ic:"edit"}) + icb("trash", "Excluir o procedimento", `data-act="proc-del" data-id="${esc(p.id)}"`, "per") : ""}`)}
+    return {t:p.nome, trilha:[...base, ...(c ? [[c.nome, "instrucoes/c/" + c.id]] : [])], volta:c ? "instrucoes/c/" + c.id : "instrucoes/pops", html:`${cab(p.nome, s ? esc(s.nome) : "", `${canPrint() ? btn("Imprimir", `data-act="imprimir-pagina"`, {ic:"printer", cls:"leve"}) : ""}${ed ? link("Editar", "instrucoes/editar/" + p.id, {ic:"edit"}) + icb("trash", "Excluir o procedimento", `data-act="proc-del" data-id="${esc(p.id)}"`, "per") : ""}`)}
       <div class="ini uma"><div class="col"><section class="cartao">${procBodyHTML(p)}</section></div>${outros.length ? `<div class="col nao-imp">${cartao("Na mesma categoria", `<div class="lista">${outros.map(linhaProc).join("")}</div>`)}</div>` : ""}</div>`};
   }
   if (sub === "c") {
-    const c = catById(id); if (!c) return {t:"Instruções", volta:"instrucoes", html:cartao("", vazio("book", "Esta categoria não existe mais", "", link("Ver todas as instruções", "instrucoes")))};
+    const c = catById(id); if (!c) return {t:"Instruções", volta:"instrucoes/pops", html:cartao("", vazio("book", "Esta categoria não existe mais", "", link("Ver todos os procedimentos", "instrucoes/pops")))};
     const grupos = [...c.subs.map(s => ({s, ps:I.procs.filter(p => p.cat === c.id && p.sub === s.id)})), {s:null, ps:I.procs.filter(p => p.cat === c.id && !c.subs.some(s => s.id === p.sub))}].filter(g => g.ps.length || (g.s && ed));
-    return {t:c.nome, trilha:base, volta:"instrucoes", html:`${cab(c.nome, "", ed ? btn("Novo procedimento", `data-act="proc-new" data-cat="${esc(c.id)}"`, {cls:"pri", ic:"plus"}) + icb("mais", "Opções da categoria", `data-act="cat-menu" data-id="${esc(c.id)}" aria-haspopup="dialog"`) : "")}
+    return {t:c.nome, trilha:base, volta:"instrucoes/pops", html:`${cab(c.nome, "", ed ? btn("Novo procedimento", `data-act="proc-new" data-cat="${esc(c.id)}"`, {cls:"pri", ic:"plus"}) + icb("mais", "Opções da categoria", `data-act="cat-menu" data-id="${esc(c.id)}" aria-haspopup="dialog"`) : "")}
       ${grupos.map(g => cartao(g.s ? g.s.nome : c.subs.length ? "Outros" : "", g.ps.length ? `<div class="lista">${g.ps.map(linhaProc).join("")}</div>` : `<p class="mudo">Nenhum procedimento nesta subcategoria.</p>`, {k:"s" + (g.s ? g.s.id : "_"), lado:ed && g.s ? `<span class="acoes" style="gap:2px">${icb("plus", "Novo procedimento em " + g.s.nome, `data-act="proc-new" data-cat="${esc(c.id)}" data-sub="${esc(g.s.id)}"`)}${icb("edit", "Editar a subcategoria", `data-act="sub-edit" data-id="${esc(g.s.id)}"`)}</span>` : ""})).join("") || cartao("", vazio("book", "Nenhum procedimento nesta categoria", "", ed ? btn("Criar o primeiro", `data-act="proc-new" data-cat="${esc(c.id)}"`, {cls:"pri", ic:"plus"}) : ""))}`};
   }
-  const achados = buscaProcs(S.iq || ""), val = I.procs.filter(p => p.validar).length;
-  return {t:"Instruções", html:`${cab("Instruções", "Como fazer cada atividade da casa: materiais, produtos, passo a passo e cuidados.", ed ? btn("Novo procedimento", `data-act="proc-new"`, {cls:"pri", ic:"plus"}) : "")}
-    <label class="busca-c gr" data-k="iq">${icon("search")}<input class="ent" id="iq" type="search" value="${esc(S.iq || "")}" placeholder="Procurar: mármore, banheiro, camurça…" autocomplete="off" aria-label="Procurar instruções"></label>
+  const achados = buscaProcs(S.pq || ""), val = I.procs.filter(p => p.validar).length;
+  return {t:"Procedimentos Operacionais Padrão", trilha:base.slice(0, 1), volta:"instrucoes", html:`${cab("Procedimentos Operacionais Padrão", "POPs da casa: materiais, produtos, passo a passo e cuidados de cada atividade.", ed ? btn("Novo procedimento", `data-act="proc-new"`, {cls:"pri", ic:"plus"}) : "")}
+    <label class="busca-c gr" data-k="pq">${icon("search")}<input class="ent" id="pq" type="search" value="${esc(S.pq || "")}" placeholder="Procurar: mármore, banheiro, camurça…" autocomplete="off" aria-label="Procurar procedimentos"></label>
     ${achados ? cartao("", achados.length ? `<div class="lista">${achados.map(linhaProc).join("")}</div>` : vazio("search", "Nada encontrado", "Tente uma palavra mais curta."), {k:"ach"})
     : `<div class="cats" data-k="cats">${I.cats.map(c => { const n = I.procs.filter(p => p.cat === c.id).length; return `<a class="cat" data-k="c${esc(c.id)}" href="#/instrucoes/c/${esc(c.id)}" data-nav="instrucoes/c/${esc(c.id)}"><span class="ico-q ouro">${icon(c.icon || "book")}</span><b>${esc(c.nome)}</b><small>${plural(n, "procedimento", "procedimentos")}</small></a>`; }).join("")}${ed ? `<button class="cat nova" data-k="nova" data-act="cat-new">${icon("plus")}<b>Nova categoria</b></button>` : ""}</div>
     ${ed && val ? `<p class="mudo" data-k="val" style="margin-top:16px">${plural(val, "procedimento está marcado", "procedimentos estão marcados")} “a validar”. Confira com os rótulos e fabricantes antes de liberar.</p>` : ""}`}`};
